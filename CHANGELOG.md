@@ -6,6 +6,15 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.22.0] — 2026-12-27
+
+### AI Context & Long-Context Surcharge Guardrails
+- **Automatic Standard-Pricing Cliff Protection (ON by default):** Recognizes provider long-context pricing cliffs (`272k` on OpenAI GPT-5/6/Astra 2× input / 1.5× output; `200k` on Gemini Pro 2×/1.5×; `100k` on Claude Haiku) and automatically prunes older chat turns & compacts SQL previews to stay safely under the cliff (e.g., `245k` cap on Astra) before sending each request.
+- **Interactive AI Context & Spend Guardrails Popover (`Assistant → Chat`):** Click the live context/spend pill in the composer bar to toggle standard-pricing protection, set a leaner custom context cap (`32k`, `64k`, `128k`, `180k`, `245k`), adjust your per-turn USD spend cap (`$0.05`–`$25.00`, default `$0.50`), inspect exact standard vs. long-context rates, or start a fresh `0`-token thread in one click.
+- **24-Hour Fresh-Skip Window on `Download Everything Available`:** Widened the non-destructive smart-resume skip window to 24 hours so repeated full-sync clicks preserve recent downloads and never drop progress backward.
+
+---
+
 ## [2.21.0] — 2026-12-27
 
 ### Store Data History Timeline & Registration Detection
