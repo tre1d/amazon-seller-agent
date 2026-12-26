@@ -190,8 +190,8 @@ def verify_minisign_ed25519(pubkey_b64: str, sig_b64: str, payload_bytes: bytes)
     if len(pub_lines) < 2:
         return False, "Malformed minisign public key."
     pub_raw = base64.b64decode(pub_lines[1].strip())
-    if len(pub_raw) != 42 or pub_raw[:2] != b"RW":
-        return False, f"Unexpected minisign public key header ({len(pub_raw)} bytes)."
+    if len(pub_raw) != 42 or pub_raw[:2] != b"Ed":
+        return False, f"Unexpected minisign public key header ({len(pub_raw)} bytes, alg={pub_raw[:2]!r})."
     pub_key_id = pub_raw[2:10]
     pub_ed = Ed25519PublicKey.from_public_bytes(pub_raw[10:42])
 
