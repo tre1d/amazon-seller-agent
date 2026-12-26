@@ -1,0 +1,978 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-26T17:58:59Z",
+  "sources_polled": [
+    "curated_seller_policy",
+    "sp_api_changelog",
+    "ads_api_changelog",
+    "sp_api_models"
+  ],
+  "source_errors": {},
+  "items_count": 50,
+  "items": [
+    {
+      "item_id": "ads_api_changelog-9b7c8558aeb9",
+      "published_at": "2026-12-24",
+      "effective_date": "2026-12-24",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "deprecation",
+      "severity": "HIGH",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Include or exclude streaming TV apps in Amazon DSP bulk operations",
+      "summary": "Amazon DSP bulk operations now support including streaming TV apps, not just blocking them. New columns on Video line items set the targeting direction, the apps, and the app saved groups. The three Streaming TV app blocking columns are deprecated but still work on upload.",
+      "action_hint": "Check Data & Sync for replacement API endpoints or schema updates before the cutoff date.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#include-or-exclude-streaming-tv-apps-in-amazon-dsp-bulk-operations"
+    },
+    {
+      "item_id": "ads_api_changelog-20a3142c5eda",
+      "published_at": "2026-12-24",
+      "effective_date": "2026-12-24",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Amazon Marketing Stream v2 ads reconciled revenue dataset now in open beta",
+      "summary": "The Amazon Marketing Stream v2 ads-reconciled-revenue-v1 dataset is now in open beta. It delivers the daily reconciled cost of Amazon DVA campaigns at the ad, placement, site and supply-source level. To learn more, see the Ads reconciled revenue guide (https://advertising.amazon.com/API/docs/en-us/guides/amazon-market…",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#amazon-marketing-stream-v2-ads-reconciled-revenue-dataset-now-in-open-beta"
+    },
+    {
+      "item_id": "ads_api_changelog-48c67a9c3bc2",
+      "published_at": "2026-12-24",
+      "effective_date": "2026-12-24",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Amazon Marketing Stream v2 ads audience dataset now in open beta",
+      "summary": "The Amazon Marketing Stream v2 ads-audience-v1 dataset is now in open beta. It delivers daily Sponsored Ads, Amazon DVA and Full Funnel Campaigns (FFC) traffic, engagement and conversion metrics by audience segment. To learn more, see the Ads audience guide (https://advertising.amazon.com/API/docs/en-us/guides/amazon-…",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#amazon-marketing-stream-v2-ads-audience-dataset-now-in-open-beta"
+    },
+    {
+      "item_id": "ads_api_changelog-2924ea5f4850",
+      "published_at": "2026-12-23",
+      "effective_date": "2026-12-23",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "deprecation",
+      "severity": "CRITICAL",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Current flight pacing metrics will be removed from the reporting API v1",
+      "summary": "13 current flight pacing metrics are being removed from the reporting API v1. From December 17, 2026 through January 14, 2027, requests that include them return null values with a deprecation warning and reports still run. From January 15, 2027, such requests return a structured error. Remove these metrics from the fi…",
+      "action_hint": "Check Data & Sync for replacement API endpoints or schema updates before the cutoff date.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#current-flight-pacing-metrics-will-be-removed-from-the-reporting-api-v1"
+    },
+    {
+      "item_id": "sp_api_changelog-ab45afc6c61c",
+      "published_at": "2026-12-23",
+      "effective_date": "2026-12-23",
+      "source": "sp_api_changelog",
+      "source_label": "SP-API Changelog",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "NA"
+      ],
+      "capabilities": [
+        "FBA"
+      ],
+      "title": "New Tracking API Milestone Status Codes for North America Stores",
+      "summary": "Starting January 27, 2027, the milestone status code and subCode fields will return additional values. This change affects sellers and vendors in the SP-API North America region. These fields appear in the milestone history returned by getShipmentTracking (API version 2026-01-30) and in the SHIPMENT...",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://developer-docs.amazon.com/sp-api/changelog/new-tracking-api-milestone-status-codes-for-north-america-stores"
+    },
+    {
+      "item_id": "ads_api_changelog-f401a875b32b",
+      "published_at": "2026-12-23",
+      "effective_date": "2026-12-23",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Advertisers can limit application access to selected accounts",
+      "summary": "Advertisers authorizing an application with Login with Amazon can now grant access to all current and future accounts or only to accounts they select. Under a selection, GET /v2/profiles returns only the profiles for the selected accounts, with HTTP 200 and no error, and calls carrying any other profile return 401. Am…",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#advertisers-can-limit-application-access-to-selected-accounts"
+    },
+    {
+      "item_id": "ads_api_changelog-0e60f1236e17",
+      "published_at": "2026-12-23",
+      "effective_date": "2026-12-23",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "ADSP test accounts (closed beta)",
+      "summary": "ADSP test accounts are now available in closed beta. Build and validate Amazon DSP API integrations in an isolated test account, without a production advertiser account or real ad spend.",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#adsp-test-accounts-closed-beta"
+    },
+    {
+      "item_id": "ads_api_changelog-4eb30f49c3b5",
+      "published_at": "2026-12-22",
+      "effective_date": "2026-12-22",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Amazon Ad Tag session identifier cookie now available worldwide",
+      "summary": "The Amazon Ad Tag now sets the first-party aatSession cookie on your website in all regions, based on your visitors' consent. Advertisers can turn it off with one line of code. (https://advertising.amazon.com/API/docs/en-us/guides/ads-data-manager/data-sources/amazon-ad-tag/validate-and-share#session-identifier)",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#amazon-ad-tag-session-identifier-cookie-now-available-worldwide"
+    },
+    {
+      "item_id": "sp_api_models-a02332c66aa7",
+      "published_at": "2026-12-22",
+      "effective_date": "2026-12-22",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "data_availability",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "Finances v2024 update",
+      "summary": "Finances v2024 update",
+      "action_hint": "New or updated Amazon data surface — run Sync in Data & Sync after app updates map new fields.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/036245af936731d2e4157d04ad1af93671988b69"
+    },
+    {
+      "item_id": "ads_api_changelog-bd1b3fcbccb2",
+      "published_at": "2026-12-21",
+      "effective_date": "2026-12-21",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Ad previews API now available in open beta",
+      "summary": "The ad previews API is now available in open beta in the Amazon Ads API v1. Render an existing Amazon DSP standard display, online video, or responsive ecommerce ad as HTML, with optional size, surface, language, and product settings.",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#ad-previews-api-now-available-in-open-beta"
+    },
+    {
+      "item_id": "ads_api_changelog-e63f960d0bb3",
+      "published_at": "2026-12-21",
+      "effective_date": "2026-12-21",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Measurement studies API (beta)",
+      "summary": "The measurement studies API is now available in open beta in the Amazon Ads API v1. Find measurement vendor products, check eligibility, build surveys, and create and manage measurement studies for Amazon Ads campaigns.",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#measurement-studies-api-beta"
+    },
+    {
+      "item_id": "ads_api_changelog-bdd991149a61",
+      "published_at": "2026-12-21",
+      "effective_date": "2026-12-21",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Export Amazon DSP bulksheets without instructions",
+      "summary": "You can now export Amazon DSP bulksheets without the Instructions, Reference, and Format rules tabs. Clear the Include instructions checkbox before downloading your campaign data.",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#export-amazon-dsp-bulksheets-without-instructions"
+    },
+    {
+      "item_id": "ads_api_changelog-9bf23311143c",
+      "published_at": "2026-12-18",
+      "effective_date": "2026-12-18",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Moderation API v1 adds CreateModeration and RetrieveModeration in open beta",
+      "summary": "The Amazon Ads API v1 CreateModeration operation has Amazon Ads review components, such as a headline, an image, or a product, before you create an ad, and the RetrieveModeration operation returns the result for each component. To learn more, see Get started with the Moderation API v1 (https://advertising.amazon.com/A…",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#moderation-api-v1-adds-createmoderation-and-retrievemoderation-in-open-beta"
+    },
+    {
+      "item_id": "ads_api_changelog-6a2661962b5d",
+      "published_at": "2026-12-18",
+      "effective_date": "2026-12-18",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "AMC custom models API v1 now in open beta",
+      "summary": "The AMC custom models API is now available in open beta in the Amazon Ads API v1. Create and manage ML input channels, trained models, inference jobs, modeled datasets, and modeled dataset upload jobs in an AWS Clean Rooms-backed AMC instance. To get started, see the AMC custom models API v1 overview.",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#amc-custom-models-api-v1-now-in-open-beta"
+    },
+    {
+      "item_id": "ads_api_changelog-1d4861f2da24",
+      "published_at": "2026-12-18",
+      "effective_date": "2026-12-18",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Product readiness and product segment recommendations now available in the Recommendations API",
+      "summary": "The Recommendations API now returns two new recommendation types. PRODUCT_READINESS identifies ASINs that are ready to advertise but are not advertised yet. PRODUCT_SEGMENT identifies ASINs showing a shopper-behavior signal, such as increasing category demand or lower sales than similar products. Use POST /adsApi/v1/q…",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#product-readiness-and-product-segment-recommendations-now-available-in-the-recommendations-api"
+    },
+    {
+      "item_id": "ads_api_changelog-129124f5a17e",
+      "published_at": "2026-12-18",
+      "effective_date": "2026-12-18",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Use v1 APIs for conversion definitions, mobile app registrations, ad tags, and identity deletion",
+      "summary": "Nine v1 API operations in open beta help developers move their DVA conversion definition, mobile app registration, ad tag, and data deletion integrations to the Amazon Ads API v1.",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#use-v1-apis-for-conversion-definitions-mobile-app-registrations-ad-tags-and-identity-deletion"
+    },
+    {
+      "item_id": "ads_api_changelog-922fe51623ce",
+      "published_at": "2026-12-18",
+      "effective_date": "2026-12-18",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Campaign conversion configurations now in open beta in Amazon Ads API v1",
+      "summary": "DVA advertisers can now query and update the conversion definitions a campaign tracks and optimizes toward, with their optimization settings, in the Amazon Ads API v1. The endpoints are in open beta and replace the DVA order conversion definition association endpoints, which remain available.",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#campaign-conversion-configurations-now-in-open-beta-in-amazon-ads-api-v1"
+    },
+    {
+      "item_id": "ads_api_changelog-8dd308ea4df5",
+      "published_at": "2026-12-17",
+      "effective_date": "2026-12-17",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Amazon 1P signals in AMC Paid Features remain free into 2027",
+      "summary": "Amazon 1P signals in AMC Paid Features remain free into 2027, and we'll provide at least 60 days' notice before any change. The signals are free to query in all regions where AMC Paid Features are available.",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#amazon-1p-signals-in-amc-paid-features-remain-free-into-2027"
+    },
+    {
+      "item_id": "sp_api_changelog-b88e2402b962",
+      "published_at": "2026-12-16",
+      "effective_date": "2026-12-16",
+      "source": "sp_api_changelog",
+      "source_label": "SP-API Changelog",
+      "category": "deprecation",
+      "severity": "HIGH",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "December 16, 2026 SP-API Release",
+      "summary": "December 2026 SP-API Release Notes are now available! For more information, refer to Release Notes. For detailed information about SP-API deprecations, refer to Deprecation Schedule.",
+      "action_hint": "Check Data & Sync for replacement API endpoints or schema updates before the cutoff date.",
+      "url": "https://developer-docs.amazon.com/sp-api/changelog/december-16-2026-sp-api-release"
+    },
+    {
+      "item_id": "ads_api_changelog-54f8ff11145e",
+      "published_at": "2026-12-16",
+      "effective_date": "2026-12-16",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "FBA",
+        "ADS"
+      ],
+      "title": "Amazon Ads Inventory Management Unified APIs December 2026 Update",
+      "summary": "Amazon Ads has launched new unified endpoints for deleting supplier proposed deals and supplier proposed deal revisions. At present, the unified endpoints support only the AMAZON_DSP adProduct.",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#amazon-ads-inventory-management-unified-apis-december-2026-update"
+    },
+    {
+      "item_id": "ads_api_changelog-fcf7dc445a99",
+      "published_at": "2026-12-16",
+      "effective_date": "2026-12-16",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS",
+        "BRAND"
+      ],
+      "title": "Moderation API v1 now available in open beta",
+      "summary": "The Amazon Ads API v1 QueryModeration operation returns the moderation result of Sponsored Products, Sponsored Brands, Sponsored Display, and Amazon DSP ads in one response shape, with the status of each reviewer and the violations found. To learn more, see the Moderation API v1 overview (https://advertising.amazon.co…",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#moderation-api-v1-now-available-in-open-beta"
+    },
+    {
+      "item_id": "sp_api_models-52c8c606d34f",
+      "published_at": "2026-12-16",
+      "effective_date": "2026-12-16",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "release: SPAPI-December-2026-Release",
+      "summary": "release: SPAPI-December-2026-Release",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/10eac466f123c27de317e8a60c206f631ac779a6"
+    },
+    {
+      "item_id": "sp_api_models-488fc71fd362",
+      "published_at": "2026-12-14",
+      "effective_date": "2026-12-14",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "data_availability",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "Add ListingsItemSubmissionStatusChangedNotification Schema",
+      "summary": "Add ListingsItemSubmissionStatusChangedNotification Schema",
+      "action_hint": "New or updated Amazon data surface — run Sync in Data & Sync after app updates map new fields.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/a97a1435fe240506938e064c99e3171567bb93c1"
+    },
+    {
+      "item_id": "sp_api_models-1b60498a153d",
+      "published_at": "2026-12-14",
+      "effective_date": "2026-12-14",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "Revert Listings changes",
+      "summary": "Revert Listings changes",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/b1837c200ab5c85248052b0194f0b0690aae3e74"
+    },
+    {
+      "item_id": "sp_api_models-901dc863698e",
+      "published_at": "2026-12-14",
+      "effective_date": "2026-12-14",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "Listings Item Status Change Notification",
+      "summary": "Listings Item Status Change Notification",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/8ee48a99ec313f03b553fb08722530b1c8bbd099"
+    },
+    {
+      "item_id": "sp_api_changelog-1c20e6d6f38c",
+      "published_at": "2026-12-09",
+      "effective_date": "2026-12-09",
+      "source": "sp_api_changelog",
+      "source_label": "SP-API Changelog",
+      "category": "tax_compliance",
+      "severity": "HIGH",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "December Updates to Listing Attribute Usage and Enumeration Values",
+      "summary": "Effective December 14, 2026, Amazon will update the attribute usage and enumeration values of numerous product types across Amazon stores. For a complete list of metadata channges and affected Amazon stores, refer to SP-API product metadata changes. Who is affected? Both private and public developer...",
+      "action_hint": "Check Account Health & Compliance to confirm no required store documents or filings are pending.",
+      "url": "https://developer-docs.amazon.com/sp-api/changelog/december-updates-to-listing-attribute-usage-and-enumeration-values"
+    },
+    {
+      "item_id": "sp_api_models-a6097c7057a9",
+      "published_at": "2026-12-03",
+      "effective_date": "2026-12-03",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "FBA"
+      ],
+      "title": "Update sales channel list in FBA Outbound",
+      "summary": "Update sales channel list in FBA Outbound",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/d2f82d9afd02b18f3ba8ac9c4773b06a3475eb01"
+    },
+    {
+      "item_id": "sp_api_models-7b85a41a2f9f",
+      "published_at": "2026-12-01",
+      "effective_date": "2026-12-01",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "Update list in Orders v2026 model",
+      "summary": "Update list in Orders v2026 model",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/380bf752dd6ad244f8a21876e0a1fd47790f88e1"
+    },
+    {
+      "item_id": "sp_api_changelog-3f1cd662b9dd",
+      "published_at": "2026-11-18",
+      "effective_date": "2026-11-18",
+      "source": "sp_api_changelog",
+      "source_label": "SP-API Changelog",
+      "category": "deprecation",
+      "severity": "HIGH",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "November 18, 2026 SP-API Release",
+      "summary": "November 2026 SP-API Release Notes are now available! For more information, refer to Release Notes. For detailed information about SP-API deprecations, refer to Deprecation Schedule.",
+      "action_hint": "Check Data & Sync for replacement API endpoints or schema updates before the cutoff date.",
+      "url": "https://developer-docs.amazon.com/sp-api/changelog/november-2026-sp-api-release"
+    },
+    {
+      "item_id": "sp_api_models-5f8dea3e12f1",
+      "published_at": "2026-11-18",
+      "effective_date": "2026-11-18",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "release:SPAPI-November-2026-Release",
+      "summary": "release:SPAPI-November-2026-Release",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/9047916fede443a856e4802a68b322d7eada89ef"
+    },
+    {
+      "item_id": "sp_api_models-42fcb52f6ba0",
+      "published_at": "2026-11-13",
+      "effective_date": "2026-11-13",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "FBA"
+      ],
+      "title": "Update sandbox for External Fulfillment APIs",
+      "summary": "Update sandbox for External Fulfillment APIs",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/e81d50dae2690a465008873741dfbc366d2bed39"
+    },
+    {
+      "item_id": "sp_api_changelog-351235a809ab",
+      "published_at": "2026-11-11",
+      "effective_date": "2026-11-11",
+      "source": "sp_api_changelog",
+      "source_label": "SP-API Changelog",
+      "category": "tax_compliance",
+      "severity": "HIGH",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "November Updates to Listing Attribute Usage and Enumeration Values",
+      "summary": "Effective November 16, 2026, Amazon will update the attribute usage and enumeration values of numerous product types across Amazon stores. For a complete list of metadata channges and affected Amazon stores, refer to SP-API product metadata changes. Who is affected? Both private and public developer...",
+      "action_hint": "Check Account Health & Compliance to confirm no required store documents or filings are pending.",
+      "url": "https://developer-docs.amazon.com/sp-api/changelog/november-updates-to-listing-attribute-usage-and-enumeration-values"
+    },
+    {
+      "item_id": "sp_api_models-3ef89acb1d9b",
+      "published_at": "2026-11-11",
+      "effective_date": "2026-11-11",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "data_availability",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "Update Analytics Economics Schema",
+      "summary": "Update Analytics Economics Schema",
+      "action_hint": "New or updated Amazon data surface — run Sync in Data & Sync after app updates map new fields.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/b13d1d1061e710350bacc8324896fab3f81f1d35"
+    },
+    {
+      "item_id": "sp_api_changelog-49eb61a691ec",
+      "published_at": "2026-11-04",
+      "effective_date": "2026-11-04",
+      "source": "sp_api_changelog",
+      "source_label": "SP-API Changelog",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "November 4, 2026 SP-API Release",
+      "summary": "November 4, 2026 SP-API Release Notes are now available! For more information, refer to Release Notes.",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://developer-docs.amazon.com/sp-api/changelog/november-4-2026-sp-api-release"
+    },
+    {
+      "item_id": "sp_api_models-3feecf22b9f4",
+      "published_at": "2026-10-29",
+      "effective_date": "2026-10-29",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "SPAPI October Release Finance API Rollback",
+      "summary": "SPAPI October Release Finance API Rollback",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/db2936aa19f4b48185173c385c51ab115166f221"
+    },
+    {
+      "item_id": "sp_api_changelog-68c807bf09b2",
+      "published_at": "2026-10-28",
+      "effective_date": "2026-10-28",
+      "source": "sp_api_changelog",
+      "source_label": "SP-API Changelog",
+      "category": "policy_fee",
+      "severity": "HIGH",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "Industry Vertical Pricing Audience Values Available in EU, JP, and CA Amazon Stores",
+      "summary": "Starting October 29, 2026, the Listings Items API will accept new Industry Vertical Pricing (IVP) audience values in the purchasable_offer.audiencefield for eligible third-party sellers in the EU, JP, and CA Amazon stores. Industry Vertical Pricing (IVP) allows sellers to set industry-specific price...",
+      "action_hint": "Monitor SKU margins and FBA Fee & Cubiscan Drift after this policy takes effect.",
+      "url": "https://developer-docs.amazon.com/sp-api/changelog/industry-vertical-pricing-audience-values-now-available-in-eu-jp-and-ca-amazon-stores"
+    },
+    {
+      "item_id": "sp_api_changelog-71b9c1e1a66d",
+      "published_at": "2026-10-28",
+      "effective_date": "2026-10-28",
+      "source": "sp_api_changelog",
+      "source_label": "SP-API Changelog",
+      "category": "deprecation",
+      "severity": "HIGH",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "October 2026 SP-API Release",
+      "summary": "October 2026 SP-API Release Notes are now available! For more information, refer to Release Notes. For detailed information about SP-API deprecations, refer to Deprecation Schedule.",
+      "action_hint": "Check Data & Sync for replacement API endpoints or schema updates before the cutoff date.",
+      "url": "https://developer-docs.amazon.com/sp-api/changelog/october-2026-sp-api-release"
+    },
+    {
+      "item_id": "sp_api_models-e225b4612c32",
+      "published_at": "2026-10-28",
+      "effective_date": "2026-10-28",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "release:SPAPI-October-2026-Release",
+      "summary": "release:SPAPI-October-2026-Release",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/df7c62985ae6ef8d9a9342ef0fab12f0a2a19661"
+    },
+    {
+      "item_id": "sp_api_models-26ad2ec71d85",
+      "published_at": "2026-10-28",
+      "effective_date": "2026-10-28",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "Add rate limits to Support API model",
+      "summary": "Add rate limits to Support API model",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/6ff4ad1fddb377a8febd5a8a300575703d6ca93e"
+    },
+    {
+      "item_id": "sp_api_changelog-d597161c9f7a",
+      "published_at": "2026-10-21",
+      "effective_date": "2026-10-21",
+      "source": "sp_api_changelog",
+      "source_label": "SP-API Changelog",
+      "category": "data_availability",
+      "severity": "MEDIUM",
+      "regions": [
+        "EU"
+      ],
+      "capabilities": [
+        "FBA"
+      ],
+      "title": "SP-API Updates: New Shipment Notification for Tracking Number Changes in MCF, New EU Customs Product Identifiers Requirement, and New Enum Value for Finances API",
+      "summary": "This week's SP-API updates include a new shipment notification for tracking number changes in Multi-Channel Fulfillment (MCF), a new EU customs product identifiers requirement for FBM shipments to the EU, and a new Enum value for the Finances API. Multi-Channel Fulfillment FULFILLMENT_ORDER_STATUS N...",
+      "action_hint": "New or updated Amazon data surface — run Sync in Data & Sync after app updates map new fields.",
+      "url": "https://developer-docs.amazon.com/sp-api/changelog/sp-api-updates-new-shipment-notification-for-tracking-number-changes-in-mcf-new-eu-customs-product-identifiers-requirement-and-new-enum-value-for-finances-api"
+    },
+    {
+      "item_id": "sp_api_models-e8354cc68965",
+      "published_at": "2026-10-17",
+      "effective_date": "2026-10-17",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "Update parameter requirement",
+      "summary": "Update parameter requirement",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/7dcc8e9616e51d637f2065452b357655b623f880"
+    },
+    {
+      "item_id": "sp_api_changelog-94e9d02832f7",
+      "published_at": "2026-10-14",
+      "effective_date": "2026-10-14",
+      "source": "sp_api_changelog",
+      "source_label": "SP-API Changelog",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "SP-API Updates: October Updates to Listing Attribute Usage and Enumeration Values, and a New Notifications API Order Change Type Value",
+      "summary": "This week's SP-API updates include the October updates to listing attribute usage and enumeration values, and a new Notifications API order change type value. October updates to Listing attribute usage and enumeration values Effective October 26,2026, Amazon will update the attribute usage and enume...",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://developer-docs.amazon.com/sp-api/changelog/sp-api-updates-october-updates-to-listing-attribute-usage-and-enumeration-values-and-a-new-notifications-api-order-change-type-value"
+    },
+    {
+      "item_id": "sp_api_models-d24eed7ad967",
+      "published_at": "2026-10-14",
+      "effective_date": "2026-10-14",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "Merge branch 'main' of https://github.com/amzn/selling-partner-api-mo…",
+      "summary": "Merge branch 'main' of https://github.com/amzn/selling-partner-api-models",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/46e5c56ff98c7a6404744a99d228c140558ddfc1"
+    },
+    {
+      "item_id": "sp_api_models-9c790ad4de86",
+      "published_at": "2026-10-14",
+      "effective_date": "2026-10-14",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "bug fix",
+      "summary": "bug fix",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/04a19ab9db708c215a152c1c1aabd93e1f3b9eb2"
+    },
+    {
+      "item_id": "sp_api_models-8c0995e25c95",
+      "published_at": "2026-10-13",
+      "effective_date": "2026-10-13",
+      "source": "sp_api_models",
+      "source_label": "SP-API Schema Models",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "FBA"
+      ],
+      "title": "Update casing in External Fulfillment Shipping",
+      "summary": "Update casing in External Fulfillment Shipping",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://github.com/amzn/selling-partner-api-models/commit/bad4c9b6ad6a88fc57d9aa98760901d8c8c47179"
+    },
+    {
+      "item_id": "curated-sp-api-dpp-2026",
+      "published_at": "2026-08-01",
+      "effective_date": "2026-08-01",
+      "source": "seller_policy_curated",
+      "source_label": "SP-API Governance",
+      "category": "data_availability",
+      "severity": "MEDIUM",
+      "regions": [
+        "NA",
+        "EU",
+        "FE"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "SP-API Data Protection & Retention Policy: Restricted Buyer PII & Local Purge",
+      "summary": "Amazon SP-API restricts buyer PII behind Restricted Data Tokens (RDT) and enforces strict retention limits. Amazon Seller Agent intentionally skips buyer-PII RDT tables and provides 1-click Disconnect & Purge in Settings.",
+      "action_hint": "Use Settings -> Storage to review your local DPAPI vault or purge all local data anytime.",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/data-protection-policy"
+    },
+    {
+      "item_id": "curated-featured-offer-july-2026",
+      "published_at": "2026-07-01",
+      "effective_date": "2026-07-01",
+      "source": "seller_policy_curated",
+      "source_label": "Seller Central Policy",
+      "category": "policy_fee",
+      "severity": "MEDIUM",
+      "regions": [
+        "NA",
+        "EU"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "Featured Offer (Buy Box) Eligibility Overhaul: Monitor Competing Sellers Directly",
+      "summary": "Amazon replaced legacy seller-level Featured Offer eligibility gates with continuous offer-level competitiveness scoring. Page-view-weighted dips below 100% can stem from international views, price suppression, or a competing 3P offer.",
+      "action_hint": "Enable Exclusive Brand / Hijacker Watch in Monitor -> Listings & Health if your SKUs are brand-exclusive.",
+      "url": "https://sell.amazon.com/learn/buy-box"
+    },
+    {
+      "item_id": "curated-fba-cubiscan-90d-fee-audit",
+      "published_at": "2026-01-15",
+      "effective_date": "2026-01-15",
+      "source": "seller_policy_curated",
+      "source_label": "Amazon FBA Fees",
+      "category": "policy_fee",
+      "severity": "HIGH",
+      "regions": [
+        "NA",
+        "EU",
+        "FE"
+      ],
+      "capabilities": [
+        "FBA"
+      ],
+      "title": "FBA Fulfillment Fee Cubiscan Re-Measurements Never Auto-Reimburse (90-Day Limit)",
+      "summary": "When an FC scanner re-measures a carton into a higher size/weight tier, Amazon updates your per-unit fee automatically without notification. Fee overcharge reimbursement requests require a re-measurement case within 90 days of the charge.",
+      "action_hint": "Review Monitor -> Fees & Claims -> FBA Fee & Cubiscan Drift after every monthly sync.",
+      "url": "https://sellercentral.amazon.com/help/hub/reference/external/G201112670"
+    },
+    {
+      "item_id": "curated-china-sat-decree-810",
+      "published_at": "2025-10-01",
+      "effective_date": "2025-10-01",
+      "source": "seller_policy_curated",
+      "source_label": "Tax & Regulatory",
+      "category": "tax_compliance",
+      "severity": "HIGH",
+      "regions": [
+        "NA",
+        "EU",
+        "FE"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "China SAT Decree No. 810: Quarterly Amazon Tax Report Links Expire in 7 Days",
+      "summary": "Amazon files quarterly seller revenue/fee reports to Chinese tax authorities every Jan, Apr, Jul, and Oct using shipment-date CNY FX rates (which differ from bank payouts) and emails sellers a PDF download link that expires after 7 days. Not available via SP-API.",
+      "action_hint": "Archive each quarterly PDF or .eml immediately in Monitor -> Listings & Health -> Account Health & Compliance.",
+      "url": "https://sellercentral.amazon.com/tax/consolidatedRegistrations"
+    },
+    {
+      "item_id": "curated-fba-reimb-60d-sourcing-cost",
+      "published_at": "2025-03-31",
+      "effective_date": "2025-03-31",
+      "source": "seller_policy_curated",
+      "source_label": "Amazon FBA Policy",
+      "category": "policy_fee",
+      "severity": "HIGH",
+      "regions": [
+        "NA",
+        "EU",
+        "FE"
+      ],
+      "capabilities": [
+        "FBA"
+      ],
+      "title": "FBA Reimbursements: 60-Day FC Claim Window & Manufacturing Sourcing-Cost Valuation",
+      "summary": "Fulfillment-center lost/damaged manual claims must be filed within 60 days (Customer Returns: 60–120d; FBA Fee Overcharges: 90d). Pre-order FC losses are valued at manufacturing sourcing cost unless you submit your documented cost in Seller Central Inventory Defect & Reimbursement (IDR).",
+      "action_hint": "Keep Landed/Factory COGS updated in Accounting and check Monitor -> Fees & Claims weekly.",
+      "url": "https://sellercentral.amazon.com/help/hub/reference/external/G200213130"
+    }
+  ],
+  "signing_pubkey": "PjpFIQmXKcx7CAkjHXhed5CV7YsJ3n20z2IFZ10vBBY=",
+  "signing_alg": "Ed25519",
+  "signature": "pE1k29537oKf5Nv5lH0PL1ZXKliTrm4tO3QQDgqVJvTnjMp4DFxe2j7KIccVHg8XSFpuJ9XOir8THrCsXHcwAg=="
+}

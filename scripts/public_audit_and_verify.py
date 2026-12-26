@@ -31,6 +31,7 @@ OFFICIAL_TAURI_PUBKEY_B64 = (
     "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEE2NjRGMEY0MzAxNjdBMjkK"
     "UldRcGVoWXc5UEJrcHVZWGpITjlWS0pkYlllRlBSdVpEZ09Nek9qY3pHOE11Q05MaHJkblJpKzAK"
 )
+OFFICIAL_SELLER_FYI_PUBKEY_B64 = "PjpFIQmXKcx7CAkjHXhed5CV7YsJ3n20z2IFZ10vBBY="
 
 FORBIDDEN_SUFFIXES = (
     ".sqlite", ".sqlite3", ".sqlite3-wal", ".sqlite3-shm",
@@ -308,6 +309,31 @@ def main(argv: list[str] | None = None) -> int:
     link_issues = check_markdown_links(REPO_ROOT)
     violations.extend(link_issues)
     print(f"[PUBLIC-CI] Checked Markdown documentation links ({len(link_issues)} issue(s)).")
+
+    fyi_path = REPO_ROOT / "feeds" / "seller_fyi.json"
+    if fyi_path.is_file():
+        sys.path.insert(0, str(REPO_ROOT / "scripts"))
+        import build_signed_seller_fyi as _fyi_mod
+
+        try:
+            fyi_obj = json.loads(fyi_path.read_text(encoding="utf-8"))
+            ok_fyi, msg_fyi = _fyi_mod.verify_seller_fyi_feed(
+                fyi_obj, expected_pubkey_b64=OFFICIAL_SELLER_FYI_PUBKEY_B64
+            )
+            if not ok_fyi:
+                violations.append(f"feeds/seller_fyi.json: {msg_fyi}")
+            else:
+                bad_urls = [
+                    it.get("url")
+                    for it in (fyi_obj.get("items") or [])
+                    if it.get("url") and not _fyi_mod.sanitize_official_url(str(it.get("url")))
+                ]
+                if bad_urls:
+                    violations.append(f"feeds/seller_fyi.json: Disallowed non-official URL(s): {bad_urls[:3]}")
+                else:
+                    print(f"[PUBLIC-CI] feeds/seller_fyi.json: {msg_fyi} · {len(fyi_obj.get('items') or [])} verified items.")
+        except Exception as exc:
+            violations.append(f"feeds/seller_fyi.json: Could not parse/verify ({exc})")
 
     if not args.skip_releases:
         try:

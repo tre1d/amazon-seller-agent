@@ -1,0 +1,55 @@
+name: Daily Signed Amazon Seller FYI Feed
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-fyi-feed:
+    name: Poll Official Amazon Feeds & Sign feeds/seller_fyi.json
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout public repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Build & Ed25519-Sign feeds/seller_fyi.json
+        env:
+          SELLER_FYI_ED25519_SEED_B64: ${{ secrets.SELLER_FYI_ED25519_SEED_B64 }}
+        run: python scripts/build_signed_seller_fyi.py --output feeds/seller_fyi.json
+
+      - name: Run Privacy & Signature Audit on Generated Feed
+        run: python scripts/public_audit_and_verify.py --skip-releases
+
+      - name: Commit & Push Updated Signed Feed (if items changed)
+        run: |
+          python -c "
+          import json, subprocess, sys
+          try:
+            old_raw = subprocess.check_output(['git', 'show', 'HEAD:feeds/seller_fyi.json'], text=True)
+            old_items = json.loads(old_raw).get('items', [])
+          except Exception:
+            old_items = []
+          with open('feeds/seller_fyi.json', encoding='utf-8') as f:
+            new_items = json.load(f).get('items', [])
+          if old_items == new_items:
+            print('No new Amazon changes detected — skipping empty commit.')
+            subprocess.check_call(['git', 'checkout', '--', 'feeds/seller_fyi.json'])
+            sys.exit(0)
+          print(f'Detected feed update: {len(old_items)} -> {len(new_items)} items.')
+          "
+          if ! git diff --quiet feeds/seller_fyi.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add feeds/seller_fyi.json
+            git commit -m "chore(fyi): daily signed Amazon Seller FYI feed update"
+            git push
+          fi
