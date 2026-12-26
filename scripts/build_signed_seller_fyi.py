@@ -174,14 +174,14 @@ def ed25519_verify(pubkey32: bytes, signature64: bytes, message: bytes) -> bool:
     if len(pubkey32) != 32 or len(signature64) != 64:
         return False
     a_pt = _point_decode(pubkey32)
-    if a_pt is None:
+    if a_pt is None or _ed_mul(a_pt, 8) == _NEUTRAL:
         return False
     r_enc = signature64[:32]
     s = int.from_bytes(signature64[32:], "little")
     if s >= _L:
         return False
     r_pt = _point_decode(r_enc)
-    if r_pt is None:
+    if r_pt is None or _ed_mul(r_pt, 8) == _NEUTRAL:
         return False
     k = int.from_bytes(_sha512(r_enc + pubkey32 + message), "little") % _L
     lhs = _ed_mul(_B, s)
@@ -199,23 +199,36 @@ def sanitize_official_url(raw_url: str) -> str:
     u = (raw_url or "").strip()
     if not u:
         return ""
+    if "\\" in u or any(ord(c) < 0x21 or ord(c) == 0x7F for c in u):
+        return ""
     # Fix Amazon's own SP-API RSS typo (`https://developer-docs.amazon/...` missing `.com`)
     if u.startswith("https://developer-docs.amazon/"):
         u = "https://developer-docs.amazon.com/" + u[len("https://developer-docs.amazon/"):]
     parsed = urlsplit(u)
     if parsed.scheme.lower() != "https":
         return ""
+    if parsed.username is not None or parsed.password is not None:
+        return ""
+    try:
+        if parsed.port not in (None, 443):
+            return ""
+    except ValueError:
+        return ""
     host = (parsed.hostname or "").lower()
     if host in ALLOWED_EXACT_HOSTS:
         return u
-    if host == "github.com" and (parsed.path or "").lower().startswith("/amzn/"):
-        return u
+    if host == "github.com":
+        low_path = (parsed.path or "").lower()
+        if "%2e" in low_path or "/../" in low_path or low_path.endswith("/..") or "/./" in low_path:
+            return ""
+        if low_path.startswith("/amzn/"):
+            return u
     return ""
 
 
 def canonical_feed_payload_bytes(feed_obj: dict[str, Any]) -> bytes:
     unsigned = {k: v for k, v in feed_obj.items() if k != "signature"}
-    return json.dumps(unsigned, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return json.dumps(unsigned, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
 
 
 def sign_seller_fyi_feed(feed_obj: dict[str, Any], seed32: bytes) -> dict[str, Any]:
@@ -240,15 +253,24 @@ def verify_seller_fyi_feed(
     sig_b64 = str(feed_obj.get("signature") or "").strip()
     if not sig_b64:
         return False, "Missing Ed25519 signature."
+    if feed_obj.get("signing_alg") and str(feed_obj.get("signing_alg")) != "Ed25519":
+        return False, "Unexpected signing algorithm."
     pub_b64 = (expected_pubkey_b64 or OFFICIAL_SELLER_FYI_PUBKEY_B64).strip()
     if not pub_b64 or pub_b64.startswith("__"):
         return False, "No trusted Ed25519 public key configured."
+    if feed_obj.get("signing_pubkey") and str(feed_obj.get("signing_pubkey")).strip() != pub_b64:
+        return False, "Feed signing_pubkey does not match trusted public key."
     try:
         pub_bytes = base64.b64decode(pub_b64, validate=True)
         sig_bytes = base64.b64decode(sig_b64, validate=True)
+        if base64.b64encode(sig_bytes).decode("ascii") != sig_b64:
+            return False, "Non-canonical base64 Ed25519 signature."
     except Exception:
         return False, "Malformed base64 signature or public key."
-    payload = canonical_feed_payload_bytes(feed_obj)
+    try:
+        payload = canonical_feed_payload_bytes(feed_obj)
+    except ValueError:
+        return False, "Feed payload contains non-finite JSON numbers."
     if not ed25519_verify(pub_bytes, sig_bytes, payload):
         return False, "Ed25519 cryptographic signature verification failed."
     return True, f"Verified Ed25519 signature (key {pub_bytes[:6].hex().upper()})"
@@ -431,6 +453,9 @@ def _classify_item(source: str, title: str, summary: str) -> tuple[str, str, lis
     return cat, sev, regions, caps, hint
 
 
+_MAX_FEED_HTTP_BYTES = 2 * 1024 * 1024
+
+
 def _default_http_get(url: str, timeout: int = 18) -> tuple[int, bytes]:
     req = urllib.request.Request(
         url,
@@ -440,7 +465,10 @@ def _default_http_get(url: str, timeout: int = 18) -> tuple[int, bytes]:
         },
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return int(resp.status), resp.read()
+        raw = resp.read(_MAX_FEED_HTTP_BYTES + 1)
+        if len(raw) > _MAX_FEED_HTTP_BYTES:
+            raise ValueError("Feed HTTP response exceeded 2 MiB safety cap.")
+        return int(resp.status), raw
 
 
 def parse_rss_or_atom_items(
@@ -451,6 +479,11 @@ def parse_rss_or_atom_items(
     limit: int = 20,
 ) -> list[dict[str, Any]]:
     items_out: list[dict[str, Any]] = []
+    if not xml_bytes or len(xml_bytes) > _MAX_FEED_HTTP_BYTES:
+        return items_out
+    low_head = xml_bytes[:4096].lower()
+    if b"<!doctype" in low_head or b"<!entity" in low_head:
+        return items_out
     try:
         root = ET.fromstring(xml_bytes)
     except ET.ParseError:

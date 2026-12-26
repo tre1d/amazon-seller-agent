@@ -154,7 +154,10 @@ def audit_tracked_files(repo_root: Path, forbidden_hashes: frozenset[str]) -> tu
 
 def check_markdown_links(repo_root: Path) -> list[str]:
     violations: list[str] = []
-    md_files = list(repo_root.glob("*.md")) + list((repo_root / "docs").glob("*.md"))
+    md_files = sorted(
+        p for p in repo_root.rglob("*.md")
+        if ".git" not in p.parts
+    )
     for md in md_files:
         text = md.read_text(encoding="utf-8", errors="ignore")
         rel_md = str(md.relative_to(repo_root)).replace("\\", "/")
@@ -310,8 +313,14 @@ def main(argv: list[str] | None = None) -> int:
     violations.extend(link_issues)
     print(f"[PUBLIC-CI] Checked Markdown documentation links ({len(link_issues)} issue(s)).")
 
+    for req_file in ("LICENSE", "SECURITY.md", "README.md", "CHANGELOG.md"):
+        if not (REPO_ROOT / req_file).is_file():
+            violations.append(f"Missing required public repository file: {req_file}")
+
     fyi_path = REPO_ROOT / "feeds" / "seller_fyi.json"
-    if fyi_path.is_file():
+    if not fyi_path.is_file():
+        violations.append("Missing required signed feed file: feeds/seller_fyi.json")
+    else:
         sys.path.insert(0, str(REPO_ROOT / "scripts"))
         import build_signed_seller_fyi as _fyi_mod
 

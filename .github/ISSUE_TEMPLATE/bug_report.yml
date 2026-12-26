@@ -1,0 +1,79 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in Amazon Seller Agent
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! **Never paste real Seller IDs, ASINs, SKUs, API keys, refresh tokens, local usernames, or private store revenue numbers into public GitHub issues.**
+
+  - type: input
+    id: version
+    attributes:
+      label: App Version
+      description: Found in the bottom-left sidebar or Settings -> Updates.
+      placeholder: "e.g. 2.20.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11 (x64)
+        - Windows 10 (x64)
+        - macOS (Apple Silicon / arm64)
+        - macOS (Intel / x64)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Overview Cockpit & Charts
+        - Monitor Hub (Sales, Inventory, PPC, Fees & Claims, Listings & Health)
+        - Assistant (AI Analyst, Action Queue, Guardrails, Audit Log)
+        - Data & Sync (Datasets, Calculated Metrics, SQL Explorer, Seller FYI)
+        - Accounting (COGS, Suppliers, Monthly OpEx)
+        - Settings, Vault, Windows Hello / Touch ID Lock, or Updater
+        - Local MCP Server
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly, including expected vs. actual behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Concise step-by-step instructions to reproduce the issue.
+      placeholder: |
+        1. Open Monitor -> Fees & Claims
+        2. Filter by ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized Error Message (Optional)
+      description: Paste any sanitized error message (replace store names, SKUs, ASINs, and user paths with placeholders).
+
+  - type: checkboxes
+    id: privacy_confirm
+    attributes:
+      label: Privacy & Secret Redaction Check
+      options:
+        - label: I confirm this report contains ZERO real API keys, refresh tokens, Seller IDs, ASINs, SKUs, personal file paths, or private customer/store data.
+          required: true

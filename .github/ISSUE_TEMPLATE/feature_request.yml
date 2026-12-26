@@ -1,0 +1,47 @@
+name: Feature Request
+description: Suggest an improvement, new Amazon API dataset, or workflow enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea for a new monitoring check, Amazon SP-API / Ads dataset, or UX improvement? Share it below (keep all examples synthetic — no private store identifiers or credentials).
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feature Category
+      options:
+        - New Amazon SP-API / Ads Dataset
+        - Monitoring Hub / Analytics Metric
+        - PPC Guardrails & Action Queue
+        - AI Analyst / Local MCP Tool
+        - Accounting / COGS / FX
+        - Desktop UX / Cross-Platform / Security
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Seller Problem or Goal
+      description: What workflow or operational blind spot does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you would like this to work inside Amazon Seller Agent.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy_confirm
+    attributes:
+      label: Privacy Check
+      options:
+        - label: I confirm this request contains ZERO real Seller IDs, ASINs, SKUs, API keys, or private business data.
+          required: true

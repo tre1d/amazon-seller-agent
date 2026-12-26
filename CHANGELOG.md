@@ -1,0 +1,53 @@
+# Changelog
+
+All notable public releases of **Amazon Seller Agent** are documented here.
+You can also view the per-version release timeline directly inside the app
+under **Settings → Updates & Startup**.
+
+---
+
+## [2.20.0] — 2026-12-27
+
+### Security, Safety & Cross-Platform
+- **Native Windows Hello & macOS Touch ID / Password Session Lock:** Enforced end-to-end with backend HTTP `423 Locked` protection and a Rust-held per-boot `X-Amz-Lock-Token` (UI lock can no longer be bypassed from loopback).
+- **Full macOS Parity (One Shared Codebase):** Native macOS Login Keychain storage paired with HMAC-SHA256-CTR Encrypt-then-MAC (`vault.py`), standard `~/Library/Application Support/Amazon Seller Agent/data/` storage path, and pinned SHA-256 macOS Python 3.13.3 bundling.
+- **Live Amazon Ads Execution Hardening:** Added configurable `Max Daily Budget` guardrail ceiling, `EXECUTION_UNCERTAIN` recovery state for in-flight HTTP timeouts (preventing accidental duplicate writes), read-back verification across all live `PUT` & revert paths, marketplace-local Promo Window evaluation, and word-boundary protected-brand matching.
+- **Strict Loopback & Feed Hardening:** Added strict `Content-Security-Policy` headers, hardened Ed25519 torsion & canonical base64 checks, strict official-URL allowlist validation, XML `<!DOCTYPE`/`<!ENTITY` rejection, and 35 MiB cap for local compliance PDF/EML uploads.
+- **Clean Child-Process Lifecycle:** Windows Kill-on-Close Job Object ensures zero orphan Python processes on unexpected termination, paired with graceful SQLite WAL checkpoint shutdown.
+
+### Analytics, Calculated Metrics & Financial Accuracy
+- **Renamed "Gold Metrics" → "Calculated Metrics"** throughout the UI for immediate clarity, with clean domain separation between `gold_amz_sku_economics_day` (pure Amazon economics) and `gold_biz_sku_profitability_day` (with pro-rata `allocated_opex` and `net_profit`), backed by a zero-duplication `gold_sku_profitability_day` SQLite `VIEW`.
+- **More Accurate Inventory & Fee Audits:** Continuous calendar-day sales velocity (preventing sparse-SKU velocity inflation), US-hub NA AWD anchoring, RWR FBM/stale-sync filtering, foreign-currency COGS FX conversion on reimbursement valuation, unit-normalized Cubiscan dimension drift, and FX-converted cross-currency Overview rollups.
+
+### UI & Public Storefront Polish
+- **Reserved `Sign in with Amazon` Slot:** Clean visibly disabled/greyed-out card (`Coming Soon · Pending Amazon Appstore Approval`) in **Settings → Connections**.
+- **Command Search (`Ctrl+K`), Accessibility & Charts:** Visual-order keyboard navigation, focus trap, WCAG AA contrast refinements, calendar-aligned `Prior Period` dashed series comparison, and Compliance Inbox drag-and-drop uploads.
+
+---
+
+## [2.19.0] — 2026-12-26
+- **Signed Amazon Changes & Policy Feed (`Seller FYI`):** Daily Ed25519-signed CDN feed aggregating official SP-API Changelog, Amazon Ads API Release Notes, SP-API Schema Models, and curated 3P policy alerts with local store relevance filtering.
+- **Global Command & Settings Search (`Ctrl+K`):** Instant search across navigation tabs, monitoring hubs, settings cards, and datasets.
+- **Simplified Sidebar Nomenclature** across Overview, Monitor, Assistant, Data, and Settings.
+
+## [2.18.0] — 2026-12-26
+- **Clean Amazon vs. Business Domain Split (`AMZ Only` vs `AMZ + BIZ`):** Separated pure Amazon economics from private COGS/OpEx profitability across the Monitoring Hub, Action Queue, and Audit Log.
+- **FBA Fee & Cubiscan Drift Monitor:** Tracks per-unit fulfillment fee jumps and dimension/weight re-measurements across `fact_fba_fee_preview_snapshot` and shipment breakdowns.
+- **Special Events & Compliance Inbox:** Surfaces damaged/reimbursed inventory events and stores expiring tax/compliance notices (e.g., 7-day tax report PDFs/emails) locally.
+
+## [2.17.0] — 2026-12-26
+- **9-State Inventory Runway FSM:** Eliminated misleading "Healthy" badges on zero-stock/idle SKUs; added local Supplier Lead Time & MOQ tracking plus configurable cover-day thresholds.
+- **Page-View-Weighted Featured Offer (Buy Box) Tracking** & **Exclusive Brand / Hijacker Watch**.
+- **Campaign-Level PPC Monitoring** & **Interactive Multi-Metric Overview Chart** with CSV export.
+
+## [2.16.0] — 2026-12-26
+- **5-Screen Monitoring Hub:** Sales & Profitability, Inventory & Cover, Advertising & PPC, Fees & Claims, and Listings & Health.
+- **Unmetered CDN-First Auto-Updater:** Zero GitHub API rate-limit (`HTTP 403`) errors when checking for signed releases.
+
+## [2.15.0] — 2026-12-26
+- **Store Readiness Gate (`S0–S6`) & 4 Bundled Amazon Domain Skills:** Prevents built-in and MCP AI agents from diagnosing unconnected or half-synced stores.
+- **Local MCP Server v2:** Added resources, prompts, COGS privacy toggle (`mcp_expose_cogs`), and SHA-256 skill digest tracking.
+
+## [2.14.0] — 2026-12-25
+- **Per-ASIN Return Defect Attribution & 4-DB Medallion Architecture:** Isolated immutable raw Bronze data (`warehouse.sqlite3`) from offline-rebuilt Calculated Metrics (`analytics.sqlite3`), private accounting (`internal_accounting.sqlite3`), and app state (`agent_state.sqlite3`).
+- **Interactive Analyst Charts, Persistent Chats, Editable Prompts & Turn Telemetry.**
