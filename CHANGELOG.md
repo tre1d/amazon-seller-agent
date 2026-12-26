@@ -6,6 +6,18 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.22.2] — 2026-12-27
+
+### Data & Sync Layout & Compact Store Data Timeline
+- **Sync Status & Controls Moved to Top (`Data & Sync → Datasets`):** Live sync progress, active worker details, and `Sync Scope` controls now sit front-and-center at the very top of `Datasets`, followed by a single-row 5-card warehouse summary strip.
+- **Compact Store Data Timeline & Concise Labels:** Condensed the timeline into a sleek high-density panel (~40% shorter) with inline legend (`Archived`, `Downloaded`, `Available`, `Expired`, `Live State`), short domain names (`Returns & Reimbursements`, `Advertising`, `Brand Analytics`, `Catalog & Health`), single-line `Window · Coverage` readouts, and concise hover tooltips for explanations.
+
+### Timeline & Coverage Accuracy Fixes
+- **Fixed False Green `Archived` Bar on `Finances & Settlements`:** Lingering `Open` multi-currency financial event groups (`group_end IS NULL`) that remain live on Amazon's API are no longer classified as past-cutoff archived history, and the timeline only paints green `Archived` segments across genuinely archived past-cutoff spans.
+- **Fixed `Catalog & Health` Live-State Coverage:** Metadata-only control/snapshot tables (`synced_at` only) are no longer penalized as `1/90d = 1.1%`, restoring accurate `Live State` reporting across Catalog, Listings & Health.
+
+---
+
 ## [2.22.1] — 2026-12-27
 
 ### Date Normalization & Coverage Accuracy
