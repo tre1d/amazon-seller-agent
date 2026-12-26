@@ -6,6 +6,19 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.21.0] — 2026-12-27
+
+### Store Data History Timeline & Registration Detection
+- **Store Data History Timeline (`Data & Sync → Datasets`):** Interactive horizontal timeline spanning your store's Amazon registration/launch date through today across all 7 Amazon data domains, visualizing **Archived Locally (Past Cutoff)**, **Downloaded (Live API Window)**, **Available on Amazon**, and **Expired Off Amazon** segments with exact rolling API cutoff markers and click-to-filter navigation.
+- **Automatic Registration Detection + Seller Confirmation:** Auto-detects store inception from earliest Amazon listing `open-date`, financial settlement groups, or synced records (and probes `/sellers/v1/account` for business type / selling plan), with inline date confirmation/reset and accurate expected-window clamping for newer stores.
+
+### Sync Reliability & `GET_FBA_REIMBURSEMENTS_DATA` Fixes
+- **Fixed `GET_FBA_REIMBURSEMENTS_DATA` `FATAL` Errors:** Clamps SP-API async report `dataEndTime` strictly to `<= now UTC - 5 min` (eliminating future-timestamp `FATAL` rejections), pulls full 18-month history newest-first in 60-day slices, and automatically subdivides `FATAL` slices into 30-day windows while handling empty historical slices gracefully.
+- **Non-Destructive Smart Resume & Monotonic Progress `%`:** Clicking **Download Everything Available** while a batch is active or after a partial sync now preserves completed/running items and skips datasets cleanly synced within the last 12 hours instead of resetting progress back toward `0%` (with an explicit **Force re-download** toggle when a full re-pull is desired).
+- **Anti-Starvation Worker Scheduling & Per-Week Brand Analytics Resume:** Limits heavy multi-week Brand Analytics streams (`10M+` rows/week) to at most 1 concurrent worker so the other 2 workers finish standard SP-API & Ads datasets without stalling, skips already-archived finalized weeks on resume, and reports live intra-item chunk progress (`[i/N]`).
+
+---
+
 ## [2.20.0] — 2026-12-27
 
 ### Security, Safety & Cross-Platform
