@@ -6,6 +6,17 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.22.1] — 2026-12-27
+
+### Date Normalization & Coverage Accuracy
+- **Fixed `MM/DD/YYYY` & `MM/YYYY` Date Normalization (`catalog_engine.py`):** Amazon's US FBA Ledger Detail (`ext_sp_fba_ledger_event`, `ext_sp_transfer_record`, `ext_get_ledger_detail_view_data`) and Monthly Summary (`ext_get_ledger_summary_view_data`) TSV reports format dates as `MM/DD/YYYY` and `MM/YYYY`, which previously sorted lexicographically before `YYYY-MM-DD` cutoffs and falsely classified thousands of active-window rows as "Archived Locally (Past Amazon Cutoff)". Added pure-SQLite & Python normalization across ISO, `MM/DD/YYYY`, `MM/YYYY`, `YYYY/MM/DD`, `DD.MM.YYYY`, and blank settlement dates so date spans and dual-window coverage counts are exact.
+
+### Menus, Dropdowns & Selection Polish
+- **Theme-Aware Custom `<select>` Controls App-Wide:** Replaced overlapping browser-native chevrons with crisp dark/light SVG chevrons, generous right text clearance (`32px` standard / `26px` compact), `text-overflow: ellipsis`, uniform `32px`/`28px` control heights matching adjacent inputs, and wider `.form-grid` tracks (`240px`).
+- **Cleaner Single-Row Layouts & Concise Labels:** Tightened verbose option text across `Data & Sync` (`Sync Scope`, `All Categories`, `SQL Explorer`, `Schedule`), `Assistant` (`Model`, `Reasoning`, `Context Cap`, `Action Queue` filters, `Promo Shield`), `Settings` (`MCP`, `Updates`), and `Overview` (`Compare` chart selector); consolidated the 11 dataset filter pills and `Sync Scope` bar onto clean single rows; fixed rightmost x-axis date clipping on Overview/Analyst charts.
+
+---
+
 ## [2.22.0] — 2026-12-27
 
 ### AI Context & Long-Context Surcharge Guardrails
