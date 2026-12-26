@@ -11,16 +11,19 @@ This guide walks you from a fresh installation to a fully synced, guardrail-prot
 3. The installer automatically checks for Microsoft Edge WebView2 and installs it if needed. Python `3.13` is bundled directly inside the application folder — no separate Python or Node.js installation is required.
 
 ### Staying Up to Date
-- Amazon Seller Agent automatically checks for signed updates on startup and every 30 minutes in the background.
+- Amazon Seller Agent automatically checks for signed updates on startup and every 30 minutes in the background using unmetered GitHub release CDN manifests (zero GitHub account or API rate limits).
 - Click the version indicator in the bottom-left sidebar at any time to open **Settings → Updates & Startup**, review the per-version **Release Timeline**, and click **Install & Restart** (active downloads pause safely and automatically resume after restart).
 
 ---
 
-## 2. Connect Your Amazon Credentials
+## 2. Connect Your Amazon Store
 
 All credentials are encrypted locally using **Windows DPAPI** bound to your OS user account and never leave your machine except to authenticate directly with Amazon's official APIs.
 
-### Seller Central (SP-API)
+### Sign in with Amazon (1-Click OAuth) — Coming Soon
+> **Reserved in-app today (`Settings → Connections & AI`):** Once Amazon Selling Partner Appstore registration is approved, shop owners will be able to authorize Seller Central and Amazon Advertising in a single click using standard OAuth 2.0 (PKCE S256) with zero developer credentials required.
+
+### Available Today: Direct Self-Authorized API Keys (SP-API)
 One SP-API credential covers an entire Amazon API region:
 - **NA (North America):** US, CA, MX, BR
 - **EU (Europe & MENA):** UK, DE, FR, IT, ES, NL, SE, PL, BE, IE, TR, AE, SA, EG, IN, ZA
