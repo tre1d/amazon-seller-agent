@@ -6,6 +6,15 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.24.0] — 2026-12-27
+
+### Phase 1 — Sync Reliability, Accurate Coverage & Store Readiness Single Source of Truth
+- **Live Sync Crash & Rate-Limit Fixes (`live_sync.py`, `datasets.py`, `warehouse_db.py`):** Fixed `sp_listing_item`, `sp_listing_restriction`, and `sp_competitive_offer_snapshot` natural-key ingestion crashes, enforced date-window matching when reusing `DONE` reports on HTTP 429 `createReport`, aligned 12-month Brand Analytics Repeat Purchase and 760-day Data Kiosk lookbacks, added early-stop streaming once Search Terms hits `max_rows`, and enforced strict single-worker Brand Analytics queue concurrency.
+- **Accurate Dual-Window Coverage & Smart Resume (`catalog_engine.py`, `ingestion_manager.py`):** Classified sparse event logs (returns, replacements, settlements, promotions, reimbursements) and monthly-billed FBA fee reports so coverage measures actual covered span / billing months rather than demanding daily rows; anchored Store Data Timeline cutoffs to populated domain tables (eliminating phantom amber gaps); scoped physical warehouse inspection cleanly per marketplace; and updated smart-resume so tables with incomplete historical backfills are queued instead of 24h fresh-skipped.
+- **Honest Store Readiness & Zero Timeline Hover Bounce (`store_readiness.py`, `OverviewView.tsx`, `DataSyncView.tsx`, `App.tsx`):** Unified Overview readiness pills (`SYNCING`, `PARTIAL (X%)`, `READY`) with Data & Sync coverage and live queue activity, sorted required setup actions ahead of optional steps, defaulted `Refresh Recent` to 14 days, surfaced `PAUSED` and failed sync states cleanly in Sidebar/Footer, and locked the Store Data Timeline footer tip to a fixed 1-line reserved height (`0.0px` hover shift).
+
+---
+
 ## [2.23.0] — 2026-12-27
 
 ### Oldest-First Backfill & Expiring-Edge Protection
