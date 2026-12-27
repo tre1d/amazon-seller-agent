@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.26.0] — 2026-12-27
+
+### Compact Tables, Numeric Consistency & Zero-Shift Drawers
+- **Compact 1–2 Line SKU/ASIN Cells:** Replaced stacked 4-line SKU cells across Inventory, Profitability, Fees & Claims, and Listings & Health with compact rows and inline Amazon product page (`↗`) and Seller Central (`SC`) shortcuts.
+- **Unit-in-Header & Precision Standard:** Moved measurement units (`Units`, `Days`, `%`, `u/day`, currency, `/ unit`) into a dedicated second header line; standardized Inventory stock cover to whole days, velocities and percentages to fixed 1-decimal tabular figures, executive KPI cards to whole currency (with exact 2-decimal values on hover), and Accounting landed unit costs to 4 decimal places.
+- **Zero-Layout-Shift Slide-Over Drawers & Update Toast:** Moved Bulk CSV Import, Saved Conversations, Saved Prompts, SKU Supplier details, and the Schema Catalog log into right-anchored slide-over drawers, and replaced the pushing top update bar with a floating notification toast.
+- **UI & Formatting Fixes:** Corrected the default sort column on Search Terms, removed duplicate Turn Finder controls, and fixed AI usage cost display for amounts of \$0.01 and above.
+
+---
+
 ## [2.25.0] — 2026-12-27
 
 ### Inventory Thresholds, Guardrails & Settings Consistency
