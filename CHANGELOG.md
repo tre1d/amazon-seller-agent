@@ -6,6 +6,15 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.27.1] — 2026-12-27
+
+### Faster Store Switching & Instant Sync Queue Controls
+- **Instant Store Switching & Zero Stuck Data:** Fixed a polling race condition where switching from a smaller marketplace back to a larger primary store during an active sync could leave the smaller store's numbers stuck on screen; switching stores now cancels superseded background reads immediately and displays a clear loading state across Data & Sync, Monitor, and Accounting.
+- **Responsive Pause, Resume & Cancel Controls:** Replaced heavy overlapping full-store polls during active downloads with lightweight queue-only status checks so Pause, Resume, and Cancel execute immediately without waiting behind background reads, and unlocked follow-up controls right after each action completes.
+- **Faster Data & Sync Loading & Cross-Store Queue Label:** Consolidated warehouse coverage scans into single-pass queries with WAL-aware single-flight caching (cutting repeated store switches from multiple seconds to milliseconds), and labeled the Sync Queue banner with the syncing storefront when browsing another country.
+
+---
+
 ## [2.27.0] — 2026-12-27
 
 ### Modular Architecture, Faster Bundles & Unified CSV Exports
