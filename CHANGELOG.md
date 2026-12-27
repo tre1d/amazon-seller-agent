@@ -6,6 +6,15 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.27.0] — 2026-12-27
+
+### Modular Architecture, Faster Bundles & Unified CSV Exports
+- **Modular View & Shared Component Architecture:** Split Monitoring, Assistant, Data & Sync, and Settings screens into focused per-domain modules backed by shared badge, filter-bar, sortable-header, and action-label components.
+- **Modular Stylesheets & Route Chunking:** Split CSS into 5 cascade-preserving modules, removed 23 unused legacy CSS rule blocks, and enabled Vite route-level chunking for faster app startup and zero oversized bundle warnings.
+- **Standardized BOM-Safe CSV Exports:** Unified all in-app CSV exports — including Store Analyst chart and table exports — onto UTF-8 with BOM and native desktop save-file dialogs so exported spreadsheets open cleanly in Excel.
+
+---
+
 ## [2.26.0] — 2026-12-27
 
 ### Compact Tables, Numeric Consistency & Zero-Shift Drawers
