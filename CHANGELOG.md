@@ -6,6 +6,19 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.23.0] — 2026-12-27
+
+### Oldest-First Backfill & Expiring-Edge Protection
+- **Furthest-Date-First Backfills Across All Multi-Window Drivers (`live_sync.py`):** Switched `chunk_date_windows`, SP-API async reports, Data Kiosk, Order Metrics, FBA Ledger Summary, FBA Reimbursements, Finances v2024, Brand Analytics (Weekly & Monthly), and Amazon Ads reports to pull strictly **oldest-first (`[furthest_date → today]`)** so historical days closest to Amazon's rolling cutoff are secured locally before midnight moves the window forward.
+- **Self-Healing Monotonic Resume & Gap Backfill (`compute_backfill_sync_windows`):** Interrupted oldest-first downloads resume seamlessly from where they paused without re-downloading archived months, and partially-synced tables with an older unfetched tail automatically backfill `[hard_floor → earliest_stored - 1]` oldest-first before refreshing recent maturity days. User-confirmed store registration dates safely clamp the earliest probe floor.
+- **Resilient Out-of-Retention & Ads v3 Handling:** Older rejected slices (`FATAL`/`CANCELLED`/`400`/`422`) now skip forward cleanly instead of aborting the dataset (while `403` permission errors still stop immediately). On Ads Reporting v3 accounts (`95d`/`65d` limits), a single probe caches v3 mode and jumps straight to the oldest v3-valid date with zero wasted calls.
+- **Shortest-Retention Queue Priority (`ingestion_manager.py`):** Within each sync tier, shorter-retention datasets (`1d` live snapshots → `65d`/`95d` Ads → `180d` Ledger → `12m–24m` history) run first so fastest-expiring data is captured immediately.
+
+### Monitor UX Clarity
+- **Unambiguous `Export Open Claims (N) (.csv)` Button (`Monitor → Fees & Claims`):** Moved the claim packet CSV export inside the **Open Claims** tab (instead of the shared 4-tab header), added the live open-claim count, and disabled the button when `0` open claims exist so it never downloads an empty header-only file.
+
+---
+
 ## [2.22.2] — 2026-12-27
 
 ### Data & Sync Layout & Compact Store Data Timeline
