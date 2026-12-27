@@ -6,6 +6,15 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.27.2] — 2026-12-27
+
+### Local Server Concurrency & Sync Control Reliability
+- **Higher Local Request Queue Capacity & Retry:** Increased the local backend TCP listen backlog from 5 to 128 and added a single transient retry on read requests so parallel multi-panel refreshes never drop connections on Windows with `Failed to fetch`.
+- **Authoritative Queue Controls:** Added monotonic ordering to background queue polls so a poll already in flight can never overwrite a Pause, Resume, or Cancel action that just completed.
+- **Single-Shot Startup Update Check:** Fixed the background update check timer so it runs once on startup and every 30 minutes rather than re-triggering on preference or banner updates.
+
+---
+
 ## [2.27.1] — 2026-12-27
 
 ### Faster Store Switching & Instant Sync Queue Controls
