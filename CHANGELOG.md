@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.28.0] — 2026-12-27
+
+### Persisted Per-Store Sync Plans & Autonomous Daily Refresh
+- **Remembered Per-Store Sync Plans:** Replaced the repetitive manual scope selector with a persistent per-store **Store Sync Plan** drawer (`Recommended`, `Everything Available`, `Core Essentials`, or `Custom Domains`, plus optional history depth and refresh interval) saved permanently per storefront across restarts and updates.
+- **Autonomous Daily Refresh & Polite Auto-Retry:** Upgraded the background scheduler to finish remaining historical windows for your saved Sync Plan automatically, retry temporary Amazon 429 rate-limit and slow-report timeout errors with exponential backoff (while skipping permanent 403/unconfigured endpoints), refresh every planned dataset daily using your SP-API and Ads attribution maturity windows, and keep intraday stock and Ads campaign settings updated.
+- **No More Infinite Re-Backfills:** Recorded completed historical scan boundaries so sparse-activity tables never loop re-downloading empty date windows, upgraded async SP-API reports to watermark-aware incremental windowing, and handled expired oldest Data Kiosk slices cleanly without aborting newer periods.
+- **Live Plan & Schedule Status:** Added clear plan status badges (`Caught Up` with next daily refresh countdown, `Auto-Retrying` countdown with inspectable details, or `Syncing`) on Data & Sync and an **Active Store Sync Plan** summary card on the Schedule tab.
+
+---
+
 ## [2.27.2] — 2026-12-27
 
 ### Local Server Concurrency & Sync Control Reliability
