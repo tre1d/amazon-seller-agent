@@ -6,25 +6,32 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.25.0] — 2026-12-27
+
+### Inventory Thresholds, Guardrails & Settings Consistency
+- **Inventory Runway Guardrail & Unified Safety Limits:** Fixed the inventory runway safety check on live Amazon Ads proposals so low-cover SKUs are blocked from bid increases, and unified guardrail settings (Target ACoS, Max CPC, Max Daily Budget, Min Negation Clicks, Low Cover days, and protected brand terms) across PPC Optimizer, AI Analyst, Store Health Check, and local MCP.
+- **Inventory Thresholds Placement & Validation:** Moved **Thresholds** directly next to the Inventory filter pills with inline validation feedback, expanded configurable ranges (Critical/Low/AWD cover up to 365 days, Overstock up to 1,095 days), added configurable Safety Buffer (0–90 days), and propagated threshold changes across stock runway, proactive stockout alerts (including automatic clearing of resolved alerts), and regional rollups.
+- **Isolated Preference Saves & Live Propagation:** Scoped Display and Update Channel saves so editing one settings section no longer overwrites unrelated settings (theme, MCP, Accounting, or sync schedule); connected live FX rates to internal accounting COGS/OpEx, wired Fiscal Year Start into the `YTD` date preset, applied Reporting Currency changes immediately to regional/global rollups, scoped Promo Window edits to the active marketplace in marketplace-local time, and honored the Auto-Ingest New Schemas toggle and schedule interval updates immediately.
+
+---
+
 ## [2.24.0] — 2026-12-27
 
-### Phase 1 — Sync Reliability, Accurate Coverage & Store Readiness Single Source of Truth
-- **Live Sync Crash & Rate-Limit Fixes (`live_sync.py`, `datasets.py`, `warehouse_db.py`):** Fixed `sp_listing_item`, `sp_listing_restriction`, and `sp_competitive_offer_snapshot` natural-key ingestion crashes, enforced date-window matching when reusing `DONE` reports on HTTP 429 `createReport`, aligned 12-month Brand Analytics Repeat Purchase and 760-day Data Kiosk lookbacks, added early-stop streaming once Search Terms hits `max_rows`, and enforced strict single-worker Brand Analytics queue concurrency.
-- **Accurate Dual-Window Coverage & Smart Resume (`catalog_engine.py`, `ingestion_manager.py`):** Classified sparse event logs (returns, replacements, settlements, promotions, reimbursements) and monthly-billed FBA fee reports so coverage measures actual covered span / billing months rather than demanding daily rows; anchored Store Data Timeline cutoffs to populated domain tables (eliminating phantom amber gaps); scoped physical warehouse inspection cleanly per marketplace; and updated smart-resume so tables with incomplete historical backfills are queued instead of 24h fresh-skipped.
-- **Honest Store Readiness & Zero Timeline Hover Bounce (`store_readiness.py`, `OverviewView.tsx`, `DataSyncView.tsx`, `App.tsx`):** Unified Overview readiness pills (`SYNCING`, `PARTIAL (X%)`, `READY`) with Data & Sync coverage and live queue activity, sorted required setup actions ahead of optional steps, defaulted `Refresh Recent` to 14 days, surfaced `PAUSED` and failed sync states cleanly in Sidebar/Footer, and locked the Store Data Timeline footer tip to a fixed 1-line reserved height (`0.0px` hover shift).
+### Sync Reliability, Coverage Accuracy & Store Readiness
+- **Sync Fixes & Rate-Limit Stability:** Fixed crashes when syncing Listings Items, Listings Restrictions, and Competitive Pricing; enforced date-window matching when reusing throttled SP-API reports; aligned 12-month Brand Analytics Repeat Purchase and 760-day Data Kiosk lookbacks; limited Brand Analytics to one concurrent worker; and added early-stop streaming on large Search Terms downloads.
+- **Accurate Coverage & Smart Resume:** Updated coverage calculations for event-based tables (returns, replacements, settlements, promotions, reimbursements) and monthly FBA fee bills to reflect covered date spans and billing months; anchored Store Data Timeline cutoffs to populated tables to remove false amber gaps; scoped warehouse coverage per marketplace; and updated Smart Resume so tables with incomplete historical ranges are queued instead of skipped.
+- **Aligned Store Readiness & Stable Timeline Layout:** Synchronized Overview Store Readiness pills (`Syncing`, `Partial (%)`, `Ready`) with Data & Sync coverage and live queue state, ordered required onboarding actions before optional ones, defaulted **Refresh Recent** to 14 days, surfaced `Paused` and `Failed` sync states in the sidebar and footer, and reserved a fixed footer line under the Store Data Timeline so hovering never shifts layout height.
 
 ---
 
 ## [2.23.0] — 2026-12-27
 
-### Oldest-First Backfill & Expiring-Edge Protection
-- **Furthest-Date-First Backfills Across All Multi-Window Drivers (`live_sync.py`):** Switched `chunk_date_windows`, SP-API async reports, Data Kiosk, Order Metrics, FBA Ledger Summary, FBA Reimbursements, Finances v2024, Brand Analytics (Weekly & Monthly), and Amazon Ads reports to pull strictly **oldest-first (`[furthest_date → today]`)** so historical days closest to Amazon's rolling cutoff are secured locally before midnight moves the window forward.
-- **Self-Healing Monotonic Resume & Gap Backfill (`compute_backfill_sync_windows`):** Interrupted oldest-first downloads resume seamlessly from where they paused without re-downloading archived months, and partially-synced tables with an older unfetched tail automatically backfill `[hard_floor → earliest_stored - 1]` oldest-first before refreshing recent maturity days. User-confirmed store registration dates safely clamp the earliest probe floor.
-- **Resilient Out-of-Retention & Ads v3 Handling:** Older rejected slices (`FATAL`/`CANCELLED`/`400`/`422`) now skip forward cleanly instead of aborting the dataset (while `403` permission errors still stop immediately). On Ads Reporting v3 accounts (`95d`/`65d` limits), a single probe caches v3 mode and jumps straight to the oldest v3-valid date with zero wasted calls.
-- **Shortest-Retention Queue Priority (`ingestion_manager.py`):** Within each sync tier, shorter-retention datasets (`1d` live snapshots → `65d`/`95d` Ads → `180d` Ledger → `12m–24m` history) run first so fastest-expiring data is captured immediately.
-
-### Monitor UX Clarity
-- **Unambiguous `Export Open Claims (N) (.csv)` Button (`Monitor → Fees & Claims`):** Moved the claim packet CSV export inside the **Open Claims** tab (instead of the shared 4-tab header), added the live open-claim count, and disabled the button when `0` open claims exist so it never downloads an empty header-only file.
+### Oldest-First Backfills & Expiring-Edge Protection
+- **Oldest-Date-First Backfills:** Switched multi-window historical backfills (SP-API reports, Data Kiosk, Order Metrics, FBA Ledger, FBA Reimbursements, Finances, Brand Analytics, and Amazon Ads) to download oldest dates first so historical days closest to Amazon's rolling cutoff are archived before the window moves forward.
+- **Monotonic Resume & Gap Backfill:** Interrupted downloads resume without re-downloading archived months, partially synced tables automatically backfill missing older periods first, and confirmed store registration dates clamp the earliest fetch boundary.
+- **Out-of-Retention & Ads v3 Handling:** Expired historical slices skip forward cleanly instead of aborting the dataset, and Ads Reporting v3 accounts jump directly to the valid 95-day/65-day boundary without wasted requests.
+- **Shortest-Retention Queue Priority:** Within each sync tier, shorter-retention datasets (daily snapshots, then Ads reports, then multi-year history) sync first.
+- **Open Claims CSV Export Clarity:** Moved **Export Open Claims (N) (.csv)** inside **Monitor → Fees & Claims → Open Claims** and disabled it when zero open claims exist.
 
 ---
 
