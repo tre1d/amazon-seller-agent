@@ -6,6 +6,15 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.28.1] — 2026-12-28
+
+### Inline `(i)` Term Definitions Across All Screens
+- **Viewport-Safe `(i)` Popovers:** Added a compact, hover-and-click `(i)` info button with keyboard Escape support and zero layout shift or clipping inside tables, metric cards, and drawers.
+- **Guardrails, Advertising & Profitability:** Added plain-English definitions for Target ACoS, Max CPC Bid, Max Daily Budget, Min Clicks Before Negation, Bleeder/Pause Shield, Blended ACoS, Zero-Order Bleed, Dynamic Bids (Up & Down), CVR, Amazon Net Proceeds (Pre-COGS), Contribution Profit, and Break-Even ACoS.
+- **Inventory, Fees, Listings, Accounting, Schedule & MCP:** Added plain-English definitions for Inventory Valuation (Landed/FOB), Cover & AWD Transfer thresholds, Safety Buffer, Overstock Min Units, MOQ, FBA Fee & Cubiscan Drift, Special Financial Events, Weighted Featured Offer (Buy Box), Brand Analytics SQP, ODR/LSR/VTR, Landed COGS, Off-Amazon OpEx, Effective From Date, Factory/FOB & 3PL/Prep costs, Ads/SP-API maturity windows, and Local MCP settings.
+
+---
+
 ## [2.28.0] — 2026-12-27
 
 ### Persisted Per-Store Sync Plans & Autonomous Daily Refresh
