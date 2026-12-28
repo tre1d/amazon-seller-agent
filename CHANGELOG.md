@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.29.0] — 2026-12-28
+
+### Recurring Charges & Storage Viewer + Complete P&L Integration
+- **Recurring Charges Viewer (`Monitor → Profitability → Recurring Charges`):** Displays a 4-card summary strip (`Total Recurring Charges`, `Storage & AWD`, `Account Charges Deducted`, and `Latest Month vs. Prior Month`), an interactive monthly trend chart, a category breakdown translating raw Amazon billing codes (such as `STARStorageBilling` → **AWD Monthly Storage**), a per-SKU storage breakdown (FBA Base Storage, Storage Utilization Surcharge, Aged Inventory Surcharge, and AWD storage), and a filterable, CSV-exportable Charge Ledger.
+- **Complete P&L Integration Without Double-Counting:** Account-level recurring charges not present in SKU Economics (such as the monthly Professional Selling Plan subscription, Deals/Vine/Coupon fees, and unallocated inbound or capacity fees) are now deducted directly from **Amazon Net Proceeds**, daily Net Proceeds trends, and **True Net Profit**, while SKU-allocated storage and AWD charges remain transparently itemized without being subtracted twice.
+- **Dedicated Storage Column in SKU P&L:** Separated per-SKU **Storage** into its own sortable column in **SKU P&L Waterfall** so storage-heavy SKUs stand out immediately.
+- **Quick Search & Calculated Metrics:** Added **Recurring Charges & Storage Fees** to Command Search (`Ctrl+K`) and added the recurring charges table to Calculated Metrics for SQL Explorer and Store Analyst queries.
+
+---
+
 ## [2.28.1] — 2026-12-28
 
 ### Inline `(i)` Term Definitions Across All Screens
