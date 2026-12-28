@@ -6,6 +6,15 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.34.0] — 2026-12-29
+
+### Accounting-Style P&L Income Statement, Multi-Month P&L Table & Accurate Sync Progress %
+- **Store & SKU P&L Statement (`Monitor → Profitability → SKU P&L Waterfall`):** Adds an accounting-style hierarchical Income Statement right alongside the P&L Waterfall chart, breaking down **Revenue** (`Gross Ordered Sales`, `Refunds & Returns`, `Net Sales`), **Amazon Selling & Fulfillment Fees** (`Referral Fees`, `FBA Fulfillment Fees`, `Other Amazon Fees`, `FBA & AWD Storage`, `Account-Level Recurring Charges`, `Total Amazon Fees`), **Advertising** (`Sponsored Advertising Spend` with TACoS), **Amazon Net Proceeds (Pre-COGS)**, and **Business Costs** (`Landed COGS`, `Contribution Margin`, `Off-Amazon OpEx`, and double-ruled **True Net Profit**).
+- **Unit Economics & Monthly Columns:** Displays exact **Amount**, **% of Sales**, and **Per Unit** economics for both the Entire Store and any selected SKU, plus a **Monthly** toggle for multi-month P&L columns (with sticky `Line Item` headers, `Total`, and `% Sales`), **Waterfall + P&L / Chart Only / P&L Table** display switching, and one-click P&L CSV export.
+- **Accurate Sync Progress & Warehouse Coverage %:** Prevents running queues from ever rounding up to `100%` while jobs are still active (capping active batch progress at `99%` until `IDLE`), switches the sidebar and footer active indicators to clear `done/total` counts (e.g. `153/154`) so queue progress never clashes with Store History Coverage %, shows active batch job counts cleanly, and uses verified backfill watermarks plus monthly/weekly Amazon publication lag so completed domains accurately reach `100%` without phantom missing periods on zero-order days or unpublished current months/weeks.
+
+---
+
 ## [2.33.0] — 2026-12-28
 
 ### Faster Non-Stalling Syncs, Interactive P&L Waterfall Bridge & Categorized Guardrails
