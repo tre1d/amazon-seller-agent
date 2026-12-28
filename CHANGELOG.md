@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.30.0] — 2026-12-28
+
+### Governed 7d / 14d Post-Action Impact Tracking & Outcomes Audit
+- **Action Outcomes & ROI Scorecard (`Assistant → Audit Log → Outcomes & ROI`):** Evaluates every live-applied Sponsored Ads change across full 7-day and 14-day Pre vs. Post windows (excluding partial execution Day 0 in marketplace-local time) with daily-rate normalization, post-click attribution settlement lag gating, sibling campaign DiD context, and a zero-CLS detail drawer.
+- **Confounding & Revert Integrity:** Separates reverted actions, overlapping Promo Windows, concurrent campaign/entity edits, advertised ASIN stockouts, and low-sample periods into explicit non-causal verdicts (`Reverted`, `Pending`, `Promo Overlap`, `Confounded`) instead of mislabeling noisy swings as wins or losses.
+- **Advisory-Only Rollback Signals & Anti-Thrashing Protection:** Flags settled negative outcomes (and 7-day zero-order spend spikes) for human-approved revert review without ever auto-reverting; fixes keyword attribution re-sync deduplication, prevents reverted cuts from tripping the 2-cut pause breaker, and suppresses automatic re-escalation on pending or recently reverted keywords.
+- **Store Analyst, Local MCP & Sync Plan Polish:** Exposes pure-Amazon action outcomes (`gold_amz_action_outcomes` + `get_action_outcomes` MCP tool) while keeping COGS-based net profit impact (`gold_biz_action_outcomes`) strictly gated behind the private COGS toggle, adds `(i)` definitions for outcome metrics, and prevents background status polls from resetting unsaved selections inside the Store Sync Plan drawer.
+
+---
+
 ## [2.29.0] — 2026-12-28
 
 ### Recurring Charges & Storage Viewer + Complete P&L Integration
