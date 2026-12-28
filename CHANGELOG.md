@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.33.0] — 2026-12-28
+
+### Faster Non-Stalling Syncs, Interactive P&L Waterfall Bridge & Categorized Guardrails
+- **Eliminates Endless Sync Loops & Shifting Progress %:** Serializes async Amazon Ads report execution to one active job at a time (preventing multi-worker Ads API v3 `PENDING` stalls), caps live Ads report poll waits at 4 minutes instead of 18–28 minutes, automatically fast-skips Sponsored Brands and Sponsored Display reports on accounts with zero SB/SD campaigns, reuses superset cached `spCampaigns` reports across related datasets with a 10-minute timeout circuit breaker, enforces monotonic batch progress %, and spaces transient auto-retries to 45m / 3h / 12h (max 3 attempts).
+- **Non-Blocking Background Refresh Readiness:** Routine Daily Refreshes, Live Stock Pulses, and Auto-Retries on already-populated stores no longer downgrade **Overview → Store Readiness** to a blocking `Syncing` warning or tell you to wait for core tables; instead they display a quiet, single-line background refresh bar with exact batch type and `done/total` counts (and show `Pulse` in the sidebar during quick live inventory pulses).
+- **Interactive Store & SKU P&L Waterfall (`Monitor → Profitability → SKU P&L Waterfall`):** Clicking **P&L Waterfall →** from Overview now lands directly on a live, mathematically reconciling **P&L Waterfall** bridge chart (`Ordered Sales` → `Refunds` → `Referral Fees` → `FBA & Other` → `Storage` → `Account Charges` → `Ad Spend` → `Net Proceeds` → `Landed COGS` → `Off-Amazon OpEx` → `True Net Profit`) with dashed bridge connectors, value callouts, `% of Gross Sales` hover details, per-SKU waterfall inspection from the table or dropdown, and CSV export.
+- **Categorized Guardrails Layout (`Assistant → Guardrails`):** Reorganizes Marketplace Safety Limits and the Promo Window Calendar into three clear categories (**Profitability & Spend Ceilings**, **Negation Gates & Execution Safety Locks**, and **Promo Window Calendar**) with stacked vertical controls on the left and always-visible plain-English explanations with live threshold previews on the right.
+
+---
+
 ## [2.32.0] — 2026-12-28
 
 ### Unified Fee & Rate History Timeline + Accurate Store Data Timeline Status Dots
