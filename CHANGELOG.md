@@ -6,6 +6,15 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.36.1] — 2026-12-29
+
+### Clear Downloaded (Still on Amazon) vs. Downloaded (Expired on Amazon) Distinction
+- **Unified Visual Language Across `Data & Sync → Datasets`:** Replaces ambiguous "Archived" / "Saved locally" labels and fixes inverted legend colors so **Blue** consistently represents **Downloaded (Still on Amazon)** and **Emerald** consistently represents **Downloaded (Expired on Amazon · local-only)** across the Store Data Timeline, KPI cards, table legend, and progress bars.
+- **Exact Row Split & Honest Filter Counts:** Splits **Local Warehouse** total rows into active-window rows vs. local-only expired rows, shows the exact local-only row count and preserved table count in **Expired Off Amazon** (with a plain-English `(i)` definition), adds per-dataset `on Amazon · local-only` row splits whenever a table spans Amazon's cutoff, and reconciles the **Expired · Saved** filter chip to count only tables that actually preserve expired rows.
+- **Visible Short Local-Only Slivers & Customer Feedback Snapshot Classification:** Keeps short multi-day local-only archives visibly rendered behind Amazon's rolling cutoff on the Store Data Timeline, and classifies SP-API Customer Feedback rolling 6-month summary endpoints as live snapshots so **Catalog & Health** does not display a false 180-day gap.
+
+---
+
 ## [2.36.0] — 2026-12-29
 
 ### Expanded Pullable API Catalog (161 Endpoints), Per-Endpoint Sync Choice & Honest Coverage Metrics
