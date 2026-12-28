@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.35.0] — 2026-12-29
+
+### Intraday Campaign Budget Pacing, Severe Store Alerts & Evaluation Coverage Transparency
+- **Read-Only Intraday Budget Pacing (`Monitor → Advertising → Budget Pacing`):** Monitors enabled Sponsored Products campaigns in each marketplace's local IANA timezone (e.g., `America/Los_Angeles` for US), deriving the budget day and elapsed-day fraction at the exact reading instant, withholding premature projections under 29 minutes (`Too Early`), marking prior-day or >24-hour snapshots as `Stale Reading` instead of assuming zero spend, and classifying active spend pace as `Exhausted`, `At Risk` (>1.05x projected cap), or `On Pace` without ever auto-modifying campaign budgets.
+- **Deterministic Severe Alerts (`Overview → Store Notifications` & System Tray):** Adds three zero-LLM operational alert rules with direct routing to their managing screens — **Ad Spend Blowout** (yesterday's spend exceeding 2.0x the trailing 14-day active daily average), **Click-Aware Data Feed Staleness** (flags stale core feeds past expected thresholds while ignoring quiet zero-click search-term stretches), and **Budget Pacing Risk** (alerts on exhausted or over-pace campaigns and auto-clears once resolved).
+- **Explicit Coverage & "Zero Evaluated" Transparency:** Replaces silent "All Clear" states with explicit diagnostic headers across **Search Terms & Bleeders** (evaluated term count, 7-day immature attribution rows, promo-shield exclusions, and latest click date), **Return Defects** (`Evaluated` vs. `Insufficient Coverage (<5)` vs. `Missing Data`), and **Exclusive Brand / Hijacker Watch** (`Requested`, `Covered`, `Missing`, and `Flagged` ASIN counts with partial-coverage warnings).
+- **On-Demand Store Analyst Starter Prompts (`Assistant → Chat → Prompts`):** Adds **Weekly Listing Polish Audit** and **Keyword & Bid Expansion Review** built-in starter prompts (strictly on-demand, zero scheduled LLM runs) while preserving existing user-customized or deleted prompts across upgrades.
+
+---
+
 ## [2.34.0] — 2026-12-29
 
 ### Accounting-Style P&L Income Statement, Multi-Month P&L Table & Accurate Sync Progress %
