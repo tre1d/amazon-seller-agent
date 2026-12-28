@@ -6,6 +6,19 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.36.0] — 2026-12-29
+
+### Expanded Pullable API Catalog (161 Endpoints), Per-Endpoint Sync Choice & Honest Coverage Metrics
+- **7 Newly Wired Pullable SP-API & Amazon Ads Endpoints (`154 → 161` pullable · `225` total cataloged):**
+  - **Amazon Advertising API (existing connection, zero new credentials):** Adds **SP Keyword Recommendations** (`POST /sp/targets/keywords/recommendations` with automatic v5/v3 media-type negotiation), **SP Theme-Based Bid Recommendations** (`POST /sp/targets/bid/recommendations`), **SP Campaign Budget Recommendations & 7d Missed Opportunities** (`POST /sp/campaigns/budgetRecommendations`), and **SP Product & ASIN Targeting Recommendations** (`POST /sp/targets/products/recommendations`).
+  - **SP-API Customer Feedback (`2024-06-01`):** Completes the remaining read endpoints alongside item review topics — **Item Review Topic Trends (6m)**, **Browse Node Return Topics**, and **Browse Node Return Trends (6m)**.
+- **Per-Endpoint User Selection (`Data & Sync → Edit Sync Plan`):** Renames the full preset transparently to **All Supported Endpoints** and adds an expandable, searchable **Customize Individual Endpoints** selector inside the Sync Plan drawer so you can include or exclude any individual API endpoint (persisted per marketplace across restarts and automatic daily refreshes).
+- **Honest Timeline Publication Lag & Reconciled Coverage Metrics (`Data & Sync → Datasets`):**
+  - Adds an explicit **`Awaiting Publish`** timeline segment and legend entry for unpublished in-progress weeks/months (such as Brand Analytics Sunday–Saturday weeks during Amazon's ~3-day publish lag), eliminating unexplained dark gaps at the right edge of `100%` timeline bars and splitting publish-ready weeks (`Available`) cleanly from in-progress days (`Awaiting Publish`).
+  - Reconciles the **Pullable Tables** denominator cleanly as `With Data + Empty OK + Not Synced + Failed = 161`, adds a **Not Synced** filter chip to inspect un-pulled endpoints in one click, and clarifies **Published History** coverage with plain-English `(i)` definitions.
+
+---
+
 ## [2.35.0] — 2026-12-29
 
 ### Intraday Campaign Budget Pacing, Severe Store Alerts & Evaluation Coverage Transparency
