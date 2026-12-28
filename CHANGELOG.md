@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.31.0] — 2026-12-28
+
+### Dual-Lane Restock & PO Planner + Cubiscan Dispute Packets
+- **Restock & PO Planner (`Monitor → Inventory → Restock & PO Planner`):** Separates **Factory PO** planning (cash commitments using stockout-safe arrival projections, configurable 45d–180d target cover, blended 60% 30d / 40% 90d stockout-censored velocity, exact Order-By dates with overdue alerts, MOQ overstock warnings, and separate FOB Cash vs. Landed Capital totals) from **AWD → FBA Transfers** ($0 factory spend), with Supplier grouping, copy-ready PO briefs, CSV exports, case-pack & destination fields in the Supplier Drawer, and automatic NARF mirror locks to prevent double-ordering.
+- **Inbound Stock & AWD Data Accuracy:** Captures full FBA inbound working/shipped/receiving and reserved FC transfer breakdowns, requests detailed AWD distributable quantities (`details=SHOW`), fixes zero-distributable AWD fallbacks and North America AWD isolation on cross-border mirrors, and adds `sp_fba_fee_preview` to default priority syncs (with UK/EU fee preview parsing).
+- **Cubiscan Dispute Packets (`Monitor → Fees & Claims → FBA Fee & Cubiscan Drift`):** Adds a filterable, searchable Fee Drift table with a live **20/month** account quota meter and a zero-shift **Cubiscan Dispute Drawer** providing FC fulfillable stock & 2-in-60-day per-FNSKU cooldown checks, dimensional weight (`L×W×H / 139`) inspection, tier-aware Q4 peak surcharge subtraction, rolling per-order 90-day expiry countdowns, ready-to-paste **Step 1 (FC Re-Measurement)** and **Step 2 (Post-Approval Reimbursement)** briefs, formula-safe affected single-unit Order ID CSV exports, and one-click case logging with automatic Order ID deduplication.
+- **Quick Search & Plain-English `(i)` Definitions:** Adds **Restock & PO Planner** to Command Search (`Ctrl+K`) and adds plain-English `(i)` glossary tooltips across every new restock and Cubiscan control.
+
+---
+
 ## [2.30.0] — 2026-12-28
 
 ### Governed 7d / 14d Post-Action Impact Tracking & Outcomes Audit
