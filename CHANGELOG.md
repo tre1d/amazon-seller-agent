@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.32.0] — 2026-12-28
+
+### Unified Fee & Rate History Timeline + Accurate Store Data Timeline Status Dots
+- **Fee & Rate History (`Monitor → Fees & Claims → Fee & Rate History`):** Tracks longitudinal monthly per-SKU changes across **Cubiscan dimensions, weight, item volume, and size tiers** (retroactively backfilled up to 18 months from FBA Monthly Storage reports and merged with daily Fee Preview snapshots), **FBA fulfillment fees and upcoming announced future fees**, **effective Referral Fee %** (`Commission / Principal`) and product category shifts, and **monthly storage base rates, Storage Utilization Surcharges (SUS), aged storage tiers, and dangerous goods reclassifications**.
+- **Automatic General vs. Product-Specific Attribution & Official Amazon Fee Calendar:** Overlays official regional Amazon Fee Schedule announcements (such as US annual FBA updates, the US/Canada 3.5% Fuel & Logistics Surcharge, Q4 holiday peak dates, and EU/UK referral & parcel fee reductions) directly onto SKU timelines, automatically separating **Amazon General** and **Seasonal Peak** updates from **Product-Specific** Cubiscan, category, or storage shifts — while normalizing coarse Storage Report tiers against granular Fee Preview tiers to prevent false tier-jump alerts.
+- **Interactive SKU Fee Timeline Drawer & Linked Amazon Communications:** Adds a zero-shift **SKU Fee Structure & Rate Timeline** slide-over drawer (reachable from both **Fee & Rate History** and **FBA Fee & Cubiscan Drift**) with switchable trend charts (**FBA Fee**, **Referral %**, **Volume**, **Storage Rate**), vertical Amazon announcement date markers, advance **Upcoming Announced FBA Fee** warnings, monthly structure ledger, CSV export, and automatic linking of SKU/ASIN-tagged Amazon emails and PDFs archived in the local Compliance Drop-Inbox.
+- **Accurate Store Data Timeline Status Indicators:** Fixes domain status dots on **Data & Sync → Store Data Timeline** so a domain never shows a green complete dot while pending data remains downloadable, datasets have failed, or coverage is below 98%, aligns Data Kiosk lookbacks to Amazon's true 730-day retention window, and handles monthly/weekly publication lag cleanly.
+
+---
+
 ## [2.31.0] — 2026-12-28
 
 ### Dual-Lane Restock & PO Planner + Cubiscan Dispute Packets
