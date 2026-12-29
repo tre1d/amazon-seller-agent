@@ -6,6 +6,15 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.50.3] — 2026-12-30
+
+### Clearer Advertising Campaign Status, Filters & Sorting
+- **Campaign State Filters (`Active & Spent` Default):** Added a quick status filter bar above **Monitor › Advertising › Campaigns** (**Active & Spent**, **Enabled**, **Paused**, **Archived**, **All**) so archived `$0` campaigns no longer crowd out live or recently spending campaigns by default.
+- **Paused Campaign Activity Clarity (`Last spent` Date):** Clarified why a currently **PAUSED** (or **ARCHIVED**) campaign can still display Spend, Orders, and Sales inside the selected date window by showing a color-coded status badge, a `Last spent <date>` indicator directly beneath it, and an explanatory tooltip on **State & Strategy**.
+- **Smarter Campaign Sorting & State Breakdown:** Made **State & Strategy** sortable (`ENABLED` → `PAUSED` → `ARCHIVED`), updated tie-breaking across all sortable columns so `ENABLED` campaigns always rank ahead of `PAUSED` and `ARCHIVED` campaigns, subtly dimmed zero-spend archived rows, and added an `enabled / total` (`paused · archived`) breakdown to the top Campaigns KPI tile.
+
+---
+
 ## [2.50.2] — 2026-12-30
 
 ### Card Accent Border Polish
