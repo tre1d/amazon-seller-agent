@@ -6,6 +6,17 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.38.0] — 2026-12-29
+
+### Live Ads Revert Fix, Action Queue Batching, SQLite Concurrency Hardening & Financial Reconciliation
+- **Live Amazon Ads Revert & Guardrail Safety:** Fixed `POST /sp/negativeKeywords/delete` payload key (`negativeKeywordIdFilter`) so 1-click reverts of ad-group negative exact keywords succeed cleanly; enforced fail-closed pre-write `/list` verification and non-empty created-ID checks; allowed defensive downward bid cuts toward your Max CPC ceiling; switched PPC Optimizer promo-window checks to marketplace-local dates; preserved inventory runway and active-campaign blackout checks when re-evaluating pending proposals; and enforced the 2-cut bleeder circuit breaker so zero-order keywords stop staging repeated cuts.
+- **Action Queue Filtering, Batch Actions & Rollup Protection:** Fixed Built-In Analyst (`ai_copilot`) filtering in **Assistant → Actions**; added a **Needs Check** (`EXECUTION_UNCERTAIN`) status filter and priority section so timed-out writes never disappear; added multi-select checkboxes with a batch **Apply Live / Approve Locally / Dismiss** toolbar; and locked live execution and revert controls in multi-country rollup views.
+- **Windows SQLite Stability & Query Performance:** Serialized database resets, clean purges, vacuums, and storage reloads under ordered locks with a Windows-safe in-place truncate + `VACUUM` fallback when external read-only readers hold open handles; guarded warehouse writes under locks; serialized full Gold rebuilds; and added secondary indexes across hot finances, sales, and advertising fact tables.
+- **FX, P&L, Cubiscan, Recurring Charges & Claims Accuracy:** Fixed `fx_rates_daily` sorting so the static `'DEFAULT'` baseline no longer overwrites live daily FX rates; applied currency conversion across multi-country YoY, velocity, and Special Events rollups; aligned SKU-level **P&L Statement** allocated account charges with the Waterfall; removed pre-aggregation row caps on Recurring Charges, Special Events, and Customer Returns; normalized Cubiscan volume units (`m³`/`cm³`/`in³` → `cu ft`) and January half-month peak transitions; improved Refund-Without-Return net-proceeds estimation and restricted default Reimbursement Claims CSV exports strictly to actionable `CLAIM_READY` rows; and added AFN vs. MFN ODR split visibility plus multi-region hijacker matching.
+- **MCP Privacy, CSV Injection Protection & Shell Resilience:** Scrubbed private COGS/business-margin events from MCP `recent_audit_events` when `Expose Private COGS` is off; added spreadsheet formula-injection sanitization to Audit Log, SQL Table, and chart CSV exports; added a root React Error Boundary; auto-resumed paused sync queues if a native update cancels or fails; preserved unsaved Sync Plan drawer edits across background polls; wired `UTC` vs. `Local` timezone preference into Audit Log and Analyst timestamps; and defined missing theme tokens with improved dark-mode contrast and popover z-index layering.
+
+---
+
 ## [2.37.2] — 2026-12-29
 
 ### Fixed Infinite Data & Sync Retry Loop & Regional SP-API Report Gating
