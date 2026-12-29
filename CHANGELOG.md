@@ -6,6 +6,14 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.46.2] — 2026-12-29
+
+### Sidebar Command Menu Hierarchy Polish
+- **Bold Top-Level Command Menu:** Elevated top-level primary navigation items (**Overview**, **Monitor**, **Assistant**, and **Amazon News**) with bold primary typography and clear visual separation above child sub-items.
+- **Cleaner Top Sidebar Header:** Removed the redundant small `COMMAND` section label above the top-level navigation menu.
+
+---
+
 ## [2.46.1] — 2026-12-29
 
 ### Styled In-App Confirmation Dialogs & Word-Boundary Chat Titles
