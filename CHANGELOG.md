@@ -6,6 +6,17 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.44.0] — 2026-12-29
+
+### Ads Async Report Reuse, UX & Contrast Polish, SQLite Performance Indexes, and Desktop Sidecar/Updater Hardening
+- **Amazon Ads Async Report Persistence & Longer Poll Window:** Raised the live Amazon Ads report polling ceiling from 4 to 8 minutes and cached timed-out in-flight `reportId`s so slow Amazon Ads reports resume polling directly on retry instead of timing out at 4 minutes and spawning duplicate async jobs.
+- **Navigation, Deep-Links & Search Reliability:** Preserved search filters across `focusSubTab` deep-links in Monitor, prevented Profitability → Special Financial Events navigation from reverting back to Fee Drift, added missing `Ctrl+K` quick-search entries (`SQP × PPC`, `N-Gram Radar`, `Hourly Dayparting`, `2026 Fee Simulator`, `Catalog Diff Guard`), and added Escape key & focus management to the Table Inspector Drawer and Session Lock dialog.
+- **Theme Contrast, Chart Accuracy & Multi-Store State Safety:** Fixed dark/light active sub-tab pill contrast and light-mode KPI/chart label readability, added `.badge-info` styling, raised `.thresholds-popover` above the sticky toolbar, fixed SVG chart negative horizontal bars, single-point centering, narrow 72h attribution lag labels, gap-free hover hit columns, and zero-series duplicate ticks, fixed local-calendar date presets and marketplace-local 72h attribution lag cutoffs, and cleared stale store data on failed store switches without falling back to single-store readiness in rollups.
+- **SQLite Performance & Read-Only Hardening:** Added 8 composite SQLite indexes across core warehouse and state tables (`fact_finances_transactions`, `fact_sku_economics_day`, `fact_fba_inventory_snapshot`, `ingestion_queue`, `analyst_messages`, `dataset_watermarks`, `proactive_alerts`, `action_audit_log`) and enforced `PRAGMA trusted_schema=OFF` on read-only monitoring connections.
+- **Desktop Sidecar, Updater & Release Pipeline Hardening:** Preserved session lock state and reloaded the WebView if a Windows update install fails, guarded updater queue pause/resume so idle queues are never unexpectedly resumed, aligned graceful sidecar shutdown timeouts with SQLite WAL checkpoints, captured sidecar crash stderr diagnostics, respected custom macOS `AMAZON_SELLER_AGENT_DATA_DIR`, sorted macOS inside-out deep-signing deepest-first, serialized multi-platform `latest.json` publishing, and added Rust unit tests and Chromium E2E coverage for `v2.40`–`v2.44` screens.
+
+---
+
 ## [2.43.0] — 2026-12-29
 
 ### Live Amazon Ads Unified v1 & SP-API Orders v2026-01-01 Contracts, Catalog Diff Guard, SAT Decree 810 & MCP COGS Isolation
