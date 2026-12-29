@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.37.2] — 2026-12-29
+
+### Fixed Infinite Data & Sync Retry Loop & Regional SP-API Report Gating
+- **Stopped Infinite Background Sync Loop:** Fixed a scheduler bug where any dataset that had exhausted its transient auto-retry budget fell back into `remaining_backfill_count` and was re-queued every 60 seconds forever. Exhausted retries are now tracked distinctly (`paused (max retries)`), letting your Sync Plan transition cleanly to **Caught Up** while keeping manual retry and scheduled daily refreshes available.
+- **Respected Official Amazon SP-API Marketplace/Region Scope:** Enforced Amazon's marketplace/region boundaries for snapshot reports (`GET_FLAT_FILE_PENDING_ORDERS_DATA` is Japan-only, `GET_PAN_EU_OFFER_STATUS` is EU-only, `GET_REMOTE_FULFILLMENT_ELIGIBILITY` is NA-only), checking for any existing `DONE` report without hammering `POST /reports` into repeated 4-minute HTTP 429 stalls on unsupported marketplaces.
+- **Faster Worker Yield on Throttled `createReport` Calls:** Capped inline HTTP 429 waits on strict 1-per-minute SP-API report-creation buckets to a single refill wait so sync workers stay responsive and let polite exponential background retries handle persistent throttling.
+- **Clear Sync & Schedule Visibility + Automatic Cleanup:** Surfaced paused max-retry datasets clearly in **Data & Sync** and **Schedule** status banners, and automatically cleared stale non-Japan pending-order retry rows on startup.
+
+---
+
 ## [2.37.1] — 2026-12-29
 
 ### Sponsored Products Negative Product Target (ASIN) Actions & Live Entity ID Validation
