@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.41.0] — 2026-12-29
+
+### Live Ads Write & Revert Hardening, Sync Progress Clarity, Advertising v1 Churn Fix & SQLite Concurrency Safety
+- **Compact Sidebar Sync Pills & Clear Timeline Refresh State:** Switched sidebar (`Data & Sync`, `Datasets`, and footer) sync badges to compact `%`-only indicators with full processed/done/failed/active/queued breakdowns on hover; aligned page-level `Syncing (finished/total · %)` numerators with `progress_pct` and reset monotonic high-water marks on retries/requeues so percentages never stick high; updated **Store Data Timeline** rows to show `Refreshing` instead of `100%` next to an active spinner; and rendered in-app release notes with clean inline bold/code formatting instead of raw `**` markers.
+- **Advertising Sync Churn & Queue Integrity:** Added `400`/`422` Unified Ads v1 backoff and accurate v3 backfill-floor clamping so daily syncs stop churning 22 wasted windows when falling back to 95-day Reporting v3; fixed duplicate `running` queue rows, 24-hour smart-skip timestamp preservation, stale queue row clobbering, 500-row multi-store queue truncation, and marketplace-scoped readiness banners; partitioned `Pullable Tables` KPI counts mutually exclusively (`With Data + Empty + Not Synced + Failed = 162`).
+- **Live Amazon Ads Execution, Revert & Rollup Safety:** Fixed negative-keyword deduplication to query the live synced `ext_ads_negative_target_entity` table; enforced the Rollup Read-Only Lock on Store Analyst inline cards and live Apply/Revert handlers; blocked reverting `already_existed` proposals so pre-existing live Ads rules can never be deleted; stopped blindly retrying non-idempotent 5xx Ads writes and marked HTTP `502`/`503`/`504`/disconnects as `EXECUTION_UNCERTAIN`; enforced strict pre-write `/list` verification, structured duplicate-only error checks, `matchType`/`ENABLED` matching, Promo Window Shield on downward `UPDATE_BID`/budget cuts, campaign-scoped negatives, paused-campaign filters, marketplace-local alert dates, and dismissing stale `APPROVED` cards.
+- **Locale Decimal Parser & SQLite Concurrency Safety:** Fixed `normalize_locale_decimal` so comma-grouped 4–6 digit integers (`1,234`, `￥1,234`) no longer undercount 1,000× and added Indian lakh/crore, EU multi-dot, and `R$`/`CA$`/`￥` currency parsing; hardened SQLite database wipe against orphaned `-wal`/`-shm` locks on Windows, added `RLock` + read-only connections to Internal Accounting, isolated cross-process Gold rebuild staging tables, and repaired corrupted historical release notes (`v2.39.0`–`v2.40.1`).
+
+---
+
 ## [2.40.1] — 2026-12-29
 
 ### Idempotent Duplicate-Negative Handling, Unified Sync Percentages & Action Queue Hover Tooltips
