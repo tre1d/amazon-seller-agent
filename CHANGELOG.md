@@ -6,6 +6,17 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.50.0] — 2026-12-30
+
+### Fail-Closed Session Security, DPP Aug 2026 Compliance Controls, Stateless OAuth Broker Blueprint & Cryptographic Ed25519 Installer Verification
+- **Fail-Closed OS Lock, Mandatory Passphrase/PIN Fallback & 10-Attempt Lockout:** Removed the fail-open fallback when Windows Hello / macOS Touch ID is unavailable. Added a salted `scrypt` **Local Unlock Passphrase / PIN** stored encrypted in the OS vault (`Settings › General`), enforced server-side with a **10-attempt, 30-minute lockout** and clear attempt/cooldown feedback in the lock dialog.
+- **Strict Local MCP Session-Lock Gating:** Local MCP (`tools/call`, `resources/read`, `prompts/get`) now fails closed (`JSON-RPC -32001`) whenever the desktop session is locked and logs blocked attempts to `mcp_audit_log`.
+- **SP-API DPP Aug 2026 Disk Encryption & Retention Controls:** Added live read-only OS full-disk encryption posture detection (**Windows BitLocker** / **macOS FileVault**) in **Settings › General** and **Settings › Storage**, plus a configurable **18-Month DPP Non-PII Fact Retention Policy** alongside **Self-Authorized Owner Archive Mode (Indefinite)** and guaranteed `>= 12`-month structured audit-log retention telemetry.
+- **Stateless HTTPS OAuth Broker Blueprint & PKCE S256:** Enabled PKCE S256 across both SP-API and Amazon Ads OAuth flows and shipped a self-contained zero-persistence Cloudflare Worker reference (`oauth-broker-reference/`) with WAF rate-limiting rules and a 180-day LWA `client_secret` rotation runbook ahead of Seller Central Appstore onboarding.
+- **Cryptographic Ed25519 Verification on Manual Installer Downloads:** Upgraded manual installer downloads in **Settings › Updates & Startup** to download and verify the Tauri minisign Ed25519 signature against the pinned public key (`A664F0F430167A29`) before saving to disk, aborting immediately on any tamper or signature mismatch.
+
+---
+
 ## [2.49.0] — 2026-12-30
 
 ### Morning Cockpit, Dual-Mode Ledger Truth, Parent-ASIN Rollups, 13-Week Cash-Flow, SAT Decree 810 Shadow Estimator, Zero-AWS AMC & Native OAuth2 Inbox
