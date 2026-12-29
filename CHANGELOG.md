@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.39.0] — 2026-12-29
+
+### Amazon Ads Unified Reporting v1 Recovery, Hourly Dayparting Sync, Full Pagination & Orders API v2026-01-01
+- **Amazon Ads Unified Reporting v1 & Hourly Dayparting:** Replaced permanent region-wide v1 lockouts with per-report-type 30-minute backoff triggered only on authorization/capability responses (never on transient `429`/`5xx` outages), and added the hourly Sponsored Products campaign surface (`ads_sp_campaign_hour` / `fact_ads_campaign_hour`, bringing pullable endpoints to 162) for hour-of-day campaign analytics.
+- **Orders API v2026-01-01 & Full Multi-Page Sync:** Upgraded `sp_order_header` and `sp_order_item` to prefer SP-API `GET /orders/2026-01-01/orders` (`includedData=ITEMS,FULFILLMENT,PROCEEDS`) with full `nextToken` pagination and seamless `/orders/v0/orders` fallback; added complete multi-page pagination across Ads campaigns, portfolios, ad groups, product ads, keywords (including SB v4 `/sb/v4/keywords/list`), targets, negatives, unified budget usage (`/adsApi/v1/query/budgetUsages`), MCF orders, replenishment offers, A+ documents, Data Kiosk queries, and feeds.
+- **Per-Endpoint Rate-Limit Buckets & EU Locale Decimals:** Split SP-API and Amazon Ads throttling into endpoint-specific token buckets so one rate-limited surface never stalls unrelated datasets, and added European/Brazilian decimal comma normalization (`95,00`, `1.234,56`) for monetary parsing.
+- **Verified NARF vs. Local FBA Tagging & Honest Timeline Coverage:** Added fulfillment-center shipment auditing in **Monitor → Inventory** to distinguish pure NARF (US FC), Hybrid NARF + Local, and Local FBA fulfillment across CA/MX/BR; fixed monthly report timeline bars so current-month publishing lag no longer paints a false missing-data gap; stopped partial sales rows from clamping expected store history; and respected 24-hour smart-skip on custom lookback syncs when local history already covers the requested window.
+
+---
+
 ## [2.38.0] — 2026-12-29
 
 ### Live Ads Revert Fix, Action Queue Batching, SQLite Concurrency Hardening & Financial Reconciliation
