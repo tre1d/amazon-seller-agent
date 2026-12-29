@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-26T17:58:59Z",
+  "generated_at": "2026-12-29T14:06:50Z",
   "sources_polled": [
     "curated_seller_policy",
     "sp_api_changelog",
@@ -10,6 +10,25 @@
   "source_errors": {},
   "items_count": 50,
   "items": [
+    {
+      "item_id": "ads_api_changelog-1c12ff9e7f6f",
+      "published_at": "2026-12-28",
+      "effective_date": "2026-12-28",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Data providers can declare tags on an audience",
+      "summary": "The Data Provider API now accepts a tags field on audience metadata, so you can declare a tag such as HEALTH_CARE_PROVIDERS when you create or update an audience.",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#data-providers-can-declare-tags-on-an-audience"
+    },
     {
       "item_id": "ads_api_changelog-9b7c8558aeb9",
       "published_at": "2026-12-24",
@@ -390,26 +409,6 @@
       "summary": "Amazon Ads has launched new unified endpoints for deleting supplier proposed deals and supplier proposed deal revisions. At present, the unified endpoints support only the AMAZON_DSP adProduct.",
       "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
       "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#amazon-ads-inventory-management-unified-apis-december-2026-update"
-    },
-    {
-      "item_id": "ads_api_changelog-fcf7dc445a99",
-      "published_at": "2026-12-16",
-      "effective_date": "2026-12-16",
-      "source": "ads_api_changelog",
-      "source_label": "Amazon Ads API",
-      "category": "ads_change",
-      "severity": "MEDIUM",
-      "regions": [
-        "ALL"
-      ],
-      "capabilities": [
-        "ADS",
-        "BRAND"
-      ],
-      "title": "Moderation API v1 now available in open beta",
-      "summary": "The Amazon Ads API v1 QueryModeration operation returns the moderation result of Sponsored Products, Sponsored Brands, Sponsored Display, and Amazon DSP ads in one response shape, with the status of each reviewer and the violations found. To learn more, see the Moderation API v1 overview (https://advertising.amazon.co…",
-      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
-      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#moderation-api-v1-now-available-in-open-beta"
     },
     {
       "item_id": "sp_api_models-52c8c606d34f",
@@ -974,5 +973,5 @@
   ],
   "signing_pubkey": "PjpFIQmXKcx7CAkjHXhed5CV7YsJ3n20z2IFZ10vBBY=",
   "signing_alg": "Ed25519",
-  "signature": "pE1k29537oKf5Nv5lH0PL1ZXKliTrm4tO3QQDgqVJvTnjMp4DFxe2j7KIccVHg8XSFpuJ9XOir8THrCsXHcwAg=="
+  "signature": "zmMM25bxE4Io1hWtvV3kiULt1iMUYECL/RvBi5jDol2oM3orUD0seWa1nyFumMuaPCc1CNBOfYepJQAr0JulBw=="
 }
