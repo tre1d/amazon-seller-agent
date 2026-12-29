@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.42.0] — 2026-12-29
+
+### Financial Math, FX & Dual COGS Unification, SQP-PPC & 4-Layer Bid Accuracy, and FBA Fee-Defense Fixes
+- **Unified Store, Monthly & SKU P&L COGS and Signed Fee Preservation:** Aligned Store P&L, Monthly P&L, and SKU Economics to calculate Landed COGS consistently on net sold units (`units_ordered - units_refunded`) with strict `effective_from <= sale_date` matching; removed `abs()` inversions across monthly P&L, P&L Waterfall, and the P&L Statement table so signed fee credits/reversals add back accurately and horizontal totals foot cleanly; wired explicit `exw_idr_unit_cost` overrides across CSV imports, `v1_sku_latest_landed_cogs`, and FBA reimbursement audits; and routed Data Kiosk `FBA Aged Inventory Surcharge` directly into `storage_fee_micros`.
+- **Centralized FX & Multi-Currency Accuracy:** Unified FX tables (`CNY == RMB` plus HKD/KRW/CHF/TWD/NZD/SEA/European currencies), propagated live/custom FX overrides into multi-marketplace rollups, converted single-marketplace foreign-currency OpEx and Special Events into reporting currency, stopped shared-currency EUR settlement bleed in single-store YoY comparisons, and included ad-only marketplaces in the by-marketplace table.
+- **Exact 4-Layer Bid Math, SP-API SQP Normalization & Dayparting Clarity:** Fixed `LEGACY_FOR_SALES` ("Down Only") so it no longer doubles Top-of-Search bids, included `PLACEMENT_REST_OF_SEARCH` and `PLACEMENT_PRODUCT_PAGE` in max effective bid math, eliminated double-FX CPC fallbacks, and enforced per-marketplace CPC ceilings in rollups; added SP-API `totalQueryImpressionCount` and `[0, 1]` share ratio handling, per-marketplace PPC lookback anchoring, same-stage price and `≤1d` shipping pairing, tightened 2-week purchase-share decay floors, full SQL Discovery Gap sums, multi-currency N-Gram deduplication with stopword preservation inside 2-/3-grams and 72h attribution maturity, and multi-timezone warnings on Hourly Dayparting.
+- **FBA Fee-Defense, Cubiscan, AWD & NARF Hardening:** Fixed cubic-centimeter/millimeter volume conversion in `_norm_cuft` (eliminating 1,000,000× cm³ errors), fixed January `:PEAK` (Jan 1–14) vs. `:NONPEAK` (Jan 15–31) chronological ordering and prevented double-deducting Q4 peak surcharges on peak-to-peak fee jumps, queried real `fact_fba_ledger_month` and returned honest `INSUFFICIENT_DATA` on AWD 70% ARR when real auto-replenishment outflow data is absent, separated FBA vs. AWD 365-day aging badges, excluded `IN_TRANSIT`/`CANCELLED` shipments from AWD transfer discrepancies, expanded CA/MX/BR NARF FC prefixes with an `unknown_fc_units` bucket, and normalized prefilled SKU fees and size-tier surcharges in the 2026 Fee Simulator.
+
+---
+
 ## [2.41.0] — 2026-12-29
 
 ### Live Ads Write & Revert Hardening, Sync Progress Clarity, Advertising v1 Churn Fix & SQLite Concurrency Safety
