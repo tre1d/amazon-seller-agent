@@ -6,6 +6,18 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.48.0] — 2026-12-30
+
+### Unified Read-Only IMAPS Inbox, Executable Guardrail Hardening, Upgraded Universal Skills & Precision Card Redesign
+- **Top-Level Inbox (Read-Only IMAPS TLS `:993` + Self-Hosted Stalwart VPS Guide):** Added a unified top-level **Inbox** screen next to **Amazon News** combining read-only IMAPS TLS (`:993`) sync, manual `.eml`/PDF/CSV drop-inbox ingestion, and a built-in inbound-only Stalwart Mail Server VPS setup guide (Docker Compose + receive-only DNS MX/SPF/DMARC).
+- **Dedicated `email_quarantine.sqlite3` Isolation & 3-Tier Sender Verification:** Stored all email data in an isolated 5th local SQLite DB unreachable from LLM/MCP SQL queries; verified `Authentication-Results` (`SPF`/`DKIM`/`DMARC`) into `VERIFIED_AMAZON`, `UNAUTHENTICATED`, and `SPOOF_RISK`; auto-archived allowlisted direct attachments (`.pdf`/`.csv`/`.txt`/`.xml`, `<= 25 MiB`) only on verified mail; paired allowlisted Seller Central portal links with an inline **Attach Downloaded PDF/CSV** dropzone; enforced 365-day raw body auto-purge while retaining SAT Decree 810 & compliance PDFs until manual delete or Disconnect & Purge.
+- **Deterministic Store Reconciliation:** Cross-checked verified Case IDs, Reimbursement IDs (flagging **Promised-Not-Paid** cases after 5 days), Order IDs, ASINs, Fee Change Events, and SAT Decree 810 notices directly against local warehouse & analytics tables.
+- **Executable Guardrail Hardening:** Added always-on **Own-Catalog ASIN Negative Exclusion**, user-editable **Protected Exact Terms** (normalized exact equality, never substring), **Graduation Min Destination Clicks** delivery validation, and optional **Lock AUTO Campaign Bid Edits** across the PPC optimizer, AI/MCP staging, and live pre-flight checks.
+- **Upgraded Bundled Domain Skills (`amz-agent://skills/*`):** Refined auction-time effective bid, attribution maturation vs. fetch freshness, non-binomial attribution index, quiet-period baseline churn controls, and ASIN ownership rules, and added multidimensional report coverage, Search Terms vs. SQP separation, non-subtractive organic revenue, parent/child grain transitions, inventory availability vs. ownership, return measure separation, and causal inference rules.
+- **Precision Dossier Card Aesthetic:** Replaced generic curved 3px colored left-border card stripes across **Inbox**, **Amazon News**, **Action Queue**, and **AI Chat** with machined inset bevels, straight top-edge precision hairlines, subtle directional washes, monospace eyebrow rails, and borderless editorial AI Assistant canvases in Dark and Light themes.
+
+---
+
 ## [2.47.0] — 2026-12-30
 
 ### Persistent Non-Blocking Amazon Ads Collector, Action Queue Cleanup & Uniform Bold Navigation
