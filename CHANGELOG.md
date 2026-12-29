@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.46.0] — 2026-12-29
+
+### Upgraded AI Domain Skills, Analytical Rigor Playbooks & Store Context Import/Export
+- **5 Bundled Domain Skills Shared Across Built-In AI & MCP:** Upgraded the bundled domain skill pack (`amz-agent://skills/*`) with a dedicated SQP × PPC, Listing Defense & Analytical Rigor skill covering SQP Advantage Indices, Long-Tail/Rufus Discovery Gap, 2-Week Non-Brand SQP Decay, Project Starfish 14-day Golden Copy catalog diffing, COSMO 15-relation scoring, `CPC <= Effective Bid` clock invariants, bid headroom (`>=97%` binding ceilings), 7-day attribution maturity splits, AUTO churn baselines, unbounded `purchases_7d / clicks` handling, two-signal return attribution (physical damage vs. `NOT_AS_DESCRIBED` / `POOR_FIT`), and thin Sales & Traffic pull detection.
+- **2025–2026 PPC, Fee-Defense & API Playbook Accuracy:** Corrected the Sponsored Products Up & Down bidding strategy enum from `DYNAMIC_FOR_SALES` to `AUTO_FOR_SALES` alongside 4-layer effective max bid stacking (`Base × Placement × AMC Audience × Strategy`), Dual Cost Basis (EXW Manufacturing Cost vs. FIFO Landed COGS vs. Net Sales Proceeds), manual 90-day Cubiscan rules, 2026 FBA price/thickness/AWD 70% ARR fee rules, NARF vs. Local FBA separation, and 2025–2026 SP-API/Ads API sunset awareness.
+- **Store Context Editor & Markdown Import/Export:** Expanded **Settings › Connections › Store Context** with 6-row editors, live per-field character counters, a combined per-turn token budget badge with soft cost-guard guidance above 3,500 characters, and 1-click **Import Context (.md)** and **Export Context (.md)** controls so private playbooks can be backed up and shared cleanly across the Built-In AI Assistant and connected MCP clients.
+- **MCP Capability & Nomenclature Parity:** Updated MCP instructions, prompt templates, and Settings capability badges to reflect all 13 tools and 9 live resources, and aligned remaining AI/MCP descriptions to Calculated Metrics, Raw Amazon Data, Featured Offer, and Amazon News.
+
+---
+
 ## [2.45.0] — 2026-12-29
 
 ### Amazon News Top-Level Promotion, Structured Card & Diff Presentation, App-Wide Arrow Sweep & Nomenclature Cleanup
