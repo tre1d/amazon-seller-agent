@@ -6,6 +6,15 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.40.0] — 2026-12-29
+
+### SQP × PPC Funnel Diagnostics, N-Gram Bleeder Radar, Dayparting Heatmap, 2026 Fee-Defense & Catalog Diff Guard
+- **SQP × PPC Funnel, 4-Layer Max Bid & Dayparting (Monitor → Advertising):** Added the unified `gold_amz_sqp_ppc_funnel` diagnostic table and view joining Brand Analytics SQP funnel shares (CTR/CVR/Cart-to-Purchase/Price indices, `≤1`-day delivery share, and 2-week purchase-share decay alerts) with 30-day Sponsored Products spend, stock-cover brakes, and Long-Tail / Rufus Discovery Gap (`SCP Total Purchases − Top-100 SQP`); added 4-layer Effective Max Bid guardrail warnings on Campaigns (`Base × ToS × Up&Down × Cohort`); added N-Gram Bleeder Radar with converting-term Blast-Radius Preview and Rufus conversational prompt spend visibility; added the 24-hour Dayparting Heatmap (`fact_ads_campaign_hour`); and added a shaded 72-hour attribution-maturing zone on daily trend charts.
+- **2026 FBA Fee-Defense, AWD Shield & Dual EXW/Landed COGS:** Added FNSKU-level Low-Inventory Fee risk tracking (`<28d` HDoS with automatic `<20 units/7d` velocity exemption), AWD 70% 90-day Auto-Replenishment Ratio (ARR) waiver monitoring, AWD `>365d` 2.5× aged-storage countdown alerts, and AWD-to-FBA transfer discrepancy detection in **Monitor → Inventory**; added an interactive **2026 Fee Simulator** in **Monitor → Fees & Claims** modeling `<$10` / `$10–$50` / `>$50` price cliffs, the `0.75"` Small Standard thickness boundary, Feb 2026 Non-SIPP Bulky penalties, and the Apr 2026 3.5% Fuel Surcharge; and added optional **EXW Mfg Cost (IDR Basis)** alongside full FIFO **Landed COGS** in **Accounting**.
+- **Golden Copy Catalog Diff Watchdog & COSMO 15-Relation Scorer (Monitor → Listings & Health):** Added 1-click local Golden Copy baseline pinning (`catalog_golden_copy` in `agent_state.sqlite3`) to catch unauthorized AI title/bullet rewrites, `>75`-character title truncation risks, and brand hijacks, paired with a deterministic zero-LLM 15-relation COSMO listing completeness score.
+
+---
+
 ## [2.39.0] — 2026-12-29
 
 ### Amazon Ads Unified Reporting v1 Recovery, Hourly Dayparting Sync, Full Pagination & Orders API v2026-01-01
