@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.43.0] — 2026-12-29
+
+### Live Amazon Ads Unified v1 & SP-API Orders v2026-01-01 Contracts, Catalog Diff Guard, SAT Decree 810 & MCP COGS Isolation
+- **Amazon Ads Unified Reporting v1 & SP-API Orders v2026-01-01:** Implemented the native Unified Reporting v1 request/retrieve schema (`reports[].query.fields`, `Amazon-Ads-AccountId`, `POST /adsApi/v1/retrieve/reports`, multi-part `completedReportParts[].url`, dotted-field normalization, and 14-day hourly window) with clean Reporting v3 fallback; removed invalid `ITEMS` from Orders `v2026-01-01` `includedData`, lifted the 40-order v0 fallback cap, surfaced mid-pagination errors, accepted HTTP `207` Multi-Status on budget usage queries, queried Sponsored Brands keywords via `GET /sb/keywords`, and added `seen_tokens` + page-cap cycle guards across pagination loops.
+- **Rate Limiter, Report Reuse & Lock Isolation:** Split Ads report create vs. poll rate buckets, refunded reserved tokens on cancel, refilled tokens at the prior rate before applying `x-amzn-RateLimit-Limit` header updates, fixed single-flight cache thundering herd on leader failure, enforced `dataEndTime` and `reportOptions` matching on SP-API report reuse, and moved upstream spec HTTP fetches outside the SQLite warehouse write lock.
+- **China SAT Decree 810, Golden Copy & Hijacker Watch:** Split stem/suffix before filename sanitization so Chinese compliance uploads (`涉税报告.pdf`) succeed, added unique per-upload naming and orphan cleanup, prevented Saturday (`Sat,`) email headers from triggering SAT Decree 810 classification, rejected empty Golden Copy pins, enforced case-insensitive SKU matching, flagged wiped live listing fields and `MISSING_LIVE` listings, extracted `productTypes[0].productType` with `("asin",)` natural keys on Catalog Items, keyed Hijacker Watch by `(marketplace_id, asin)` with case-insensitive seller checks, and reported `UNVERIFIED_OWNER` when the store seller ID is unavailable.
+- **Strict MCP COGS Isolation, Local API Hardening & Upgraded PII Scanner:** Tagged sourcing-cost valuation claims as `UNDERVALUED_SOURCING_COST` and blocked `CLM-VAL-*` when `Expose Private COGS & OpEx` is OFF, built `redacted_proposal_ids` from unfiltered proposals, redacted COGS counts in MCP readiness and supplier lead-time notes in MCP runway, rejected cross-site `Origin`/`Sec-Fetch-Site` on `GET /api/*`, kept `GET /api/fyi/feed` strictly read-only, validated `https://` on browser external links, hardened CSV DDE sanitization (`|` and Unicode whitespace) on Accounting exports, and upgraded `privacy_and_pii_audit.py` with UTF-16 BOM, compound-token, JWT/legacy-key, Linux `/home/`, and `.zip` member checks.
+
+---
+
 ## [2.42.0] — 2026-12-29
 
 ### Financial Math, FX & Dual COGS Unification, SQP-PPC & 4-Layer Bid Accuracy, and FBA Fee-Defense Fixes
