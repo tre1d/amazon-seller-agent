@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.46.3] — 2026-12-29
+
+### Toast Copy Action, Complete Failure Audit Logging, Flat Action Cards & Manual Task Playbooks
+- **Copy Button on Error & Status Toasts:** Added a 1-click **Copy** button immediately before **Dismiss** on the floating notice banner so error messages and diagnostics can be copied cleanly before dismissing.
+- **Complete Audit Logging for All Failed Executions & Reverts:** Recorded every pre-flight and live execution or revert failure (including expired `>72h` proposals, guardrail blocks, missing credentials/profiles, invalid states, and API rejections) as non-routine `EXECUTION_FAILED` / `REVERT_FAILED` rows in **Assistant › Audit Log**, and ensured failed credential/profile lookups cleanly release execution locks instead of stranding proposals.
+- **Accurate 72-Hour Expiry Hydration:** Synthesized missing `expires_at` timestamps from `created_at + 72h` on older proposals so expired items consistently show the red `Expired` badge and disable live execution before clicking; updated stale `"Store Analyst"` copy to `"AI Assistant"`.
+- **Flattened Action Queue Cards & Guided Task Instructions with Links:** Removed nested bordered sub-cards inside Action Queue cards so every section aligns on one crisp vertical rail, and added numbered **Manual Steps** with direct marketplace-aware Seller Central and Amazon Product Page links for every Guided Task in both Action Queue and AI Chat.
+
+---
+
 ## [2.46.2] — 2026-12-29
 
 ### Sidebar Command Menu Hierarchy Polish
