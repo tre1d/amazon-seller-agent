@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.37.1] — 2026-12-29
+
+### Sponsored Products Negative Product Target (ASIN) Actions & Live Entity ID Validation
+- **Fixed Competitor ASIN Search-Term Execution Error (`PUT /sp/targets` `PATTERN_NOT_MATCHED`):** Competitor ASIN placements (`b0...`) appearing in Auto and Product-Targeting search-term reports are no longer misclassified as mis-typed text keywords or staged as `PAUSE_TARGET` with synthetic `term:b0...` IDs.
+- **First-Class Negative Product Target Actions (`ASIN_SAME_AS`):** Adds **Add Negative Product Target (ASIN)** (`POST /sp/negativeTargets`) and **Add Campaign Negative ASIN** (`POST /sp/campaignNegativeTargets`) across the Action Queue, PPC Optimizer, Store Health Check, Proactive Alerts, Built-in Analyst, Local MCP, and Post-Action Outcome Tracking — complete with read-back verification, 1-click Revert (`/sp/negativeTargets/delete` & `/sp/campaignNegativeTargets/delete`), promo-window shielding, and statistical minimum click-floor guardrails.
+- **Live Keyword, Manual Target & Negative Target Resolution:** Cross-checks ASIN search terms against synced live keywords (`ext_ads_keyword_entity`), manual `ASIN_SAME_AS` product targets (`ext_ads_target_entity`), and existing negative targets (`ext_ads_negative_target_entity`, now also syncing campaign-level negative product targets) so Auto-campaign ASIN placements never bypass your minimum click floor and already-blocked keywords/ASINs are skipped.
+- **Pre-Flight Entity Validation & Legacy Pending Cleanup:** Validates keyword/target IDs before live pause calls (failing cleanly with an actionable message before touching Amazon Ads) and automatically removes legacy unexecutable pending `term:...` pause cards on startup while preserving all completed and dismissed history.
+
+---
+
 ## [2.37.0] — 2026-12-29
 
 ### Overview Boxed KPI Strips, High-Contrast Fees & Claims, Interactive 1:1 Fee History Charts, Priority-Grouped Action Cards & Complete Audit Logging
