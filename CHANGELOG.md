@@ -6,6 +6,14 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.46.1] — 2026-12-29
+
+### Styled In-App Confirmation Dialogs & Word-Boundary Chat Titles
+- **Replaced All Native Browser Confirm Dialogs:** Replaced all 8 browser `window.confirm` popups (which displayed `127.0.0.1:<port> says` in the desktop WebView) across **Assistant › Chat**, **Assistant › Actions**, and **Settings** with a unified theme-aware in-app confirmation modal supporting Escape-to-cancel, backdrop click, explicit action verbs, and destructive focus safety.
+- **Clean Word-Boundary Chat Titles:** Fixed auto-generated chat conversation titles so long first prompts truncate cleanly at the last complete word with an ellipsis (`…`) instead of cutting words in half.
+
+---
+
 ## [2.46.0] — 2026-12-29
 
 ### Upgraded AI Domain Skills, Analytical Rigor Playbooks & Store Context Import/Export
