@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.45.0] — 2026-12-29
+
+### Amazon News Top-Level Promotion, Structured Card & Diff Presentation, App-Wide Arrow Sweep & Nomenclature Cleanup
+- **Amazon News Moved Out of Data & Sync:** Renamed **Amazon FYI** to **Amazon News** and moved it directly under **Command** in the sidebar and `Ctrl+K` command search so **Data & Sync** stays purely focused on Datasets, Calculated Metrics, SQL Explorer, and Schedule.
+- **Monitoring Hub Visual Overhaul:** Eliminated mid-word truncated scorecard labels (`NET PROCEEDS (P...`, `HIGH-DEFECT ASI...`) and cryptic `AT RISK / AWD: 0 · 0` values; replaced raw bullet exception strings (`5.46->6.72`, mixed `$` vs. `USD`) with scannable structured exception ledger rows using consistent formatted currency and subtle `Inspect ›` footers.
+- **App-Wide Presentation & Arrow Sweep:** Replaced cramped `current → proposed (impact)` monospace lines in Action Queue with a 3-column **Current / Proposed Change / Expected Impact** strip; split **Fee & Rate History** `Before → After` into dedicated **Before** and **After** columns; replaced raw ASCII `->` and noisy inline `→` transitions across drawers, Audit Log Outcomes, Overview cards, alerts, readiness steps, and Amazon News hints with clean before/after pills, en-dashes, and `›` breadcrumbs.
+- **Completed Missed Renamings:** Replaced remaining UI/backend `Gold`/`Bronze` labels with **Calculated Metrics** / **Raw Amazon Data**, updated **Calculated Metrics** badges from `AMZ Only` / `AMZ + BIZ` to **Amazon Data** / **Amazon + COGS** with hover tooltips, and updated remaining `Buy Box` alert titles and stale menu paths to **Featured Offer** and current menu names.
+
+---
+
 ## [2.44.0] — 2026-12-29
 
 ### Ads Async Report Reuse, UX & Contrast Polish, SQLite Performance Indexes, and Desktop Sidecar/Updater Hardening
