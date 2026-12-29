@@ -6,6 +6,15 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.40.1] — 2026-12-29
+
+### Idempotent Duplicate-Negative Handling, Unified Sync Percentages & Action Queue Hover Tooltips
+- **Idempotent Duplicate Negative Keyword / Target Execution:** When applying a negative keyword, negative ASIN target, or positive keyword live on Amazon Ads and Amazon returns `DUPLICATE_VALUE` (already exists), the app now verifies the existing active rule via paginated `/list` read-back and cleanly marks the action `Applied Live` with its verified entity ID instead of failing with a raw API error. Store Alert Check and Store Health Check also skip already-negated terms and paused/archived campaigns so redundant proposals are not re-staged.
+- **Unified Sync Percentages & Exact 162 Pullable Denominator:** Standardized sync batch rounding (`floor` while running) across Overview (`Syncing (142/162 · 87%)`, `View Sync Plan (142/162)`), Data & Sync, Sidebar, and Footer so screens never disagree by 1%; excluded legacy unmatched physical tables from the Pullable Endpoints count so `Pullable Tables` matches `Sync Plan` (`162`) 1:1; aligned **Published History** directly with the Store Data Timeline domain rows; capped domains with pending `Left to Download` segments below `100%`; and added a live spinning indicator on actively syncing timeline domains.
+- **Clearer Action Queue Badges & Hover Explanations:** Renamed `AMZ Only` / `AMZ + BIZ` to `Amazon Data` / `Amazon + COGS` and added descriptive mouseover tooltips on every Action Queue badge (`Amazon Data`, `Live API`, `Guided Task`, `Expires`, `Guardrails Passed`, and status pills), plus fixed the Overview 72-hour attribution-lag shaded band boundary.
+
+---
+
 ## [2.40.0] — 2026-12-29
 
 ### SQP × PPC Funnel Diagnostics, N-Gram Bleeder Radar, Dayparting Heatmap, 2026 Fee-Defense & Catalog Diff Guard
