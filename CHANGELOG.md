@@ -6,6 +6,17 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.37.0] — 2026-12-29
+
+### Overview Boxed KPI Strips, High-Contrast Fees & Claims, Interactive 1:1 Fee History Charts, Priority-Grouped Action Cards & Complete Audit Logging
+- **Overview KPI Cards:** Replaces run-on metric captions with compact boxed `Label + Value` chips on every card (such as `Units` / `Sessions` / `CVR` under Ordered Sales, `ACoS` / `TACoS` inline alongside Ad Spend, `FBA` / `AWD` under Physical Stock, and `Open Claims` / `Fee Jumps` with red alert highlighting).
+- **Monitor → Fees & Claims Visibility & Smart Routing:** Upgrades sub-navigation tabs into clearly separated high-contrast pills with bright red alert badges matching the sidebar, surfaces active **Fee Jumps** directly on the Monitoring Hub scorecard, and automatically lands on **FBA Fee & Cubiscan Drift** when Open Claims is `0` and fee jumps are active.
+- **Interactive SKU Fee History Drawer (`1:1` Events & Severity Colors):** Fixes unreadable black SVG axis text on dark themes, switches X-axis labels to evenly spaced month ticks (`May 25`, `Aug 25`, …, `Dec 26`), adds an interactive mouse crosshair and live readout bar showing exact monthly values, deltas, and change explanations, plots numbered pins (`#1`, `#2`, …) matching the event cards below `1:1` in identical colors, and classifies justified **Seasonal Peak** / **Amazon General** transitions in amber FYI (and reductions in green) so red is reserved strictly for actionable unilateral / Cubiscan fee jumps.
+- **Assistant → Actions Queue Deduplication, Schedule Clarity & Priority Cards:** Deduplicates pending proposals across campaign-scoped and legacy unscoped runs (automatically cleaning legacy pending duplicates on startup without touching applied or decided history), unifies **Store Health Check** / **Run PPC Optimizer** button styling with an explicit **Automatic vs. On-Demand** schedule strip, separates actions into **High Priority** / **Medium Priority** / **History** card sections, and adds a plain-English **"What this does"** box on every card clarifying Live Amazon Ads API edits vs. manual Seller Central tasks.
+- **Assistant → Audit Log Completeness & Local Time:** Formats timestamps in local time (with UTC hover tooltip), normalizes registration-date updates into `Software & Data`, and records explicit operator entries for **PPC Optimizer**, **Store Health Check**, **Sync Start/Pause/Resume/Cancel**, **Alert Reload/Hide/Restore**, and **Settings/Schedule** updates.
+
+---
+
 ## [2.36.1] — 2026-12-29
 
 ### Clear Downloaded (Still on Amazon) vs. Downloaded (Expired on Amazon) Distinction
