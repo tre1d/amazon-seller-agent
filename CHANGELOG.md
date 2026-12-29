@@ -6,6 +6,17 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.47.0] — 2026-12-30
+
+### Persistent Non-Blocking Amazon Ads Collector, Action Queue Cleanup & Uniform Bold Navigation
+- **Persistent Non-Blocking Amazon Ads Async Report Collector:** Persisted submitted Amazon Ads async report IDs in local SQLite (`pending_async_reports`, 24-hour TTL) and introduced a non-blocking `Awaiting Amazon` queue state (`awaiting_amazon`). Reports that stay `PENDING` on Amazon past 90 seconds release the worker so other SP-API and Ads datasets finish immediately, then sweep automatically every 60 seconds using the exact same `reportId` across restarts without duplicate report requests or 8-minute timeouts.
+- **Honest Ads Unified Reporting v1 Diagnostics:** Recorded explicit per-dataset status details when an Advertising profile lacks Unified Reporting v1 access (such as `ads_sp_campaign_hour` hourly dayparting) instead of showing an unexplained empty table.
+- **Action Queue `Clear Expired` Button:** Added a 1-click **Clear Expired (N)** action in **Assistant › Actions** backed by the themed confirmation modal to dismiss stale proposals older than 72 hours while keeping fresh proposals untouched.
+- **Live `Awaiting Amazon` Queue Visibility:** Updated **Data & Sync**, Store Readiness, sidebar progress badges, and the system tray tooltip to track and display `awaiting Amazon` reports cleanly alongside active and queued jobs.
+- **Uniform Bold Top-Level Sidebar Navigation:** Applied consistent bold primary typography (`font-weight: 650` / `700` active) across all top-level sidebar items (**Overview**, **Monitor**, **Assistant**, **Amazon News**, **Accounting**, **Data & Sync**, and **Settings**) above lighter child sub-items.
+
+---
+
 ## [2.46.3] — 2026-12-29
 
 ### Toast Copy Action, Complete Failure Audit Logging, Flat Action Cards & Manual Task Playbooks
