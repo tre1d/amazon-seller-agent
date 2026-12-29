@@ -6,6 +6,13 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.50.2] — 2026-12-30
+
+### Card Accent Border Polish
+- **Seamless Top-and-Left Fading Card Borders:** Extended the thicker `2px` fading accent rim on **Action Queue**, **Inbox**, and **Amazon News** cards smoothly around the top-left corner to cover both the top and left edges with a unified radial fade in Dark and Light themes.
+
+---
+
 ## [2.50.1] — 2026-12-30
 
 ### Release Notes Formatting & Full Changelog Preservation
