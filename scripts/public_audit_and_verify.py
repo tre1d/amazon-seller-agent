@@ -35,7 +35,8 @@ OFFICIAL_SELLER_FYI_PUBKEY_B64 = "PjpFIQmXKcx7CAkjHXhed5CV7YsJ3n20z2IFZ10vBBY="
 
 FORBIDDEN_SUFFIXES = (
     ".sqlite", ".sqlite3", ".sqlite3-wal", ".sqlite3-shm",
-    ".db", ".dpapi", ".key", ".pem", ".pfx", ".p12",
+    ".db", ".sql", ".bak", ".dpapi", ".key", ".pem", ".pfx", ".p12",
+    ".eml", ".mbox", ".msg",
 )
 FORBIDDEN_FILENAMES = frozenset({
     ".env", ".env.local", ".env.production", "agent_boot.json", "tauri_updater.key",
@@ -73,8 +74,32 @@ PERSONAL_PATH_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 EMAIL_RE = re.compile(r"\b([A-Za-z0-9._%+\-]+)@([A-Za-z0-9.\-]+\.[A-Za-z]{2,})\b")
 ALLOWED_EMAIL_DOMAINS = frozenset({
     "example.com", "example.org", "example.net", "test.local", "localhost",
-    "users.noreply.github.com", "amazon.com", "tauri.app",
+    "users.noreply.github.com", "amazon.com", "amazon.co.uk", "amazon.de", "tauri.app",
 })
+
+DEV_TOOL_AND_PROCESS_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "Internal Dev Tool / Harness Trace",
+        re.compile(
+            r"\b(?:windsurf|vibe[- ]?cod(?:e|ed|ing)|subagent)\b|\.gemini[/\\]",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "Internal Review / Process Trace",
+        re.compile(
+            r"\b(?:adversarial\s+(?:audit|pass|review|hardening|p0)|cross-lab\s+adversarial|(?:4|6)-way\s+(?:adversarial|cross-lab)|(?:12|36|46)-(?:reviewer|pass)|am-d\d{2,4})\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "Internal Development Milestone Label",
+        re.compile(
+            r"\b(?:Track\s+[1-4]\s*(?:\(v2|outcomes)|Wave\s+[1-4]\s*(?:\(v2|creates|auto-adds|fixes|backend)|Phase\s+[1-5]\s*\(v2|Phase\s+3:\s+Compact\s+Tabular)",
+            re.IGNORECASE,
+        ),
+    ),
+)
 
 
 def load_forbidden_hashes() -> frozenset[str]:
@@ -89,7 +114,14 @@ def hash_token(token: str) -> str:
     return sha256((HASH_SALT_PREFIX + token.lower()).encode("utf-8")).hexdigest()[:20]
 
 
-def audit_text(label: str, text: str, forbidden_hashes: frozenset[str], *, check_personal_paths: bool = True) -> list[str]:
+def audit_text(
+    label: str,
+    text: str,
+    forbidden_hashes: frozenset[str],
+    *,
+    check_personal_paths: bool = True,
+    check_dev_traces: bool = True,
+) -> list[str]:
     violations: list[str] = []
     if forbidden_hashes:
         for match in TOKEN_RE.finditer(text):
@@ -102,6 +134,11 @@ def audit_text(label: str, text: str, forbidden_hashes: frozenset[str], *, check
             violations.append(f"{label}: {pat_name} detected")
     if check_personal_paths:
         for pat_name, pat in PERSONAL_PATH_PATTERNS:
+            m = pat.search(text)
+            if m:
+                violations.append(f"{label}: {pat_name} detected ({m.group(0)})")
+    if check_dev_traces:
+        for pat_name, pat in DEV_TOOL_AND_PROCESS_PATTERNS:
             m = pat.search(text)
             if m:
                 violations.append(f"{label}: {pat_name} detected ({m.group(0)})")
@@ -147,6 +184,7 @@ def audit_tracked_files(repo_root: Path, forbidden_hashes: frozenset[str]) -> tu
                 text,
                 forbidden_hashes,
                 check_personal_paths=(rel != "scripts/public_audit_and_verify.py"),
+                check_dev_traces=(rel != "scripts/public_audit_and_verify.py"),
             )
         )
     return scanned, violations

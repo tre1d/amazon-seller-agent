@@ -6,6 +6,19 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.49.0] — 2026-12-30
+
+### Morning Cockpit, Dual-Mode Ledger Truth, Parent-ASIN Rollups, 13-Week Cash-Flow, SAT Decree 810 Shadow Estimator, Zero-AWS AMC & Native OAuth2 Inbox
+- **60-Second Morning Pulse & Dual-Mode Ledger Truth:** Added a compact **Morning Pulse** bar on **Overview** comparing the latest complete day against the trailing 7-day daily average and YoY same-weekday (52-week alignment) across Sales (Ad-Attributed vs. Remaining Store Sales with attribution-clock clarity), Contribution Margin (`CM2`) / Net Proceeds, Blended TACoS, and Settlement Cash. Added explicit **Settlement-Verified** vs. **Estimated (Last 72h / Open Settlement)** period truth badges and a **Realized Settlement FX Spread** audit across **Overview** and **Profitability**.
+- **Parent-ASIN Variation Rollups & Review-Split Watchdog:** Added expandable **Group by Parent ASIN** toggles across **Profitability (SKU P&L)**, **Inventory**, and **Listings & Health (Featured Offer & Traffic)**, plus a **Variation Review-Split Watchdog** flagging sibling review, star-rating, conversion, and return-defect divergence with an explicit Amazon Section 3 anti-remerge warning.
+- **13-Week PO Cash-Flow Curve & Return on Working Capital (`ROWC`):** Extended **Monitor › Inventory › Restock & PO Planner** with a 13-week working-capital cash-flow projection (30% PO Deposit / 70% BOL / Freight timing vs. DD+7 settlement inflows), peak cash trough indicator, and per-SKU `ROWC %`.
+- **China SAT Decree 810 (PN15) Quarterly Shadow Estimator:** Added a 4-quarter fulfillment-date CNY reconciliation table using stored PBOC/CFETS CNY parity inside both **Monitor › Listings & Health › Compliance** and **Inbox › Compliance Archive** to cross-check Amazon's quarterly SAT PDF before filing.
+- **Zero-AWS Self-Serve Amazon Marketing Cloud (`AMC`, $0 Tier):** Added an opt-in **AMC ($0 Self-Serve)** tab in **Monitor › Advertising** that discovers self-serve AMC instances via `GET /amc/instances`, runs 3 curated read-only templates (5-Year New-to-Brand `amazon_retail_purchases`, Paid-to-Organic 12-Month CLTV, and `shopperCohortBidding` Lift), downloads results directly over HTTPS `downloadUrls` (zero AWS S3 required), and caches them locally.
+- **Native OAuth2 PKCE Inbox Providers:** Extended **Inbox** with read-only **Microsoft Graph (`Mail.Read` OAuth2 PKCE)** for Microsoft 365 / Outlook.com and **BYO Gmail (`gmail.readonly` OAuth2 PKCE)** routed through the same isolated `email_quarantine.sqlite3` database, SPF/DKIM/DMARC sender gate, and warehouse reconciliation engine.
+- **Upgraded Automated Privacy & Code Hygiene Audit:** Expanded pre-commit, release-bundle, and public CI audits to block internal development-tool and review-process traces in addition to secrets, private business hashes, and PII.
+
+---
+
 ## [2.48.0] — 2026-12-30
 
 ### Unified Read-Only IMAPS Inbox, Executable Guardrail Hardening, Upgraded Universal Skills & Precision Card Redesign
