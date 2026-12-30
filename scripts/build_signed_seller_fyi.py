@@ -39,13 +39,61 @@ OFFICIAL_SOURCE_URLS: dict[str, str] = {
 }
 
 ALLOWED_EXACT_HOSTS: frozenset[str] = frozenset({
-    "developer-docs.amazon.com",
+    "advertising.amazon.ae",
+    "advertising.amazon.ca",
+    "advertising.amazon.co.jp",
+    "advertising.amazon.co.uk",
+    "advertising.amazon.co.za",
     "advertising.amazon.com",
+    "advertising.amazon.com.au",
+    "advertising.amazon.com.be",
+    "advertising.amazon.com.br",
+    "advertising.amazon.com.mx",
+    "advertising.amazon.com.sa",
+    "advertising.amazon.com.tr",
+    "advertising.amazon.de",
+    "advertising.amazon.eg",
+    "advertising.amazon.es",
+    "advertising.amazon.fr",
+    "advertising.amazon.ie",
+    "advertising.amazon.in",
+    "advertising.amazon.it",
+    "advertising.amazon.nl",
+    "advertising.amazon.pl",
+    "advertising.amazon.sa",
+    "advertising.amazon.se",
+    "advertising.amazon.sg",
+    "aws.amazon.com",
+    "developer-docs.amazon.com",
+    "pay.amazon.com",
     "sell.amazon.com",
-    "sellercentral.amazon.com",
     "sellercentral-europe.amazon.com",
     "sellercentral-japan.amazon.com",
-    "aws.amazon.com",
+    "sellercentral.amazon.ae",
+    "sellercentral.amazon.ca",
+    "sellercentral.amazon.co.jp",
+    "sellercentral.amazon.co.uk",
+    "sellercentral.amazon.co.za",
+    "sellercentral.amazon.com",
+    "sellercentral.amazon.com.au",
+    "sellercentral.amazon.com.be",
+    "sellercentral.amazon.com.br",
+    "sellercentral.amazon.com.mx",
+    "sellercentral.amazon.com.sa",
+    "sellercentral.amazon.com.tr",
+    "sellercentral.amazon.de",
+    "sellercentral.amazon.eg",
+    "sellercentral.amazon.es",
+    "sellercentral.amazon.fr",
+    "sellercentral.amazon.ie",
+    "sellercentral.amazon.in",
+    "sellercentral.amazon.it",
+    "sellercentral.amazon.nl",
+    "sellercentral.amazon.pl",
+    "sellercentral.amazon.sa",
+    "sellercentral.amazon.se",
+    "sellercentral.amazon.sg",
+    "supplychain.amazon.com",
 })
 
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
@@ -199,6 +247,7 @@ def sanitize_official_url(raw_url: str) -> str:
     u = (raw_url or "").strip()
     if not u:
         return ""
+    # Reject backslashes, whitespace, and ASCII control chars (prevents urlsplit vs WHATWG parser differentials!)
     if "\\" in u or any(ord(c) < 0x21 or ord(c) == 0x7F for c in u):
         return ""
     # Fix Amazon's own SP-API RSS typo (`https://developer-docs.amazon/...` missing `.com`)
@@ -218,7 +267,9 @@ def sanitize_official_url(raw_url: str) -> str:
     if host in ALLOWED_EXACT_HOSTS:
         return u
     if host == "github.com":
-        low_path = (parsed.path or "").lower()
+        raw_path = (parsed.path or "")
+        low_path = raw_path.lower()
+        # Reject dot-segment traversal (`..`, `.`, `%2e`) so `/amzn/../evil` can never bypass the allowlist
         if "%2e" in low_path or "/../" in low_path or low_path.endswith("/..") or "/./" in low_path:
             return ""
         if low_path.startswith("/amzn/"):
@@ -263,6 +314,7 @@ def verify_seller_fyi_feed(
     try:
         pub_bytes = base64.b64decode(pub_b64, validate=True)
         sig_bytes = base64.b64decode(sig_b64, validate=True)
+        # Canonical base64 re-encode check rejects non-canonical trailing padding bits
         if base64.b64encode(sig_bytes).decode("ascii") != sig_b64:
             return False, "Non-canonical base64 Ed25519 signature."
     except Exception:
@@ -297,7 +349,7 @@ CURATED_SELLER_FYI_ITEMS: tuple[dict[str, Any], ...] = (
             "FBA Fee Overcharges: 90d). Pre-order FC losses are valued at manufacturing sourcing cost unless you submit "
             "your documented cost in Seller Central Inventory Defect & Reimbursement (IDR)."
         ),
-        "action_hint": "Keep Landed/Factory COGS updated in Accounting and check Monitor -> Fees & Claims weekly.",
+        "action_hint": "Keep Landed/Factory COGS updated in Accounting and check Monitor › Fees & Claims weekly.",
         "url": "https://sellercentral.amazon.com/help/hub/reference/external/G200213130",
     },
     {
@@ -316,7 +368,7 @@ CURATED_SELLER_FYI_ITEMS: tuple[dict[str, Any], ...] = (
             "using shipment-date CNY FX rates (which differ from bank payouts) and emails sellers a PDF download link "
             "that expires after 7 days. Not available via SP-API."
         ),
-        "action_hint": "Archive each quarterly PDF or .eml immediately in Monitor -> Listings & Health -> Account Health & Compliance.",
+        "action_hint": "Archive each quarterly PDF or .eml immediately in Monitor › Listings & Health › Account Health & Compliance.",
         "url": "https://sellercentral.amazon.com/tax/consolidatedRegistrations",
     },
     {
@@ -335,7 +387,7 @@ CURATED_SELLER_FYI_ITEMS: tuple[dict[str, Any], ...] = (
             "competitiveness scoring. Page-view-weighted dips below 100% can stem from international views, price "
             "suppression, or a competing 3P offer."
         ),
-        "action_hint": "Enable Exclusive Brand / Hijacker Watch in Monitor -> Listings & Health if your SKUs are brand-exclusive.",
+        "action_hint": "Enable Exclusive Brand / Hijacker Watch in Monitor › Listings & Health if your SKUs are brand-exclusive.",
         "url": "https://sell.amazon.com/learn/buy-box",
     },
     {
@@ -354,8 +406,275 @@ CURATED_SELLER_FYI_ITEMS: tuple[dict[str, Any], ...] = (
             "automatically without notification. Fee overcharge reimbursement requests require a re-measurement case "
             "within 90 days of the charge."
         ),
-        "action_hint": "Review Monitor -> Fees & Claims -> FBA Fee & Cubiscan Drift after every monthly sync.",
+        "action_hint": "Review Monitor › Fees & Claims › FBA Fee & Cubiscan Drift after every monthly sync.",
         "url": "https://sellercentral.amazon.com/help/hub/reference/external/G201112670",
+    },
+    {
+        "item_id": "curated-us-fba-fee-update-2026-01-15",
+        "published_at": "2025-11-18",
+        "effective_date": "2026-01-15",
+        "source": "seller_policy_curated",
+        "source_label": "Amazon Fee Schedule",
+        "category": "policy_fee",
+        "severity": "HIGH",
+        "regions": ["NA"],
+        "capabilities": ["FBA"],
+        "title": "US 2026 FBA Fulfillment Fee Update (+$0.08/unit avg) & Refined Size/Weight Tiers",
+        "summary": (
+            "Effective Jan 15, 2026, Amazon adjusted US FBA fulfillment fees upward by ~$0.08/unit on average while "
+            "keeping baseline referral fees flat and keeping monthly storage seasonality (Oct–Dec peak ~3x Jan–Sep)."
+        ),
+        "action_hint": "Compare pre- and post-Jan 15 single-unit FBA fees in Monitor › Fees & Claims › Fee & Rate History.",
+        "url": "https://sellercentral.amazon.com/help/hub/reference/external/GABBX6GZPA8MSZGW",
+        "fee_calendar_meta": {
+            "fee_family": "FBA_FULFILLMENT",
+            "effective_date": "2026-01-15",
+            "end_date": "",
+            "affected_tiers": "ALL_STANDARD_AND_BULKY",
+            "delta_summary": "+$0.08/unit avg US annual FBA fulfillment fee update",
+        },
+    },
+    {
+        "item_id": "curated-us-ca-fuel-surcharge-2026-04-17",
+        "published_at": "2026-03-20",
+        "effective_date": "2026-04-17",
+        "source": "seller_policy_curated",
+        "source_label": "Amazon Fee Schedule",
+        "category": "policy_fee",
+        "severity": "HIGH",
+        "regions": ["NA"],
+        "capabilities": ["FBA"],
+        "title": "US & Canada 3.5% Fuel and Logistics Surcharge on FBA Fulfillment Fees",
+        "summary": (
+            "Effective Apr 17, 2026, Amazon applied a 3.5% fuel and logistics surcharge across US and Canada FBA "
+            "fulfillment fees (reflected in billed fulfillment fees and Fee Preview)."
+        ),
+        "action_hint": "Check Monitor › Fees & Claims › Fee & Rate History to separate the 3.5% general surcharge from SKU Cubiscan jumps.",
+        "url": "https://sellercentral.amazon.com/help/hub/reference/external/GABBX6GZPA8MSZGW",
+        "fee_calendar_meta": {
+            "fee_family": "SURCHARGE",
+            "effective_date": "2026-04-17",
+            "end_date": "",
+            "affected_tiers": "ALL_NA_FBA",
+            "delta_summary": "+3.5% NA FBA fuel & logistics surcharge",
+        },
+    },
+    {
+        "item_id": "curated-eu-referral-fba-cuts-2025-12-15",
+        "published_at": "2025-11-25",
+        "effective_date": "2025-12-15",
+        "source": "seller_policy_curated",
+        "source_label": "Amazon Fee Schedule",
+        "category": "policy_fee",
+        "severity": "HIGH",
+        "regions": ["EU"],
+        "capabilities": ["ALL"],
+        "title": "Europe & UK 2026 Referral Fee & Parcel FBA Fee Reductions (Effective Dec 2025 – Feb 2026)",
+        "summary": (
+            "Amazon reduced EU/UK referral fees for low-price Clothing (8% to 5% <=€15/£15; 15% to 10% <=€20/£20), "
+            "Home (15% to 8% <=€20/£20), and Grocery/Pet (5% <=€10/£10), lowered parcel FBA fees (~€0.32/£0.26 avg), "
+            "and extended Low-Price FBA up to €20/£20."
+        ),
+        "action_hint": "Verify your EU/UK SKU referral % and FBA fees updated in Monitor › Fees & Claims › Fee & Rate History.",
+        "url": "https://sellercentral-europe.amazon.com/help/hub/reference/external/G200336920",
+        "fee_calendar_meta": {
+            "fee_family": "REFERRAL",
+            "effective_date": "2025-12-15",
+            "end_date": "2026-02-01",
+            "affected_tiers": "EU_LOW_PRICE_AND_PARCELS",
+            "delta_summary": "EU/UK referral fee cuts (5–10%) & parcel FBA reductions",
+        },
+    },
+    {
+        "item_id": "curated-eu-dst-update-2026-03-01",
+        "published_at": "2026-02-01",
+        "effective_date": "2026-03-01",
+        "source": "seller_policy_curated",
+        "source_label": "Amazon Fee Schedule",
+        "category": "policy_fee",
+        "severity": "MEDIUM",
+        "regions": ["EU"],
+        "capabilities": ["ALL"],
+        "title": "Europe Digital Services Tax (DST) Fee Alignment (FR, IT, ES, UK)",
+        "summary": (
+            "Effective Mar 1, 2026, Amazon aligned Digital Services Fee rates on Selling on Amazon and FBA fees for "
+            "non-established sellers across FR, IT, ES, and UK marketplaces."
+        ),
+        "action_hint": "Review EU SKU fee deltas starting March 2026 in Fee & Rate History.",
+        "url": "https://sellercentral-europe.amazon.com/help/hub/reference/external/G200336920",
+        "fee_calendar_meta": {
+            "fee_family": "SURCHARGE",
+            "effective_date": "2026-03-01",
+            "end_date": "",
+            "affected_tiers": "EU_NON_ESTABLISHED",
+            "delta_summary": "EU Digital Services Tax (DST) surcharge alignment",
+        },
+    },
+    {
+        "item_id": "curated-us-ca-q4-peak-2026-10-15",
+        "published_at": "2026-09-01",
+        "effective_date": "2026-10-15",
+        "source": "seller_policy_curated",
+        "source_label": "Amazon Fee Schedule",
+        "category": "policy_fee",
+        "severity": "MEDIUM",
+        "regions": ["NA"],
+        "capabilities": ["FBA"],
+        "title": "US & Canada Q4 Holiday Peak Fulfillment & Monthly Storage Surcharges (Oct 15 – Jan 14)",
+        "summary": (
+            "Seasonal Q4 peak FBA fulfillment surcharges apply Oct 15 through Jan 14 (+$0.20–$0.35 Standard, +$1.00–$2.80 Bulky/XL), "
+            "and Oct–Dec FBA monthly base storage rises ~3x ($0.78 to $2.40/cu ft Standard)."
+        ),
+        "action_hint": "Peak surcharges are automatically subtracted from Cubiscan claims so only genuine overcharges are disputed.",
+        "url": "https://sellercentral.amazon.com/help/hub/reference/external/GABBX6GZPA8MSZGW",
+        "fee_calendar_meta": {
+            "fee_family": "PEAK",
+            "effective_date": "2026-10-15",
+            "end_date": "2027-01-14",
+            "affected_tiers": "ALL_NA_FBA_AND_STORAGE",
+            "delta_summary": "Seasonal Q4 peak FBA fulfillment & ~3x Oct–Dec storage rates",
+        },
+    },
+    {
+        "item_id": "curated-awd-hard-capacity-2027-01-07",
+        "published_at": "2026-11-15",
+        "effective_date": "2027-01-07",
+        "source": "seller_policy_curated",
+        "source_label": "Amazon AWD Policy",
+        "category": "policy_fee",
+        "severity": "HIGH",
+        "regions": ["NA"],
+        "capabilities": ["AWD", "FBA"],
+        "title": "US AWD Storage Reservation & 2-Pool Capacity Hard Enforcement (Jan 7, 2027)",
+        "summary": (
+            "Starting Jan 7, 2027, AWD enforces hard inbound capacity limits across two non-interchangeable pools: "
+            "AWD Standard Facilities and AWD Palletizable Facilities. Open inbound shipments count against pool caps "
+            "and block new shipment creation once allocated cubic feet are reached."
+        ),
+        "action_hint": "Verify both AWD capacity pools in Capacity Manager before scheduling Q1 2027 upstream shipments.",
+        "url": "https://sellercentral.amazon.com/inventory-storage/storage-request/limit-increase",
+        "fee_calendar_meta": {
+            "fee_family": "AWD_CAPACITY",
+            "effective_date": "2027-01-07",
+            "end_date": "",
+            "affected_tiers": "AWD_STANDARD_AND_PALLETIZABLE",
+            "delta_summary": "Hard 2-pool AWD capacity enforcement (Standard vs Palletizable)",
+        },
+    },
+    {
+        "item_id": "curated-us-fba-fee-update-2027-01-15",
+        "published_at": "2026-11-18",
+        "effective_date": "2027-01-15",
+        "source": "seller_policy_curated",
+        "source_label": "Amazon Fee Schedule",
+        "category": "policy_fee",
+        "severity": "HIGH",
+        "regions": ["NA"],
+        "capabilities": ["FBA"],
+        "title": "US 2027 FBA Annual Fulfillment Fee Update (+$0.19/unit avg) & 6 New Oversize Tiers",
+        "summary": (
+            "Effective Jan 15, 2027 (immediately as Q4 Peak ends), US FBA fulfillment fees increase ~$0.19/unit on average "
+            "(+$0.40 Small Standard $10-$50; +$0.47 to +$0.70 Standard >$50), 5 categories exit <$10 Low-Price FBA, "
+            "6 new Oversize tiers replace Extra-Large/Overmax, and AWD Smart Storage 10% discount applies (>=70% ARR)."
+        ),
+        "action_hint": "Scheduled Jan 15 rate-card increases with unchanged FC dimensions are automatically separated from Cubiscan disputes.",
+        "url": "https://sellercentral.amazon.com/manage/profit-analytics",
+        "fee_calendar_meta": {
+            "fee_family": "FBA_FULFILLMENT",
+            "effective_date": "2027-01-15",
+            "end_date": "",
+            "affected_tiers": "ALL_US_STANDARD_BULKY_OVERSIZE",
+            "delta_summary": "+$0.19/unit avg US 2027 FBA fulfillment fee update + 6 Oversize tiers",
+        },
+    },
+    {
+        "item_id": "curated-fba-awd-storage-overhaul-2027-02-01",
+        "published_at": "2026-11-18",
+        "effective_date": "2027-02-01",
+        "source": "seller_policy_curated",
+        "source_label": "Amazon Fee Schedule",
+        "category": "policy_fee",
+        "severity": "HIGH",
+        "regions": ["NA"],
+        "capabilities": ["FBA", "AWD"],
+        "title": "Feb 1, 2027 Dual FBA & AWD Overhaul: AWD Commitment Billing, 3.5% AWD Transport & FBA Storage Consolidation",
+        "summary": (
+            "Effective Feb 1, 2027: (1) AWD storage reservations become commitment-based (billed regardless of utilization) "
+            "with $1.55/box processing, $1.58/cu ft transport, and a 3.5% fuel & logistics surcharge; (2) FBA eliminates "
+            "Storage Utilization Surcharge, merges standalone AIS into unified age-based monthly storage, and revises "
+            "Low-Inventory-Level Fee to 4w-before + 4w-after demand rules including Oversize."
+        ),
+        "action_hint": "Review Payout Visor and AWD reservation commitments ahead of Feb 1 billing changes.",
+        "url": "https://sellercentral.amazon.com/fba-inventory/gim/inventory-list",
+        "fee_calendar_meta": {
+            "fee_family": "STORAGE_OVERHAUL",
+            "effective_date": "2027-02-01",
+            "end_date": "",
+            "affected_tiers": "US_FBA_AND_AWD_STORAGE",
+            "delta_summary": "AWD commitment billing + 3.5% transport; FBA SUS removed & AIS consolidated",
+        },
+    },
+    {
+        "item_id": "curated-awd-aged-surcharge-2027-03-01",
+        "published_at": "2026-11-18",
+        "effective_date": "2027-03-01",
+        "source": "seller_policy_curated",
+        "source_label": "Amazon AWD Policy",
+        "category": "policy_fee",
+        "severity": "HIGH",
+        "regions": ["NA"],
+        "capabilities": ["AWD"],
+        "title": "AWD Aged Inventory Surcharge (>365d = 2.5x Base Rate) Starts Mar 1, 2027",
+        "summary": (
+            "Effective Mar 1, 2027, AWD inventory stored over 365 days incurs a 2.5x base monthly storage surcharge "
+            "(waived for SKUs qualifying for Smart Storage Rate via >=70% auto-replenishment). Free AWD disposal "
+            "runs through Feb 28, 2027; Aging (271-365d) and Aged (>365d) filters are live in Manage Storage Inventory."
+        ),
+        "action_hint": "Audit AWD Aging (271-365d) stock and submit removals or replenishment before Feb 28, 2027.",
+        "url": "https://sellercentral.amazon.com/fba-inventory/gim/inventory-list",
+        "fee_calendar_meta": {
+            "fee_family": "AWD_AGED_SURCHARGE",
+            "effective_date": "2027-03-01",
+            "end_date": "",
+            "affected_tiers": "AWD_GT_365D",
+            "delta_summary": "2.5x AWD aged storage surcharge (>365d); free disposal ends Feb 28",
+        },
+    },
+    {
+        "item_id": "curated-sp-orders-v0-sunset-2027-03-27",
+        "published_at": "2026-10-01",
+        "effective_date": "2027-03-27",
+        "source": "seller_policy_curated",
+        "source_label": "SP-API Governance",
+        "category": "api_deprecation",
+        "severity": "HIGH",
+        "regions": ["NA", "EU", "FE"],
+        "capabilities": ["ALL"],
+        "title": "SP-API Orders API v0 Hard Removal (Mar 27, 2027) — Migrate to Orders v2026-01-01",
+        "summary": (
+            "Amazon removes legacy SP-API Orders v0 operations on Mar 27, 2027. Amazon Seller Agent uses "
+            "Orders API v2026-01-01 across order ingestion and MFN capability discovery."
+        ),
+        "action_hint": "No manual action needed — ensure you stay on Amazon Seller Agent v2.58.0 or newer.",
+        "url": "https://developer-docs.amazon.com/sp-api/changelog",
+    },
+    {
+        "item_id": "curated-sp-finances-v0-sunset-2027-08-27",
+        "published_at": "2026-10-01",
+        "effective_date": "2027-08-27",
+        "source": "seller_policy_curated",
+        "source_label": "SP-API Governance",
+        "category": "api_deprecation",
+        "severity": "MEDIUM",
+        "regions": ["NA", "EU", "FE"],
+        "capabilities": ["ALL"],
+        "title": "SP-API Finances API v0 Event Operations Removal (Aug 27, 2027)",
+        "summary": (
+            "Legacy SP-API Finances v0 event endpoints sunset Aug 27, 2027 in favor of Finances v2024-06-19 "
+            "(transactions, balances, and summary)."
+        ),
+        "action_hint": "Keep sp_finance_event_line and sp_finances_balances_v2024 enabled in your Sync Plan.",
+        "url": "https://developer-docs.amazon.com/sp-api/changelog",
     },
     {
         "item_id": "curated-sp-api-dpp-2026",
@@ -372,7 +691,7 @@ CURATED_SELLER_FYI_ITEMS: tuple[dict[str, Any], ...] = (
             "Amazon SP-API restricts buyer PII behind Restricted Data Tokens (RDT) and enforces strict retention limits. "
             "Amazon Seller Agent intentionally skips buyer-PII RDT tables and provides 1-click Disconnect & Purge in Settings."
         ),
-        "action_hint": "Use Settings -> Storage to review your local DPAPI vault or purge all local data anytime.",
+        "action_hint": "Use Settings › Storage to review your local DPAPI vault or purge all local data anytime.",
         "url": "https://developer-docs.amazon.com/sp-api/docs/data-protection-policy",
     },
 )
@@ -384,7 +703,11 @@ CURATED_SELLER_FYI_ITEMS: tuple[dict[str, Any], ...] = (
 
 
 def _clean_text(raw: str, *, max_len: int = 340) -> str:
-    txt = html.unescape(_HTML_TAG_RE.sub(" ", raw or ""))
+    # Unescape HTML entities BEFORE stripping tags (loop twice) so `&lt;script&gt;` cannot turn into literal HTML!
+    txt = html.unescape(raw or "")
+    txt = _HTML_TAG_RE.sub(" ", txt)
+    txt = html.unescape(txt)
+    txt = _HTML_TAG_RE.sub(" ", txt)
     txt = " ".join(txt.split()).strip()
     if len(txt) > max_len:
         txt = txt[: max_len - 1].rstrip() + "…"
@@ -406,13 +729,16 @@ def _parse_pub_date(raw: str) -> str:
 
 def _classify_item(source: str, title: str, summary: str) -> tuple[str, str, list[str], list[str], str]:
     blob = f"{title} {summary}".lower()
-    regions = ["ALL"]
+    # Use independent `if` checks so multi-region notices (e.g. NA + EU) retain ALL applicable regions!
+    regions: list[str] = []
     if any(k in blob for k in ("north america", "united states", "canada", "mexico", "brazil", " us ")):
-        regions = ["NA"]
-    elif any(k in blob for k in ("europe", "eu ", "uk ", "pan-eu", "gpsr", "germany", "france")):
-        regions = ["EU"]
-    elif any(k in blob for k in ("japan", "australia", "singapore", "far east")):
-        regions = ["FE"]
+        regions.append("NA")
+    if any(k in blob for k in ("europe", "eu ", "uk ", "pan-eu", "gpsr", "germany", "france")):
+        regions.append("EU")
+    if any(k in blob for k in ("japan", "australia", "singapore", "far east")):
+        regions.append("FE")
+    if not regions or len(regions) == 3:
+        regions = ["ALL"]
 
     caps: list[str] = []
     if any(k in blob for k in ("fba", "fulfillment", "inbound", "awd", "inventory", "shipment", "removal")):
@@ -453,7 +779,8 @@ def _classify_item(source: str, title: str, summary: str) -> tuple[str, str, lis
     return cat, sev, regions, caps, hint
 
 
-_MAX_FEED_HTTP_BYTES = 2 * 1024 * 1024
+_MAX_FEED_HTTP_BYTES = 2 * 1024 * 1024  # 2 MiB hard response cap (DoS/OOM protection)
+_SAFE_REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
 
 def _default_http_get(url: str, timeout: int = 18) -> tuple[int, bytes]:
@@ -522,9 +849,15 @@ def parse_rss_or_atom_items(
 
         if not title:
             continue
-        # Skip noisy merge/bump commits in sp_api_models unless release/model/update/deprecat
-        if source_key == "sp_api_models" and title.lower().startswith("merge pull request"):
-            continue
+        # Skip noisy internal/merge/revert/1P-vendor commits in sp_api_models so 3P Amazon News stays crisp
+        if source_key == "sp_api_models":
+            tl_sp = title.lower().strip()
+            if (
+                tl_sp.startswith(("merge pull request", "merge branch", "revert ", "rollback", "bump ", "chore:", "ci:"))
+                or tl_sp in ("bug fix", "bugfix", "fix", "typo", "update", "cleanup")
+                or any(tok in tl_sp for tok in ("vendor", "financesinvoices", "financeremittance"))
+            ):
+                continue
         summary = _clean_text(desc_raw, max_len=320) or title
         pub_iso = _parse_pub_date(pub_raw)
         clean_url = sanitize_official_url(link) or sanitize_official_url(fallback_url)
@@ -615,7 +948,7 @@ def build_seller_fyi_feed(
 
 def build_cdn_feed_url(public_releases_repo: str) -> str:
     clean_repo = (public_releases_repo or "tre1d/amazon-seller-agent").strip().strip("/")
-    if "/" not in clean_repo:
+    if not _SAFE_REPO_RE.match(clean_repo):
         clean_repo = "tre1d/amazon-seller-agent"
     return f"https://raw.githubusercontent.com/{clean_repo}/main/{DEFAULT_FEED_PATH}"
 
@@ -680,6 +1013,13 @@ def fetch_and_verify_seller_fyi(
         ok_sig, sig_detail = verify_seller_fyi_feed(parsed, expected_pubkey_b64=expected_pubkey_b64)
         if not ok_sig:
             raise ValueError(f"Rejected untrusted feed: {sig_detail}")
+        # Monotonic rollback protection only (never max-age TTL, since CI skips re-signing when items are unchanged!)
+        new_gen = str(parsed.get("generated_at") or "")
+        cached_gen = str((cached_feed or {}).get("generated_at") or "")
+        if cached_feed and cached_gen and new_gen and new_gen < cached_gen:
+            ok_prev, _ = verify_seller_fyi_feed(cached_feed, expected_pubkey_b64=expected_pubkey_b64)
+            if ok_prev:
+                raise ValueError(f"Rejected stale/downgraded feed ({new_gen} < cached {cached_gen}).")
         return {
             "ok": True,
             "source_mode": "cdn_verified",
@@ -697,19 +1037,21 @@ def fetch_and_verify_seller_fyi(
         err_msg = str(exc)
         if cached_feed and isinstance(cached_feed, dict) and cached_feed.get("items"):
             ok_c, sig_c = verify_seller_fyi_feed(cached_feed, expected_pubkey_b64=expected_pubkey_b64)
-            return {
-                "ok": True,
-                "source_mode": "offline_cache",
-                "verified": ok_c,
-                "verification_detail": sig_c if ok_c else "Offline cached feed",
-                "feed_url": feed_url,
-                "fetched_at": fetched_at,
-                "generated_at": str(cached_feed.get("generated_at") or ""),
-                "sources_polled": cached_feed.get("sources_polled") or [],
-                "feed": cached_feed,
-                "items": cached_feed.get("items") or [],
-                "error": err_msg,
-            }
+            # Fail closed: NEVER render a tampered offline cache! Fall back to trusted built-in baseline instead.
+            if ok_c:
+                return {
+                    "ok": True,
+                    "source_mode": "offline_cache",
+                    "verified": True,
+                    "verification_detail": sig_c,
+                    "feed_url": feed_url,
+                    "fetched_at": fetched_at,
+                    "generated_at": str(cached_feed.get("generated_at") or ""),
+                    "sources_polled": cached_feed.get("sources_polled") or [],
+                    "feed": cached_feed,
+                    "items": cached_feed.get("items") or [],
+                    "error": err_msg,
+                }
         # Built-in curated baseline so fresh offline installs still get critical policy reminders
         baseline_items = [dict(c) for c in CURATED_SELLER_FYI_ITEMS]
         return {
@@ -725,6 +1067,55 @@ def fetch_and_verify_seller_fyi(
             "items": baseline_items,
             "error": err_msg,
         }
+
+
+def get_fee_calendar_events(
+    items: list[dict[str, Any]] | None = None,
+    *,
+    region: str = "",
+) -> list[dict[str, Any]]:
+    """Return structured official Amazon Fee & Policy Schedule events (merging verified CDN feed items
+    with curated baseline fee-calendar entries), filtered by region when provided."""
+    eff_reg = (region or "").strip().upper()
+    merged_by_id: dict[str, dict[str, Any]] = {}
+    for c in CURATED_SELLER_FYI_ITEMS:
+        if isinstance(c.get("fee_calendar_meta"), dict):
+            merged_by_id[str(c["item_id"])] = dict(c)
+    for it in (items or []):
+        if not isinstance(it, dict):
+            continue
+        if isinstance(it.get("fee_calendar_meta"), dict) or str(it.get("category") or "") == "policy_fee":
+            iid = str(it.get("item_id") or "")
+            if iid:
+                merged_by_id[iid] = dict(it)
+
+    out: list[dict[str, Any]] = []
+    for it in merged_by_id.values():
+        meta = it.get("fee_calendar_meta")
+        if not isinstance(meta, dict):
+            continue
+        regs = [str(r).upper() for r in (it.get("regions") or ["ALL"])]
+        if eff_reg and "ALL" not in regs and eff_reg not in regs:
+            continue
+        eff_d = str(meta.get("effective_date") or it.get("effective_date") or it.get("published_at") or "")[:10]
+        if not eff_d:
+            continue
+        out.append({
+            "item_id": str(it.get("item_id") or ""),
+            "title": str(it.get("title") or ""),
+            "summary": str(it.get("summary") or ""),
+            "source_label": str(it.get("source_label") or "Amazon Fee Schedule"),
+            "severity": str(it.get("severity") or "MEDIUM"),
+            "regions": regs,
+            "fee_family": str(meta.get("fee_family") or "FBA_FULFILLMENT").upper(),
+            "effective_date": eff_d,
+            "end_date": str(meta.get("end_date") or "")[:10],
+            "affected_tiers": str(meta.get("affected_tiers") or "ALL"),
+            "delta_summary": str(meta.get("delta_summary") or ""),
+            "url": sanitize_official_url(str(it.get("url") or "")),
+        })
+    out.sort(key=lambda x: (x["effective_date"], x["item_id"]), reverse=True)
+    return out
 
 
 def main() -> int:
