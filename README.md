@@ -45,7 +45,7 @@ Nothing writes to Amazon automatically. Proposals from deterministic audits, the
 ## Core Capabilities
 
 ### 1. Download & Preserve All Available Store History Permanently
-Amazon APIs delete older Ads and Seller Central history after rolling lookback windows (60–95 days to 24 months). Amazon Seller Agent pulls **`162` pullable endpoints (`226+` cataloged surfaces across 15 categories)** automatically under your saved Sync Plan — pulling oldest expiring windows first — and stores raw records untouched forever on your disk:
+Amazon APIs delete older Ads and Seller Central history after rolling lookback windows (60–95 days to 24 months). Amazon Seller Agent pulls **`165` pullable endpoints (`229+` cataloged surfaces across 15 categories)** automatically under your saved Sync Plan — pulling oldest expiring windows first — and stores raw records untouched forever on your disk:
 
 | Domain | Included Amazon Data |
 |---|---|
@@ -108,7 +108,7 @@ flowchart LR
 | Guide | What It Covers |
 |---|---|
 | **[Getting Started](docs/GETTING_STARTED.md)** | Installing on Windows or macOS, connecting SP-API & Ads API, configuring your Sync Plan, setting guardrails, attaching Landed COGS, and enabling Session Lock & Desktop Notifications. |
-| **[Database & Architecture](docs/DATABASE_AND_ARCHITECTURE.md)** | Complete reference for all 5 SQLite WAL databases, all 17 Calculated Metrics objects (`formula_version 2026.24.0`), the 5 `v1_*` public SQL views, and Python/DuckDB read-only examples. |
+| **[Database & Architecture](docs/DATABASE_AND_ARCHITECTURE.md)** | Complete reference for all 5 SQLite WAL databases, all 17 Calculated Metrics objects (`formula_version 2026.25.0`), the 5 `v1_*` public SQL views, encrypted rolling 7-day backups, and Python/DuckDB read-only examples. |
 | **[AI Assistant & Local MCP](docs/AI_ANALYST_AND_MCP.md)** | Concurrent BYOK multi-chat setup, 5 bundled Amazon domain skills, all 13 MCP tools, 9 resources, 8+ prompts, COGS privacy & lock gates, and exact packaged Windows/macOS Stdio & HTTP configs. |
 | **[Security & Privacy](docs/SECURITY_AND_PRIVACY.md)** | Complete outbound network allowlist, DPAPI / macOS Keychain encryption, BitLocker / FileVault posture, fail-closed OS + scrypt passphrase `423 Locked` session lock, 18-month DPP retention, Email quarantine, and Ed25519 keys. |
 | **[Changelog](CHANGELOG.md)** | Release history and per-version improvements. |

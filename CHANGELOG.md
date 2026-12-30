@@ -6,6 +6,17 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.53.0] — 2026-12-30
+
+### Per-ASIN & JPY PPC Economics, International VAT & Damaged-Return COGS, Encrypted Rolling Backups & 2025–2026 SP-API Expansion
+- **Per-ASIN / Per-Campaign PPC Economics & Integer JPY Bids:** Upgraded the deterministic PPC Optimizer to resolve unit-weighted ASP, break-even ACoS, target CPA, and contribution margin per advertised ASIN and campaign (preferring reconciled Gold analytics before falling back to store-wide averages), and added zero-decimal currency support (integer yen bids and scaled minimum floors for JPY).
+- **International VAT-Exclusive Revenue & Damaged-Return COGS (`formula_version 2026.25.0`):** Added `vat_tax_amount` and `net_sales_ex_vat` columns to daily SKU economics/profitability tables for tax-inclusive marketplaces (EU, UK, JP, AU, TR, AE, SA) so contribution margins and break-even ACoS compute on ex-VAT revenue, and weighted returned-unit COGS credits by each SKU's FBA Ledger damaged/defective share so unsellable returns remain expensed.
+- **OS-Vault-Encrypted Rolling 7-Day Local Backups & Startup Auto-Recovery:** Added automated daily crash-safe snapshots of all four persistent SQLite databases compressed and encrypted with an OS-vaulted symmetric key (`backups/backup-YYYY-MM-DD.enc`), startup `PRAGMA quick_check` corruption detection with automatic quarantine and recovery, and manual **Backup Now / Restore** controls in **Settings → Storage**.
+- **2025–2026 SP-API Expansion (`165` Pullable Endpoints):** Added native drivers for Promotions (`2025-12-01`) & Seller Action Items (`2026-06-01`), Data Kiosk 120-day forward `economicsPreview` (`2025-03-31`), Finances `listBalances` (`2024-06-19`), and Seller Wallet FX transactions (`fxRateDetails`), and corrected the Orders `2026-01-01` catalog description (`includedData=FULFILLMENT,PROCEEDS`).
+- **Desktop Packaging & Verification:** Embedded the Windows WebView2 bootstrapper (`embedBootstrapper`), enabled headless Chromium E2E checks in release CI, and added a stdlib-only unittest check directly inside the bundled Embedded Python 3.13 runtime.
+
+---
+
 ## [2.52.0] — 2026-12-30
 
 ### Native Desktop Notifications, 13-Week Cash-Flow Table, SAT PN15 Daily FX & Documentation Overhaul

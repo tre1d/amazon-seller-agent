@@ -8,8 +8,8 @@ Default storage folders (configurable in **Settings → Storage**):
 
 | # | Database File | Layer | Ownership & Mutability | Safe for External BI Tools? |
 |---|---|---|---|---|
-| 1 | `warehouse.sqlite3` | **Raw Amazon Truth (Bronze)** | 100% immutable data downloaded verbatim from Amazon SP-API & Ads API across 162 pullable endpoints. Never altered by metric formula changes. | **Yes** — open read-only (`?mode=ro`) |
-| 2 | `analytics.sqlite3` | **Calculated Metrics (Gold)** | **17 governed semantic objects** (16 tables + 1 compatibility `VIEW`, `formula_version 2026.24.0`), rebuilt deterministically offline in milliseconds (`0` Amazon API calls) via atomic shadow-table swaps. | **Yes** — open read-only (`?mode=ro`) |
+| 1 | `warehouse.sqlite3` | **Raw Amazon Truth (Bronze)** | 100% immutable data downloaded verbatim from Amazon SP-API & Ads API across 165 pullable endpoints. Never altered by metric formula changes. | **Yes** — open read-only (`?mode=ro`) |
+| 2 | `analytics.sqlite3` | **Calculated Metrics (Gold)** | **17 governed semantic objects** (16 tables + 1 compatibility `VIEW`, `formula_version 2026.25.0`), rebuilt deterministically offline in milliseconds (`0` Amazon API calls) via atomic shadow-table swaps. | **Yes** — open read-only (`?mode=ro`) |
 | 3 | `internal_accounting.sqlite3` | **Private Finance (Module 2)** | Effective-dated SKU landed COGS (factory, freight, duty, 3PL, optional EXW IDR cost), supplier lead times / MOQs / payment terms (`Deposit % / BOL %`), and monthly off-Amazon OpEx. | **Yes (local owner)** — blocked on MCP by default |
 | 4 | `agent_state.sqlite3` | **Operational Control Plane** | Preferences, Sync Plans, queue history, Store Notifications, Action Queue proposals, Guardrails, Promo Windows, Golden Copy catalog baselines, Cubiscan dispute log, SAT PN15 PDF reconciliations, Audit Log, Amazon News cache, Chats, and Prompts. | Internal app state (read-only inspection supported) |
 | 5 | `email_quarantine.sqlite3` | **Isolated Seller Inbox Quarantine** | Read-only synced Amazon emails (SPF/DKIM/DMARC verdicts, extracted Case/Order/Reimbursement facts, allowlisted Seller Central portal links, warehouse reconciliation status). Strictly blocked from AI SQL sandboxes to prevent indirect prompt injection. | Isolated security boundary (local owner only) |
@@ -22,8 +22,8 @@ Query **Calculated Metrics** tables first for consistent, reconciled metrics sha
 
 | # | Object | Kind | Domain | Grain | Purpose |
 |---|---|---|---|---|---|
-| 1 | `gold_amz_sku_economics_day` | Table | `Amazon Data` | `marketplace × date × sku` | Pure Amazon ledger per SKU/day (gross sales, refunds, referral/FBA/storage fees, ad spend, Amazon net proceeds) with ZERO private COGS/OpEx |
-| 2 | `gold_biz_sku_profitability_day` | Table | `Amazon + COGS` | `marketplace × date × sku` | True business profitability joining Amazon economics with effective-dated landed COGS, FX conversion, pro-rata OpEx allocation, CM2, and break-even TACoS % |
+| 1 | `gold_amz_sku_economics_day` | Table | `Amazon Data` | `marketplace × date × sku` | Pure Amazon ledger per SKU/day (gross sales, `vat_tax_amount`, `net_sales_ex_vat`, refunds, referral/FBA/storage fees, ad spend, Amazon net proceeds) with ZERO private COGS/OpEx |
+| 2 | `gold_biz_sku_profitability_day` | Table | `Amazon + COGS` | `marketplace × date × sku` | True business profitability joining Amazon economics with effective-dated landed COGS (damaged-return weighted), VAT-exclusive net revenue on EU/UK/JP/AU, FX conversion, pro-rata OpEx allocation, CM2, and break-even TACoS % |
 | 3 | `gold_sku_profitability_day` | `VIEW` | `Amazon + COGS` | `marketplace × date × sku` | Zero-duplication compatibility `VIEW` aliasing `gold_biz_sku_profitability_day` |
 | 4 | `gold_asin_return_defects` | Table | `Amazon Data` | `marketplace × country × asin` | Strictly per-ASIN shipped units, customer returns, damaged/defective share %, return rate %, and top customer return reasons |
 | 5 | `gold_inventory_runway` | Table | `Amazon Data` | `marketplace × sku` | Deduplicated FBA + AWD stock joined against stockout-censored 30d/90d velocity and supplier/threshold urgency states |
@@ -40,7 +40,13 @@ Query **Calculated Metrics** tables first for consistent, reconciled metrics sha
 | 16 | `gold_amz_action_outcomes` | Table | `Amazon Data` | `audit_id × window_days (7, 14)` | Governed 7d & 14d post-action Ads impact audit (Washout Day 0 excluded, attribution maturity, promo/overlap/stockout confounders, 7-state verdict, rollback advisories) |
 | 17 | `gold_biz_action_outcomes` | Table | `Amazon + COGS` | `audit_id × window_days (7, 14)` | Joins post-action Ads impact outcomes with effective-dated break-even ACoS and COGS coverage to estimate incremental net contribution profit delta |
 
-> Every Calculated Metrics row carries a `formula_version` stamp (`2026.24.0`), and `_analytics_manifest` tracks the exact rebuild timestamp and duration. You can rebuild `analytics.sqlite3` offline at any time in **Data & Sync → Calculated Metrics → Recalculate Metrics (Offline)** (`0` Amazon API calls).
+> Every Calculated Metrics row carries a `formula_version` stamp (`2026.25.0`), and `_analytics_manifest` tracks the exact rebuild timestamp and duration. You can rebuild `analytics.sqlite3` offline at any time in **Data & Sync → Calculated Metrics → Recalculate Metrics (Offline)** (`0` Amazon API calls).
+
+---
+
+## Encrypted Rolling 7-Day Local Backups (`backups/backup-YYYY-MM-DD.enc`)
+
+Once per UTC day (and on demand via **Settings → Storage → Backup Now**), Amazon Seller Agent takes a crash-safe SQLite snapshot of `warehouse.sqlite3`, `agent_state.sqlite3`, `internal_accounting.sqlite3`, and `email_quarantine.sqlite3`, compresses them with a SHA-256 manifest, and encrypts the archive using an authenticated HMAC-SHA256-CTR Encrypt-then-MAC key stored in your OS vault (Windows DPAPI or macOS Keychain). The newest 7 daily backups are retained automatically, and every restore or startup `PRAGMA quick_check` auto-recovery verifies MAC authenticity, per-database SHA-256 checksums, and SQLite integrity before replacing active files.
 
 ---
 
@@ -56,7 +62,7 @@ For external BI tools and ad-hoc scripts, `warehouse.sqlite3` provides **5 decim
 - `v1_ads_campaign_daily`
 
 In addition, **5 metadata tables** self-document the entire warehouse and automatic schema evolution:
-- `_warehouse_tables` — all 226+ cataloged surfaces (162 pullable), categories, grains, and retention windows
+- `_warehouse_tables` — all 229+ cataloged surfaces (165 pullable), categories, grains, and retention windows
 - `_warehouse_columns` — column dictionary across core and auto-evolved `ext_*` tables
 - `_warehouse_freshness` — per-table latest sync timestamps and date bounds
 - `_schema_changelog` — audit trail whenever Amazon adds new report/API fields

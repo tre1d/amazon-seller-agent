@@ -56,7 +56,7 @@ One SP-API credential covers an entire Amazon API region:
 
 1. Open **Data & Sync → Datasets**.
 2. Choose your target storefront from the top-bar scope picker (or select a regional/global rollup to view combined analytics).
-3. Click **Edit Sync Plan** to choose **All Supported Endpoints (`162` Pullable Datasets)**, **Core Essentials (`14` Key Tables)**, or a custom selection, plus your lookback horizon and automatic daily refresh cadence. Your choice is remembered permanently — no repeated manual clicks required.
+3. Click **Edit Sync Plan** to choose **All Supported Endpoints (`165` Pullable Datasets)**, **Core Essentials (`14` Key Tables)**, or a custom selection, plus your lookback horizon and automatic daily refresh cadence. Your choice is remembered permanently — no repeated manual clicks required.
 4. Click **Sync Now**. Historical downloads always pull **oldest expiring dates first** to secure data before Amazon's rolling cutoff moves.
 5. Minimize to the System Tray while syncing. Pause, Resume, Cancel, and Retry Failed work cleanly across restarts and app updates.
 

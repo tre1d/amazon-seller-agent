@@ -35,6 +35,7 @@ Every outbound HTTPS/TLS connection the desktop application can make is listed b
   - Unlocking requires native OS verification (**WinRT `UserConsentVerifier` / Windows Hello** on Windows; **`LocalAuthentication` Touch ID / OS Password** on macOS) inside the Rust desktop shell (which holds a private per-boot **`X-Amz-Lock-Token`** never exposed to WebView JavaScript) **or** your optional **Local Unlock Passphrase / PIN** (salted `scrypt` digest in OS vault with a 10-attempt, 30-minute lockout).
   - Self-lockout guard prevents locking inside the desktop shell when neither OS biometrics nor a local passphrase is configured.
 - **1-Click Disconnect & Local Purge:** Cleanly erases local credentials, vault files, all 5 SQLite databases (`-wal`/`-shm`/`-journal`), and compliance uploads on request.
+- **OS-Vault-Encrypted Rolling 7-Day Local Backups:** Daily crash-safe SQLite backups (`backups/backup-YYYY-MM-DD.enc`) are encrypted with a dedicated 256-bit key stored inside your OS vault (Windows DPAPI / macOS Keychain), verified via HMAC-SHA256-CTR Encrypt-then-MAC + SHA-256 + `PRAGMA quick_check` before restore, and automatically protect against startup SQLite disk corruption.
 
 ---
 
