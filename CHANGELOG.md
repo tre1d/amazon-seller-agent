@@ -6,6 +6,18 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.54.0] — 2026-12-30
+
+### Faster Daily Syncs, Zero-Flash Startup, Drawer & Queue Fixes, Side-by-Side Bar + P&L Layout & Format-Drift Logging
+- **Zero-Flash Theme & Version Startup:** Added pre-paint theme initialization (`theme-init.js` + `localStorage`) so Light/Dark/System renders immediately on restart with zero dark-to-light flash, and bound the fallback version readout directly to the bundled app version.
+- **Drawer Scroll Isolation & Zero-Stutter Fee Timeline:** Added ref-counted background scroll locking and `overscroll-behavior: contain` across all slide-over drawers to eliminate double scrollbars and background scroll movement, and locked the SKU Fee Structure hover readout strip to a fixed height to eliminate card-gap hover stutter.
+- **Major Daily Sync Speedups & Honest Empty Status:** Skipped immutable already-archived months older than the trailing 2 closed months in FBA monthly ledger syncs, deduplicated already-ingested immutable `reportDocumentId`s across `sp_list_done` runs (Settlements & Action Items), applied a 72h cadence to empty non-core async reports during automatic daily refreshes, persisted `EMPTY_OK` cleanly from `dataset_watermarks`, and made all 4 Pullable Tables counters (`data`, `empty`, `not synced`, `failed`) direct clickable filter links with an Empty explanation banner and 1-click **Exclude Empty from Plan**.
+- **Sync Queue Jobs Drawer & Sidebar Failed Click:** Sorted failed and active jobs to the top with `All / Failed / Active / Done` filters, removed the 100-row cap, rendered full wrapped details and Copy buttons directly beneath each dataset with zero horizontal clipping, added a **Retry Failed** header button, and wired clicking `N sync failed` in the sidebar footer directly to the Failed queue drawer.
+- **Side-by-Side Daily Orders Bar Chart + P&L Statement:** Removed the Waterfall chart in Profitability, switched daily sales/orders charts to vertical bars (with comparison overlays on Overview), placed Daily Ordered Sales bars on the left and the P&L Statement table on the right, and tightened card/panel spacing.
+- **Schema Format-Drift Tracking:** Logged `COLUMN_TYPE_DRIFT` and `COLUMN_MISSING_IN_PAYLOAD` events in `_schema_changelog` alongside automatic new-table and new-column detection.
+
+---
+
 ## [2.53.0] — 2026-12-30
 
 ### Per-ASIN & JPY PPC Economics, International VAT & Damaged-Return COGS, Encrypted Rolling Backups & 2025–2026 SP-API Expansion
