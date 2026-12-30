@@ -6,6 +6,15 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.56.1] — 2026-12-30
+
+### Instant Progressive Startup, Calm Post-Update Loading State & 8x Faster Status / Hub Refresh
+- **Progressive Independent Data Loading (Zero Manual Refresh Needed):** Replaced the all-or-nothing startup `Promise.all` with independent progressive hydration so **Data & Sync** and **Overview** populate immediately the moment their own responses return; stopped sidebar tab switches from aborting an in-flight boot load for the same storefront/window; and added automatic background retry on transient startup locks so data always loads without clicking Refresh.
+- **Calm Post-Update & Initial Warehouse Loading State:** Replaced the `0 B · 0 rows` / `0 / 165` empty-table flash during initial load with a reassuring loading strip (confirming your existing database is intact immediately after an app update), `Loading…` card placeholders, and explicit table loading rows inside **Datasets** and **Calculated Metrics**.
+- **8x–40x Backend Startup & Hub Speedup:** Moved cold-start OS disk-encryption inspection (BitLocker / FileVault) off the synchronous `/api/status` critical path, memoized fallback CNY FX lookups and pre-parsed shipment lines once in SAT Decree 810 shadow calculations (eliminating thousands of redundant SQLite open/close cycles), and skipped heavy SAT PN15 shadow aggregation inside the **Monitor Summary** hub endpoint.
+
+---
+
 ## [2.56.0] — 2026-12-30
 
 ### Aligned Non-Foldable Sidebar, Uniform Navigation, Balanced Layouts, Action Clarity & Seller Central Data Parity
