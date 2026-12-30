@@ -6,6 +6,17 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.52.0] — 2026-12-30
+
+### Native Desktop Notifications, 13-Week Cash-Flow Table, SAT PN15 Daily FX & Documentation Overhaul
+- **Native Desktop OS Notifications & System Tray:** Added native Windows and macOS toast notifications (`tauri-plugin-notification`) for new `CRITICAL` / `HIGH` store alerts and signed updates with a **Settings → Display** toggle & test control, plus **Inbox** and **Amazon News** System Tray shortcuts.
+- **13-Week Cash-Flow Breakdown & Supplier Payment Terms:** Added per-SKU supplier payment terms (`PO Deposit %`, `BOL Balance %`, payment terms note) wired into ROWC working capital and 13-week cash-flow curves, plus a collapsible **Weekly Breakdown (13w)** table directly below the chart.
+- **China SAT Decree 810 (PN15) Historical Daily FX & PDF Variance:** Upgraded the SAT PN15 shadow estimator to apply date-matched historical PBOC/CFETS CNY rates (`fx_rates_daily`) with coverage badges, a **Year / Q1–Q4** selector, and inline **Amazon SAT PDF (CNY)** comparison inputs with automatic **Variance (CNY / %)** auditing.
+- **Inbox, Tables, Accessibility & Backend Reliability:** Added live expiring download-link countdown badges (`Xd left` / `CRITICAL` / `EXPIRED`) and HTML-only `.eml` body fallback; added dedicated **Refunds (Units)** and **Margin (%)** columns in Profitability, `(i)` glossaries across screens, slide-over Queue Jobs drawer, drawer & lock modal keyboard focus traps, confirmation dialogs on destructive deletes, and Reopen controls for compliance notices; hardened scoped MCP queue fallback, side-effect-free `GET /api/analytics/action-outcomes`, Golden Copy audit/URL checks, fail-closed malformed proposal expiry, numeric bid read-back verification, live stock/promo proposal re-evaluation, full-scope paid reimbursement totals, refined Rufus intent matching, and marketplace-scoped catalog diffs & worst-case Account Health rollups.
+- **Public Documentation Overhaul:** Updated `README.md`, `SECURITY.md`, and all `docs/*.md` guides to match the 5-database architecture, 17 Calculated Metrics, 162 pullable endpoints, and 13 MCP tools.
+
+---
+
 ## [2.51.0] — 2026-12-30
 
 ### Concurrent Multi-Chat Workspace, Redesigned Calculated Metrics & Security / Wiring Hardening

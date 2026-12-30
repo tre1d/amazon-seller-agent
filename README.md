@@ -8,7 +8,7 @@
 
 **Free, private Windows & macOS desktop app for Amazon sellers — own 100% of your store data permanently on your own computer.**
 
-Amazon Seller Agent downloads all of your **Seller Central (SP-API)** and **Amazon Advertising** history across **23 global marketplaces** into an open local SQLite warehouse, audits true SKU net profit, FBA reimbursement cliffs, and Cubiscan fee drift, enforces 6-gate safety guardrails on every PPC action, and lets you plug in your own BYOK AI analyst or external MCP agent — with **zero monthly SaaS subscription** and **zero cloud middleman**.
+Amazon Seller Agent downloads all of your **Seller Central (SP-API)** and **Amazon Advertising** history across **23 global marketplaces** into an open 5-database local SQLite warehouse, audits true SKU net profit, 13-week working-capital cash flow, FBA reimbursement cliffs, and Cubiscan fee drift, reconciles verified Amazon Inbox notices, enforces deterministic safety guardrails on every PPC action, and lets you plug in your own BYOK AI assistant or external MCP agent — with **zero monthly SaaS subscription** and **zero cloud middleman**.
 
 ---
 
@@ -16,27 +16,27 @@ Amazon Seller Agent downloads all of your **Seller Central (SP-API)** and **Amaz
 
 | Platform | Installer | Bundled Runtime | Security & Auto-Updates |
 |---|---|---|---|
-| **Windows 10 / 11 (x64)** | [Download Latest Windows Installer (`*-setup.exe`)](https://github.com/tre1d/amazon-seller-agent/releases/latest) | Bundled Python 3.13 + auto Edge WebView2 bootstrapper | Windows DPAPI vault · Windows Hello session lock · Signed Ed25519 CDN updates |
-| **macOS (Apple Silicon & Intel)** | [Download Latest macOS Release (`*.dmg` / `*.app.tar.gz`)](https://github.com/tre1d/amazon-seller-agent/releases/latest) | Bundled Python 3.13 (`python-build-standalone`, SHA-256 verified) + native WKWebView | macOS Login Keychain + EtM vault · Touch ID / Password lock · Signed Ed25519 updates |
+| **Windows 10 / 11 (x64)** | [Download Latest Windows Installer (`*-setup.exe`)](https://github.com/tre1d/amazon-seller-agent/releases/latest) | Bundled isolated Python 3.13 + auto Edge WebView2 bootstrapper | Windows DPAPI vault · Windows Hello + scrypt passphrase lock · Native OS tray notifications · Signed Ed25519 updates |
+| **macOS (Apple Silicon & Intel)** | [Download Latest macOS Release (`*.dmg` / `*.app.tar.gz`)](https://github.com/tre1d/amazon-seller-agent/releases/latest) | Bundled Python 3.13 (`python-build-standalone`, SHA-256 verified) + native WKWebView | macOS Login Keychain + EtM vault · Touch ID + scrypt passphrase lock · Native OS notifications · Signed Ed25519 updates |
 
-> **Honest note on first-run OS warnings (SmartScreen / Gatekeeper):** All in-app updates are cryptographically verified with **Tauri v2 Ed25519** (`A664F0F430167A29`), and every release is audited publicly by GitHub Actions. Because this free desktop app does not yet carry a paid Windows Authenticode EV or Apple Developer ID certificate, Windows SmartScreen or macOS Gatekeeper may display an unrecognized-publisher prompt on first launch. See [Security, Privacy & Verification](docs/SECURITY_AND_PRIVACY.md) for verification instructions and exact SHA-256 checks.
+> **Honest note on first-run OS warnings (SmartScreen / Gatekeeper):** All in-app updates and manual installer downloads are cryptographically verified with **Tauri v2 Ed25519** (`A664F0F430167A29`), and every release is audited publicly by GitHub Actions. Because this free desktop app does not yet carry a paid Windows Authenticode EV or Apple Developer ID certificate, Windows SmartScreen or macOS Gatekeeper may display an unrecognized-publisher prompt on first launch. See [Security, Privacy & Verification](docs/SECURITY_AND_PRIVACY.md) for verification instructions and exact SHA-256 checks.
 
 ---
 
 ## Product Tour (100% Synthetic Demo Store)
 
-### Executive Overview Cockpit & Multi-Metric Performance
-Track Ordered Sales, True Net Profit (Post-COGS), Advertising Spend, Physical Stock (FBA + AWD), Returns & Buy Box, and Recoverable FBA Claims across native country stores or FX-converted rollups — with interactive Prior Period comparison and instant `Ctrl+K` Command Search.
+### Executive Overview Cockpit, Morning Pulse & Multi-Metric Performance
+Track Ordered Sales, 60-Second Morning Pulse (with Dual-Mode Ledger Truth & FX Spread audit), True Net Profit (Post-COGS), Advertising Spend, Physical Stock (FBA + AWD), Returns & Featured Offer, and Recoverable FBA Claims across native country stores or FX-converted rollups — with Prior Period comparison, native OS toast notifications, and instant `Ctrl+K` Command Search.
 
 ![Overview Cockpit — Executive KPI Strip and Interactive Multi-Metric Chart](docs/assets/overview-cockpit.png)
 
-### FBA Reimbursements & Cubiscan Fee-Drift Audits
-Cross-check FBA Ledger Detail, Customer Returns, Retrocharges, Paid Reimbursements, and FBA Fee Previews to catch 60-day FC lost/damaged cliffs, Refund-Without-Return claims, undervalued sourcing-cost payouts, and unilateral Cubiscan dimension/fee jumps — with 1-click Seller Central Claim Packet CSV export.
+### FBA Reimbursements, 2026 Fee Defense & Cubiscan Audits
+Cross-check FBA Ledger Detail, Customer Returns, Retrocharges, Paid Reimbursements, and FBA Fee Previews to catch 60-day FC lost/damaged cliffs (EXW sourcing basis), Day 45–120 Refund-Without-Return claims, unilateral Cubiscan dimension/fee jumps (net of Q4 peak surcharges), and 2026 fee cliffs — with 1-click Seller Central Claim Packet CSV export and interactive 2026 Fee-Cliff Simulator.
 
 ![Monitor Fees & Claims — FBA Reimbursement Cliffs and Cubiscan Fee Drift](docs/assets/fees-and-claims.png)
 
-### Safe, Human-Approved Action Queue (`AMZ Only` vs `AMZ + BIZ`)
-Nothing writes to Amazon automatically. Proposals from deterministic audits, the built-in BYOK AI Analyst, or external MCP agents flow into one unified Action Queue validated by a 6-gate guardrail kernel (`Target ACoS`, `Max CPC`, `Max Daily Budget`, binomial zero-order click floor, stock cover, and Promo Window freezes) — with 1-click live apply, read-back verification, and 1-click revert.
+### Safe, Human-Approved Action Queue (`Amazon Data` vs `Amazon + COGS`)
+Nothing writes to Amazon automatically. Proposals from deterministic audits, the built-in concurrent multi-chat AI Assistant, or external MCP agents flow into one unified Action Queue validated by a deterministic guardrail kernel (`Target ACoS`, `Max CPC`, `Max Daily Budget`, zero-order click floor, Protected Exact Terms, Own-ASIN shield, stock cover, AUTO bid lock, and Promo Window freezes) — with 1-click live apply, read-back verification, `EXECUTION_UNCERTAIN` recovery, 7d/14d Outcomes & ROI attribution, and 1-click revert.
 
 ![Assistant Actions — Guardrailed PPC & Business Proposal Queue](docs/assets/action-queue.png)
 
@@ -45,35 +45,36 @@ Nothing writes to Amazon automatically. Proposals from deterministic audits, the
 ## Core Capabilities
 
 ### 1. Download & Preserve All Available Store History Permanently
-Amazon APIs delete older Ads and Seller Central history after rolling lookback windows (60 days to 24 months). Amazon Seller Agent pulls **`154+` pullable endpoints (`218+` cataloged surfaces across 15 categories)** in one click and stores raw records untouched forever on your disk:
+Amazon APIs delete older Ads and Seller Central history after rolling lookback windows (60–95 days to 24 months). Amazon Seller Agent pulls **`162` pullable endpoints (`226+` cataloged surfaces across 15 categories)** automatically under your saved Sync Plan — pulling oldest expiring windows first — and stores raw records untouched forever on your disk:
 
 | Domain | Included Amazon Data |
 |---|---|
-| **Sales, Traffic & Featured Offer** | Daily store sales, units, sessions, conversion rate, browser/mobile split, and page-view-weighted Featured Offer (Buy Box) share |
-| **Settlements, Fees & Economics** | Payouts, v2024 financial transactions, refunds, retrocharges, referral/FBA/storage fees, and SKU-level net proceeds |
-| **Inventory & Warehouse Ledger** | FBA & AWD snapshots, inbound shipments, monthly ledger summaries, and event-level FBA Ledger adjustments |
-| **Returns, Claims & Fee Previews** | Customer return lines, damage/defect dispositions, paid FBA reimbursements, and historical FBA Fee Preview dimensions/weights |
-| **Brand Analytics** | Search Query Performance (SQP), Search Catalog Performance (SCP), Market Basket, and Repeat Purchase reports |
-| **Advertising (SP / SB / SD)** | Sponsored Products, Brands & Display campaigns, ad groups, targets, placements, cross-sell halo, and daily search terms |
+| **Sales, Traffic & Featured Offer** | Daily store sales, units, sessions, conversion rate, browser/mobile split, and page-view-weighted Featured Offer share |
+| **Settlements, Fees & Economics** | Payouts, v2024 financial transactions, refunds, retrocharges, referral/FBA/storage fees, recurring account charges, and SKU-level net proceeds |
+| **Inventory & Warehouse Ledger** | FBA & AWD snapshots, inbound working/shipped/receiving breakdown, monthly ledger summaries, and event-level FBA Ledger adjustments |
+| **Returns, Claims & Fee Previews** | Customer return lines, damage/defect dispositions, paid FBA reimbursements, and historical FBA Fee Preview dimensions, weights, and announced future fees |
+| **Brand Analytics** | Search Query Performance (SQP), Search Catalog Performance (SCP), Search Terms, Market Basket, and Repeat Purchase reports |
+| **Advertising (SP / SB / SD & AMC)** | Sponsored Products, Brands & Display campaigns, ad groups, targets, placements, hourly dayparting, cross-sell halo, daily search terms, plus Zero-AWS `$0` Self-Serve Amazon Marketing Cloud templates |
 | **Global Marketplaces** | All **23 Amazon marketplaces** (`NA`, `EU`, `FE`) in native currency plus FX-converted regional & global rollups |
 
-- **Clear Retention Visibility:** Shows exactly which dates are still **Available on Amazon** vs. **Expired Off Amazon** — anything downloaded before Amazon's cutoff stays archived locally forever.
+- **Honest Retention & Coverage Visibility:** Distinguishes **Downloaded (Still on Amazon)** vs. **Downloaded (Expired on Amazon)** vs. **Left to Download** vs. **Awaiting Publish** vs. **Expired (Unavailable)**. Anything downloaded before Amazon's cutoff stays archived locally forever.
 - **Open SQLite Warehouse — Zero Lock-In:** Query your immutable raw warehouse (`warehouse.sqlite3`) or deterministic Calculated Metrics (`analytics.sqlite3`) read-only (`?mode=ro`) in **Excel, Power BI, DuckDB, DBeaver, Python, or custom dashboards** while the app is syncing.
 
-### 2. Dedicated 5-Screen Monitoring Hub
-- **Profitability:** Daily & SKU P&L separating pure Amazon Economics (`AMZ Only`) from post-COGS + pro-rata monthly OpEx True Net Profit (`AMZ + BIZ`), settlement payouts, and configurable active lookback windows.
-- **Inventory:** 9-state Inventory Runway engine combining FBA + US-hub AWD stock against continuous calendar-day sales velocity, local supplier lead times & MOQs, configurable cover thresholds, and clean separation of `Zero-Stock Inactive` / `Idle` SKUs from truly healthy stock.
-- **Advertising:** Campaign-level PPC performance, wasted zero-order search terms, scaling winners, `Dynamic Bids – Up & Down` alerts, placements, and cross-sell halo attribution.
-- **Fees & Claims:** FBA Reimbursement cliffs (`60d` FC Lost/Damaged, `45–120d` Refund-Without-Return, Mar 2025 Sourcing-Cost under-valuations), unit-normalized Cubiscan FBA Fee Drift, and Special Warehouse Events.
-- **Listings & Health:** Per-ASIN return & unsellable defect attribution, Featured Offer / Exclusive Brand Hijacker Watch, SQP funnel metrics, and a local **Compliance Inbox** with drag-and-drop archiving for expiring tax/regulatory notices (e.g., 7-day quarterly tax reports).
+### 2. Dedicated 5-Screen Monitoring Hub + Verified Seller Inbox
+- **Profitability:** Executive P&L Statement + Waterfall, SKU P&L with optional **Parent-ASIN rollup**, dedicated `Refunds` & `Margin (%)` columns, Recurring Charges viewer, and clean separation of pure Amazon Economics (`Amazon Data`) from post-COGS + pro-rata monthly OpEx True Net Profit (`Amazon + COGS`).
+- **Inventory:** 9-state Inventory Runway engine with optional **Parent-ASIN rollup**, dual-lane Replenishment Planner (AWD-to-FBA Transfers vs. Factory POs), **13-Week Working-Capital Cash-Flow Curve & Weekly Breakdown Table** driven by per-supplier payment terms (`Deposit % / BOL %`), Return on Working Capital (ROWC %), and inline supplier metadata.
+- **Advertising:** Campaign state filters & sorting, wasted zero-order search terms, **SQP × PPC Funnel**, **N-Gram Bleeder Radar** with blast-radius preview, **Rufus conversational prompt tracker**, hourly Dayparting, `AUTO_FOR_SALES` ("Up & Down") alerts, cross-sell halo attribution, and **Zero-AWS Self-Serve AMC (`$0` Tier)**.
+- **Fees & Claims:** FBA Reimbursement cliffs (`60d` FC Lost/Damaged, `45–120d` Refund-Without-Return, Mar 2025 EXW sourcing-cost under-valuations), 2-step 90-day Cubiscan Dispute Workflow (`20/mo` quota & `2-in-60d` cooldown tracker), longitudinal Fee Structure & Cubiscan History, Special Warehouse Events, and interactive 2026 Fee-Cliff Simulator.
+- **Listings & Health:** Per-ASIN return & unsellable defect attribution, **Golden Copy Catalog Diff Watchdog** (Project Starfish `>75`-char & hijack protection), **COSMO 15-Relation scorer**, **Variation Review-Split Watchdog**, Featured Offer / Exclusive Brand Hijacker Watch, Seller Account Health, and **China SAT Decree 810 (PN15)** Quarterly Shadow Estimator with historical daily PBOC/CFETS FX, Year/Quarter filter, and side-by-side Amazon PDF variance auditing.
+- **Seller Inbox & Compliance Archive:** Strictly read-only **IMAPS TLS (`:993`)** or **OAuth2 PKCE** (Microsoft Graph / Gmail with local loopback listener) plus manual `.eml` / PDF drag-and-drop, SPF/DKIM/DMARC sender authentication, isolated `email_quarantine.sqlite3` storage (never exposed to AI SQL), live expiring-link countdown badges (`Xd left` / `CRITICAL`), and deterministic warehouse reconciliation (`Promised · Not Paid`, Case IDs, Order IDs, SAT 810 PDFs).
 
-### 3. Signed Amazon Policy & API Changelog Feed (`Seller FYI`)
+### 3. Signed Amazon Policy & API Changelog Feed (`Amazon News`)
 Stay ahead of Amazon SP-API deprecations, Ads API releases, and fee/policy changes via a daily **Ed25519-signed CDN feed** (`feeds/seller_fyi.json`) filtered locally to your connected regions and store capabilities — with zero `api.github.com` rate limits and clean offline caching.
 
-### 4. Built-In BYOK AI Analyst + Opt-In Local MCP Server (`12` Tools)
-- **Bring Your Own Key:** Use **OpenAI**, **Google Gemini**, **Anthropic Claude**, or **Local / OpenAI-Compatible** models (Ollama, LM Studio, vLLM) with model-matched reasoning levels, interactive SQL-verified charts, persistent chats, Turn Finder, and editable starter prompts.
-- **Connect External AI Agents (Opt-In Local MCP v2):** Connect Claude Desktop, Cursor, or custom agent harnesses over localhost HTTP (`127.0.0.1:3029/mcp`) or Stdio — protected by a 256-bit OS-vaulted Bearer token, a default-OFF private COGS privacy gate (`mcp_expose_cogs`), and zero direct Amazon write tools.
-- **Store Readiness Gate (`S0–S6`) & 4 Bundled Domain Skills:** Prevents both built-in and external agents from guessing when your store is unconnected, syncing, or missing domains.
+### 4. Concurrent Multi-Chat BYOK AI Assistant + Opt-In Local MCP Server (`13` Tools)
+- **Bring Your Own Key:** Use **OpenAI**, **Google Gemini**, **Anthropic Claude**, or **Local / OpenAI-Compatible** models (Ollama, LM Studio, vLLM) with a persistent **Chat List sidebar**, **true parallel background chats**, per-chat Stop buttons, SQL-verified interactive SVG charts, Turn Finder, and editable starter prompts.
+- **Connect External AI Agents (Opt-In Local MCP v2):** Connect Claude Desktop, Cursor, or custom agent harnesses over localhost HTTP (`127.0.0.1:3029/mcp`) or packaged Stdio — protected by a 256-bit OS-vaulted Bearer token, a default-OFF private COGS privacy gate (`mcp_expose_cogs`), fail-closed Session Lock enforcement, and zero direct Amazon write tools.
+- **Store Readiness Gate (`S0–S6`) & 5 Bundled Domain Skills:** Prevents both built-in and external agents from guessing when your store is unconnected, syncing, or missing domains.
 
 ---
 
@@ -82,21 +83,22 @@ Stay ahead of Amazon SP-API deprecations, Ads API releases, and fee/policy chang
 | Method | Status | Details |
 |---|---|---|
 | **Sign in with Amazon (1-Click OAuth via Amazon Appstore)** | **Coming Soon** *(Pending Amazon Appstore Approval)* | Reserved visually in **Settings → Connections** so shop owners will be able to authorize Seller Central & Ads in one click with zero developer keys once approved. |
-| **Direct Self-Authorized API Keys (SP-API & Ads API)** | **Available Now** | Connect immediately using your own Seller Central / Amazon Ads LWA credentials. Encrypted locally via **Windows DPAPI** or **macOS Login Keychain** and sent strictly to Amazon's official API endpoints. |
+| **Direct Self-Authorized API Keys (SP-API & Ads API)** | **Available Now** | Connect immediately via **Settings → Connections → + Add Connection** using your own Seller Central / Amazon Ads LWA credentials. Encrypted locally via **Windows DPAPI** or **macOS Login Keychain** and sent strictly to Amazon's official API endpoints. |
 
 ---
 
-## 4-Database Open SQLite Architecture
+## 5-Database Open SQLite Architecture
 
 ```mermaid
 flowchart LR
     AMZ["Amazon SP-API & Ads API\n(23 Marketplaces · NA / EU / FE)"] -->|Immutable Raw Sync| BRONZE["warehouse.sqlite3\n(Raw Amazon Truth\n+ 5 v1_* SQL Views)"]
     COGS["Optional Private Finance\nEffective-Dated COGS, Suppliers & OpEx"] -->|Read-Only Join| GOLD
-    BRONZE -->|Offline Deterministic Rebuild\n0 Amazon API Calls| GOLD["analytics.sqlite3\n(Calculated Metrics\n9 Tables + 1 Compat View)"]
-    GOLD --> UI["Desktop UI · Monitoring Hub\n& Built-In BYOK Store Analyst"]
-    GOLD --> MCP["Opt-In Local MCP Server v2\n(127.0.0.1 · Bearer Token · COGS Gate)"]
-    UI <--> STATE["agent_state.sqlite3\n(Preferences · Guardrails · Action Queue · Audit Log)"]
+    BRONZE -->|Offline Deterministic Rebuild\n0 Amazon API Calls| GOLD["analytics.sqlite3\n(17 Calculated Metrics\n16 Tables + 1 Compat View)"]
+    GOLD --> UI["Desktop UI · Monitoring Hub\n& Concurrent BYOK AI Assistant"]
+    GOLD --> MCP["Opt-In Local MCP Server v2\n(127.0.0.1 · Bearer Token · COGS & Lock Gates)"]
+    UI <--> STATE["agent_state.sqlite3\n(Preferences · Guardrails · Action Queue · Audit Log · Chats)"]
     COGS -.->|Isolated DB| ACCT["internal_accounting.sqlite3\n(Private COGS, Suppliers & Monthly OpEx)"]
+    MAIL["Read-Only Seller Inbox\n(IMAPS / OAuth2 PKCE / .EML)"] -.->|Quarantined & Blocked from AI SQL| QUAR["email_quarantine.sqlite3\n(SPF/DKIM/DMARC Verified Mail & Reconciliation)"]
 ```
 
 ---
@@ -105,10 +107,10 @@ flowchart LR
 
 | Guide | What It Covers |
 |---|---|
-| **[Getting Started](docs/GETTING_STARTED.md)** | Installing on Windows or macOS, connecting SP-API & Ads API, downloading all store history, configuring guardrails, and attaching Landed COGS. |
-| **[Database & Architecture](docs/DATABASE_AND_ARCHITECTURE.md)** | Complete reference for all 4 SQLite WAL databases, all 10 Calculated Metrics objects, the 5 `v1_*` public SQL views, and Python/DuckDB read-only examples. |
-| **[AI Analyst & Local MCP](docs/AI_ANALYST_AND_MCP.md)** | BYOK LLM setup, 4 bundled Amazon domain skills, all 12 MCP tools, resources, prompts, COGS privacy controls, and Windows/macOS client configs. |
-| **[Security & Privacy](docs/SECURITY_AND_PRIVACY.md)** | Complete outbound network allowlist, DPAPI / macOS Keychain encryption, Windows Hello / Touch ID `423 Locked` session lock, 6-gate Ads safety, and Ed25519 keys. |
+| **[Getting Started](docs/GETTING_STARTED.md)** | Installing on Windows or macOS, connecting SP-API & Ads API, configuring your Sync Plan, setting guardrails, attaching Landed COGS, and enabling Session Lock & Desktop Notifications. |
+| **[Database & Architecture](docs/DATABASE_AND_ARCHITECTURE.md)** | Complete reference for all 5 SQLite WAL databases, all 17 Calculated Metrics objects (`formula_version 2026.24.0`), the 5 `v1_*` public SQL views, and Python/DuckDB read-only examples. |
+| **[AI Assistant & Local MCP](docs/AI_ANALYST_AND_MCP.md)** | Concurrent BYOK multi-chat setup, 5 bundled Amazon domain skills, all 13 MCP tools, 9 resources, 8+ prompts, COGS privacy & lock gates, and exact packaged Windows/macOS Stdio & HTTP configs. |
+| **[Security & Privacy](docs/SECURITY_AND_PRIVACY.md)** | Complete outbound network allowlist, DPAPI / macOS Keychain encryption, BitLocker / FileVault posture, fail-closed OS + scrypt passphrase `423 Locked` session lock, 18-month DPP retention, Email quarantine, and Ed25519 keys. |
 | **[Changelog](CHANGELOG.md)** | Release history and per-version improvements. |
 | **[Security Policy](SECURITY.md)** | Private Vulnerability Reporting and cryptographic verification keys. |
 | **[License & Notices](LICENSE)** | Freeware desktop EULA, MIT public scripts/docs license, Amazon non-affiliation notice, and [Third-Party Notices](THIRD_PARTY_NOTICES.md). |

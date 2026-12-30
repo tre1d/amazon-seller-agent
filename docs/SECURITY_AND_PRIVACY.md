@@ -6,63 +6,75 @@ Amazon Seller Agent is built from the ground up as a **100% local-first desktop 
 
 ## 1. Local-First Privacy & Complete Outbound Network Map
 
-Your sales, fees, inventory, advertising metrics, supplier lead times, COGS, and compliance documents stay strictly on your own disk. **Zero analytics, zero telemetry, and zero third-party SaaS cloud servers** ever receive your store data.
+Your sales, fees, inventory, advertising metrics, supplier lead times, COGS, emails, and compliance documents stay strictly on your own disk. **Zero analytics, zero telemetry, and zero third-party SaaS cloud servers** ever receive your store data.
 
-Every outbound HTTPS request the desktop application can make is listed below:
+Every outbound HTTPS/TLS connection the desktop application can make is listed below:
 
 | Destination | Purpose | When Triggered |
 |---|---|---|
 | `https://api.amazon.com/auth/o2/token` (and regional LWA EU/FE hosts) | Exchange your encrypted LWA refresh token for short-lived Amazon access tokens | Only during active sync, store verification, or user-approved Ads execution |
 | `https://sellingpartnerapi-na.amazon.com`, `-eu.amazon.com`, `-fe.amazon.com` (and Amazon report S3 pre-signed URLs) | Download Seller Central SP-API reports, Data Kiosk queries, Inventory, Finances, and Brand Analytics | Only when syncing your connected store |
-| `https://advertising-api.amazon.com`, `-eu.amazon.com`, `-fe.amazon.com` | Download Amazon Ads reports & apply/revert explicitly human-approved PPC proposals | Only when Ads are connected and syncing or you click **Approve & Apply Live** / **Revert** |
-| Your configured BYOK LLM API (`api.openai.com`, `generativelanguage.googleapis.com`, `api.anthropic.com`, or local `127.0.0.1` Ollama/LM Studio) | Run AI Analyst chat turns & discover models | Only when you actively send a chat message or refresh models |
-| `https://github.com/tre1d/amazon-seller-agent/releases/latest/download/*` & `https://raw.githubusercontent.com/tre1d/amazon-seller-agent/main/feeds/seller_fyi.json` | Check for Ed25519-signed app updates & Ed25519-signed Amazon Seller FYI policy feed | Background update check & FYI feed refresh (unmetered static CDN; zero store data sent) |
+| `https://advertising-api.amazon.com`, `-eu.amazon.com`, `-fe.amazon.com` | Download Amazon Ads reports, run Zero-AWS AMC templates, and apply/revert explicitly human-approved PPC proposals | Only when Ads are connected and syncing or you click **Approve & Apply Live** / **Revert** |
+| Your configured BYOK LLM API (`api.openai.com`, `generativelanguage.googleapis.com`, `api.anthropic.com`, or local `127.0.0.1` Ollama/LM Studio) | Run AI Assistant chat turns & discover models | Only when you actively send a chat message or refresh models |
+| Your configured read-only Inbox mail server (IMAPS TLS `:993` or Microsoft Graph / Gmail OAuth2 PKCE) | Fetch Amazon-sender notices read-only (`BODY.PEEK[]` / `Mail.Read`) | Only if you explicitly connect an Inbox and click Sync (or scheduled refresh) |
+| `https://github.com/tre1d/amazon-seller-agent/releases/latest/download/*` & `https://raw.githubusercontent.com/tre1d/amazon-seller-agent/main/feeds/seller_fyi.json` | Check for Ed25519-signed app updates & Ed25519-signed **Amazon News** policy feed | Background update check & feed refresh (unmetered static CDN; zero store data sent) |
 
-### Strict Zero Buyer PII Policy
-Amazon Restricted Data Token (RDT) and buyer-PII endpoints (customer names, street addresses, phone numbers, buyer emails) are explicitly excluded from automated harvesting and verified by automated CI tests.
+### Strict Zero Buyer PII & August 2026 DPP Compliance
+- Amazon Restricted Data Token (RDT) and buyer-PII endpoints (customer names, street addresses, phone numbers, buyer emails) are explicitly excluded from automated harvesting and verified by automated CI tests.
+- **Settings → Storage** surfaces your OS full-disk encryption posture (**Windows BitLocker** / **macOS FileVault**), supports an automated **18-Month DPP Fact-Data Retention Policy** (auto-swept daily & at boot when enabled, auto-enabled for multi-seller Appstore OAuth), and retains structured security audit logs for 12–60 months with CSV export.
 
 ---
 
-## 2. OS-Backed Credential Vault & Biometric Session Lock
+## 2. OS-Backed Credential Vault & Fail-Closed Session Lock
 
-- **Windows Credential Encryption:** All Amazon LWA credentials, AI provider API keys, and Local MCP Bearer tokens are encrypted via **Windows DPAPI (`CryptProtectData`)** scoped to your current Windows user profile — never stored in plaintext or inside `warehouse.sqlite3`.
+- **Windows Credential Encryption:** All Amazon LWA credentials, AI provider API keys, Inbox tokens, and Local MCP Bearer tokens are encrypted via **Windows DPAPI (`CryptProtectData`)** scoped to your current Windows user profile — never stored in plaintext or inside `warehouse.sqlite3`.
 - **macOS Credential Encryption:** Uses a 256-bit master key stored in your **macOS Login Keychain** (`/usr/bin/security`) paired with authenticated **HMAC-SHA256-CTR Encrypt-then-MAC** encryption per secret record.
-- **Native Windows Hello & macOS Touch ID / Password Session Lock (`HTTP 423 Locked`):**
-  - When locked manually (**Settings → Storage → Lock Session Now**) or automatically via the configurable inactivity timer, the Python backend actively blocks data and mutation API routes with **`HTTP 423 Locked`**.
-  - Unlocking requires native OS verification (**WinRT `UserConsentVerifier` / Windows Hello** on Windows; **`LocalAuthentication` Touch ID / OS Password** on macOS) inside the Rust desktop shell, which holds a private per-boot **`X-Amz-Lock-Token`** never exposed to WebView JavaScript.
-- **1-Click Disconnect & Local Purge:** Cleanly revokes/erases local credentials, vault files, SQLite databases (`-wal`/`-shm`/`-journal`), and compliance uploads on request.
+- **Fail-Closed OS Biometric + Local Passphrase Session Lock (`HTTP 423 Locked`):**
+  - Configure in **Settings → Display** (inactivity auto-lock or **Lock Session Now**).
+  - While locked, the local HTTP backend refuses store data and mutation routes with **`HTTP 423 Locked`**, and **both HTTP and Stdio Local MCP** fail closed via `.session.lock` enforcement.
+  - Unlocking requires native OS verification (**WinRT `UserConsentVerifier` / Windows Hello** on Windows; **`LocalAuthentication` Touch ID / OS Password** on macOS) inside the Rust desktop shell (which holds a private per-boot **`X-Amz-Lock-Token`** never exposed to WebView JavaScript) **or** your optional **Local Unlock Passphrase / PIN** (salted `scrypt` digest in OS vault with a 10-attempt, 30-minute lockout).
+  - Self-lockout guard prevents locking inside the desktop shell when neither OS biometrics nor a local passphrase is configured.
+- **1-Click Disconnect & Local Purge:** Cleanly erases local credentials, vault files, all 5 SQLite databases (`-wal`/`-shm`/`-journal`), and compliance uploads on request.
 
 ---
 
-## 3. Guarded Live Amazon Ads Execution
+## 3. Isolated Seller Inbox Quarantine & Prompt-Injection Defense
+
+- All synced or dropped Amazon emails live in an isolated database (`email_quarantine.sqlite3`) that is **never attachable or queryable** by the built-in AI Assistant SQL sandbox or external MCP SQL tools (and `compliance_notices` is likewise blocked from AI SQL).
+- Every incoming email is authenticated deterministically via **SPF, DKIM, and DMARC** checks; unauthenticated or spoofed messages are quarantined (`SPOOF_RISK` / `UNAUTHENTICATED`), their links are disabled, and only `VERIFIED_AMAZON` emails surface allowlisted official Seller Central links (which open in your logged-in desktop browser and are **never** auto-fetched with session cookies).
+- Raw email bodies automatically purge after 365 days while keeping structured reconciled facts and locally archived compliance PDFs intact.
+
+---
+
+## 4. Guarded Live Amazon Ads Execution
 
 Amazon Seller Agent **never** modifies live Amazon Advertising campaigns autonomously:
-1. **6-Gate Deterministic Guardrail Kernel:** Validates every bid edit, budget change, pause, keyword graduation, and negative exact term against your confirmed **Target ACoS %**, **Max CPC Ceiling**, **Max Daily Budget Ceiling**, **Single-Step Bid Cap (`+15% / -35%`)**, **Statistical Binomial Click Floor**, **Word-Boundary Protected Brand Terms**, **FBA+AWD Stock Cover (`>= 14d`)**, and **Marketplace-Local Promo Window Blackouts**.
-2. **Atomic Execution Lock & Timeout Safety (`EXECUTION_UNCERTAIN`):** Clicking **Approve & Apply Live** acquires an atomic SQLite `EXECUTING` lock so double-clicks cannot double-fire. If a network timeout occurs mid-request after bytes leave the socket, the proposal transitions to **`EXECUTION_UNCERTAIN`** (blocking blind retries until you confirm live state in Seller Central) rather than silently re-sending.
-3. **72-Hour Expiry, Ads v3 207 Partial-Error Rejection & Read-Back Verification:** Proposals older than 72 hours cannot execute; HTTP `207` partial errors are rejected cleanly; live state is read back after every `PUT` and `Revert`.
-4. **Full Decision-Lineage Audit Log:** Records every pre-change snapshot, live API response, revert, Calculated Metrics rebuild, guardrail/COGS/OpEx edit, and MCP tool invocation.
+1. **Deterministic Guardrail Kernel:** Validates every bid edit, budget change, pause, keyword graduation, and negative exact/ASIN exclusion against your confirmed **Target ACoS %**, **Max CPC Bid**, **Max Daily Budget**, **Single-Step Bid Cap (`+15% / -35%`)**, **Minimum Zero-Order Click Floor**, **Protected Exact Terms**, **Own-Catalog ASIN Shield**, **Destination Campaign Delivery Gate**, optional **AUTO Bid Lock**, **FBA+AWD Stock Cover (`>= 14d`)**, and **Marketplace-Local Promo Window Blackouts**.
+2. **Atomic Execution Lock & Timeout Recovery (`EXECUTION_UNCERTAIN`):** Clicking **Approve & Apply Live** acquires an atomic SQLite `EXECUTING` lock so double-clicks cannot double-fire. If a network timeout occurs mid-request after bytes leave the socket, the proposal transitions to **`EXECUTION_UNCERTAIN`** (blocking blind retries until you check Seller Central and reconcile via **Applied Live / Not Applied / Dismiss** inside **Assistant → Actions**).
+3. **72-Hour Expiry, Ads v3 207 Partial-Error Rejection & Numeric Read-Back Verification:** Proposals older than 72 hours (or with malformed timestamps) fail closed; HTTP `207` partial errors are rejected cleanly; live state and exact target bids/budgets are read back after every `PUT` and `Revert`.
+4. **Full Decision-Lineage Audit Log:** Records every pre-change snapshot, live API response, revert, reconciliation, Calculated Metrics rebuild, guardrail/COGS/OpEx/Golden Copy edit, and MCP tool invocation.
 
 ---
 
-## 4. Loopback, Sandbox & Process-Lifecycle Hardening
+## 5. Loopback, Sandbox & Process-Lifecycle Hardening
 
 - **Loopback-Only HTTP Server (`127.0.0.1`):** Enforces strict `Host` header allowlist against DNS rebinding, strict `Content-Security-Policy` (`default-src 'self'`), and per-boot 256-bit `X-Amz-Csrf-Token` + same-origin checks on all `POST` mutations.
-- **SQLite C-Authorizer Read-Only Sandbox:** AI Analyst and MCP SQL tools run inside a native C-level SQLite authorizer blocking writes, `ATTACH`, `PRAGMA`, and extensions.
+- **SQLite C-Authorizer Read-Only Sandbox:** AI Assistant and MCP SQL tools run inside a native C-level SQLite authorizer blocking writes, `ATTACH`, `PRAGMA`, extensions, and blocked table metadata leaks in `sqlite_master` / `PRAGMA table_list`.
 - **CSV Formula Neutralization:** Exported CSVs sanitize leading `=`, `+`, `-`, `@`, `\t`, and `\r` characters to prevent Excel formula injection.
-- **Zero Orphan Processes:** On Windows, the Rust shell binds the embedded Python backend to a Win32 **Kill-on-Close Job Object** and performs a graceful WAL-checkpoint shutdown on exit.
+- **Zero Orphan Processes:** On Windows, the Rust shell binds the embedded Python backend to a Win32 **Kill-on-Close Job Object** and performs a graceful WAL-checkpoint shutdown across all 5 SQLite databases on exit.
 - **Hardened Feed & XML Parsing:** `seller_fyi.json` enforces RFC 8032 Ed25519 with small-order torsion rejection, canonical base64 checks, strict official HTTPS host/path allowlists (blocking backslashes, userinfo `@`, non-443 ports, and dot-segment traversal), and XML `<!DOCTYPE`/`<!ENTITY` rejection.
 
 ---
 
-## 5. Cryptographic Verification & Honest SmartScreen / Gatekeeper Note
+## 6. Cryptographic Verification & Honest SmartScreen / Gatekeeper Note
 
 ### Two Isolated Ed25519 Keypairs
 1. **Tauri v2 Desktop Updater Key (minisign Ed25519 — Key ID `A664F0F430167A29`):**
    ```text
    dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEE2NjRGMEY0MzAxNjdBMjkKUldRcGVoWXc5UEJrcHVZWGpITjlWS0pkYlllRlBSdVpEZ09Nek9qY3pHOE11Q05MaHJkblJpKzAK
    ```
-   The built-in Tauri updater verifies this signature before installing any update and refuses tampered or unsigned payloads. Automated CI in this repository also downloads `latest.json` and verifies the live binary signature on every release.
-2. **Signed Amazon Seller FYI Feed Key (`feeds/seller_fyi.json`, raw 32-byte RFC 8032 Ed25519):**
+   Both the built-in Tauri updater and manual **Download & Verify (Ed25519)** button verify this signature before installing any update and refuse tampered or unsigned payloads. Automated CI in this repository also downloads `latest.json` and verifies the live binary signature on every release.
+2. **Signed Amazon News Feed Key (`feeds/seller_fyi.json`, raw 32-byte RFC 8032 Ed25519):**
    ```text
    PjpFIQmXKcx7CAkjHXhed5CV7YsJ3n20z2IFZ10vBBY=
    ```

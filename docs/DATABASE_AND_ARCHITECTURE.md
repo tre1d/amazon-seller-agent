@@ -1,6 +1,6 @@
-# Open 4-Database Architecture & SQL Reference
+# Open 5-Database Architecture & SQL Reference
 
-Amazon Seller Agent separates raw downloaded Amazon data from derived Calculated Metrics, private accounting costs, and application state across **four isolated local SQLite WAL databases**.
+Amazon Seller Agent separates raw downloaded Amazon data from derived Calculated Metrics, private accounting costs, operational state, and quarantined Seller Inbox mail across **five isolated local SQLite WAL databases**.
 
 Default storage folders (configurable in **Settings → Storage**):
 - **Windows:** `%LOCALAPPDATA%\Amazon Seller Agent\data\`
@@ -8,31 +8,39 @@ Default storage folders (configurable in **Settings → Storage**):
 
 | # | Database File | Layer | Ownership & Mutability | Safe for External BI Tools? |
 |---|---|---|---|---|
-| 1 | `warehouse.sqlite3` | **Raw Amazon Truth (Bronze)** | 100% immutable data downloaded verbatim from Amazon SP-API & Ads API. Never altered by metric formula changes. | **Yes** — open read-only (`?mode=ro`) |
-| 2 | `analytics.sqlite3` | **Calculated Metrics (Gold)** | 9 governed semantic tables + 1 compatibility `VIEW`, rebuilt deterministically offline in milliseconds (`0` Amazon API calls) via atomic swap. | **Yes** — open read-only (`?mode=ro`) |
-| 3 | `internal_accounting.sqlite3` | **Private Finance (Module 2)** | Effective-dated SKU landed COGS (factory, freight, duty, 3PL), supplier lead times/MOQs, and monthly off-Amazon OpEx. | **Yes (local owner)** — blocked on MCP by default |
-| 4 | `agent_state.sqlite3` | **Operational Control Plane** | Preferences, sync queue history, Store Notifications, Action Queue proposals, Guardrails, Promo Windows, Compliance Inbox metadata, Audit Log, Chats, and Prompts. | Internal app state (read-only inspection supported) |
+| 1 | `warehouse.sqlite3` | **Raw Amazon Truth (Bronze)** | 100% immutable data downloaded verbatim from Amazon SP-API & Ads API across 162 pullable endpoints. Never altered by metric formula changes. | **Yes** — open read-only (`?mode=ro`) |
+| 2 | `analytics.sqlite3` | **Calculated Metrics (Gold)** | **17 governed semantic objects** (16 tables + 1 compatibility `VIEW`, `formula_version 2026.24.0`), rebuilt deterministically offline in milliseconds (`0` Amazon API calls) via atomic shadow-table swaps. | **Yes** — open read-only (`?mode=ro`) |
+| 3 | `internal_accounting.sqlite3` | **Private Finance (Module 2)** | Effective-dated SKU landed COGS (factory, freight, duty, 3PL, optional EXW IDR cost), supplier lead times / MOQs / payment terms (`Deposit % / BOL %`), and monthly off-Amazon OpEx. | **Yes (local owner)** — blocked on MCP by default |
+| 4 | `agent_state.sqlite3` | **Operational Control Plane** | Preferences, Sync Plans, queue history, Store Notifications, Action Queue proposals, Guardrails, Promo Windows, Golden Copy catalog baselines, Cubiscan dispute log, SAT PN15 PDF reconciliations, Audit Log, Amazon News cache, Chats, and Prompts. | Internal app state (read-only inspection supported) |
+| 5 | `email_quarantine.sqlite3` | **Isolated Seller Inbox Quarantine** | Read-only synced Amazon emails (SPF/DKIM/DMARC verdicts, extracted Case/Order/Reimbursement facts, allowlisted Seller Central portal links, warehouse reconciliation status). Strictly blocked from AI SQL sandboxes to prevent indirect prompt injection. | Isolated security boundary (local owner only) |
 
 ---
 
-## Calculated Metrics Layer (`analytics.sqlite3`)
+## Calculated Metrics Layer (`analytics.sqlite3` — 17 Objects)
 
-Query **Calculated Metrics** tables first for consistent, reconciled metrics shared across the Monitoring Hub, Overview Cockpit, built-in AI Analyst, and Local MCP Server:
+Query **Calculated Metrics** tables first for consistent, reconciled metrics shared across the Monitoring Hub, Overview Cockpit, built-in AI Assistant, and Local MCP Server:
 
-| Object | Kind | Domain | Grain | Key Columns |
-|---|---|---|---|---|
-| `gold_amz_sku_economics_day` | Table | `AMZ Only` | `marketplace × date × sku` | `units_ordered`, `units_refunded`, `gross_sales`, `refunds`, `referral_fees`, `fba_fees`, `storage_fees`, `ad_spend`, `other_fees`, `amazon_net_proceeds`, `amazon_yield_pct` |
-| `gold_biz_sku_profitability_day` | Table | `AMZ + BIZ` | `marketplace × date × sku` | All Amazon columns + `unit_landed_cogs`, `total_landed_cogs`, `cogs_matched`, `contribution_profit`, `contribution_margin_pct`, `breakeven_acos_pct`, `allocated_opex`, `net_profit` |
-| `gold_sku_profitability_day` | `VIEW` | `AMZ + BIZ` | `marketplace × date × sku` | Zero-duplication compatibility `VIEW` over `gold_biz_sku_profitability_day` |
-| `gold_inventory_runway` | Table | `AMZ + BIZ` | `marketplace × sku` | `fba_fulfillable`, `fba_reserved`, `fba_unfulfillable`, `awd_onhand`, `awd_distributable`, `total_combined_units`, `daily_velocity`, `fba_cover_days`, `combined_cover_days`, `reorder_urgency` |
-| `gold_ppc_keyword_efficiency` | Table | `AMZ Only` | `marketplace × campaign × ad_group × search_term` | `impressions_30d`, `clicks_30d`, `spend_30d`, `orders_30d`, `sales_30d`, `acos_pct`, `cvr_pct`, `cpc`, `zero_order_spend`, `suggested_action` |
-| `gold_fba_reimbursement_audit` | Table | `AMZ + BIZ` | `marketplace × claim_id` | `claim_category`, `sku`, `fnsku`, `asin`, `order_or_ref_id`, `days_to_expiry`, `claim_status`, `unreconciled_units`, `estimated_recovery_value`, `valuation_basis` |
-| `gold_asin_return_defects` | Table | `AMZ Only` | `marketplace × country × child_asin` | `shipped_units`, `returned_units`, `damaged_units`, `sellable_returns`, `damaged_share_pct`, `return_rate_pct`, `top_return_reasons`, `defect_severity` |
-| `gold_amz_fee_drift` | Table | `AMZ Only` | `marketplace × sku` | `prior_unit_fee`, `current_unit_fee`, `fee_delta_unit`, `fee_delta_pct`, `dim_changed`, `weight_changed`, `est_monthly_impact`, `is_peak_season`, `drift_severity` |
-| `gold_amz_special_events` | Table | `AMZ Only` | `marketplace × event_id` | `event_date`, `event_type`, `sku`, `asin`, `quantity`, `amount`, `currency_code`, `reference_id`, `summary` |
-| `gold_sqp_funnel` | Table | `AMZ Only` | `marketplace × period × asin × search_query` | `search_query_volume`, `impression_share_pct`, `click_share_pct`, `cart_adds_asin`, `purchases_asin`, `purchase_share_pct`, `click_to_purchase_pct` |
+| # | Object | Kind | Domain | Grain | Purpose |
+|---|---|---|---|---|---|
+| 1 | `gold_amz_sku_economics_day` | Table | `Amazon Data` | `marketplace × date × sku` | Pure Amazon ledger per SKU/day (gross sales, refunds, referral/FBA/storage fees, ad spend, Amazon net proceeds) with ZERO private COGS/OpEx |
+| 2 | `gold_biz_sku_profitability_day` | Table | `Amazon + COGS` | `marketplace × date × sku` | True business profitability joining Amazon economics with effective-dated landed COGS, FX conversion, pro-rata OpEx allocation, CM2, and break-even TACoS % |
+| 3 | `gold_sku_profitability_day` | `VIEW` | `Amazon + COGS` | `marketplace × date × sku` | Zero-duplication compatibility `VIEW` aliasing `gold_biz_sku_profitability_day` |
+| 4 | `gold_asin_return_defects` | Table | `Amazon Data` | `marketplace × country × asin` | Strictly per-ASIN shipped units, customer returns, damaged/defective share %, return rate %, and top customer return reasons |
+| 5 | `gold_inventory_runway` | Table | `Amazon Data` | `marketplace × sku` | Deduplicated FBA + AWD stock joined against stockout-censored 30d/90d velocity and supplier/threshold urgency states |
+| 6 | `gold_ppc_keyword_efficiency` | Table | `Amazon Data` | `marketplace × search_term × campaign` | Trailing 30d impressions, clicks, spend, orders, ACoS %, CVR %, CPC, zero-order waste, and deterministic action flags |
+| 7 | `gold_fba_reimbursement_audit` | Table | `Amazon + COGS` | `marketplace × claim_id` | 60-day FC lost/damaged claims (EXW basis), Day 45–120 Refund-Without-Return claims (Net Proceeds basis), and Mar 2025 sourcing-cost under-valuations |
+| 8 | `gold_amz_fee_drift` | Table | `Amazon Data` | `marketplace × sku` | Unilateral FBA fulfillment fee jumps & Cubiscan dimension/size-tier changes on pure single-unit shipments, net of Q4 peak surcharges |
+| 9 | `gold_amz_fee_drift_orders` | Table | `Amazon Data` | `marketplace × sku × order_id` | Trailing-90d single-unit Order IDs affected by FBA/Cubiscan overcharges with per-order net-of-peak delta, expiry countdown, and prior-claim deduplication |
+| 10 | `gold_amz_fee_structure_history` | Table | `Amazon Data` | `marketplace × sku × period_month` | Monthly longitudinal record of FBA fee, upcoming announced future fee, effective referral %, volume, measured Cubiscan dimensions/weight, size tier, and storage/SUS rates |
+| 11 | `gold_amz_fee_change_events` | Table | `Amazon Data` | `event_id` | Chronological change log splitting Amazon general announcements, seasonal peaks, and product-specific Cubiscan/category/storage shifts |
+| 12 | `gold_amz_special_events` | Table | `Amazon Data` | `marketplace × event_id` | Non-routine Amazon ledger events: compensations, reimbursement clawbacks, high-return-rate fees, aged storage surcharges, disposals, and chargebacks |
+| 13 | `gold_amz_recurring_charges` | Table | `Amazon Data` | `marketplace × charge_id` | Recurring FBA/AWD/Aged storage, AWD transport/handling, Professional Subscription, and account-level program fees with non-double-counting SKU Economics flags |
+| 14 | `gold_sqp_funnel` | Table | `Amazon Data` | `marketplace × period × asin × search_query` | Brand Analytics Search Query Performance funnel share metrics (impressions, clicks, cart adds, purchases) |
+| 15 | `gold_amz_sqp_ppc_funnel` | Table | `Amazon Data` | `marketplace × period × asin × search_query` | Unified SQP × PPC funnel indices (CTR/CVR/Cart-to-Buy/Price advantage, 1-day delivery share, 2-week organic decay) joined with 30d Ads spend & stock cover |
+| 16 | `gold_amz_action_outcomes` | Table | `Amazon Data` | `audit_id × window_days (7, 14)` | Governed 7d & 14d post-action Ads impact audit (Washout Day 0 excluded, attribution maturity, promo/overlap/stockout confounders, 7-state verdict, rollback advisories) |
+| 17 | `gold_biz_action_outcomes` | Table | `Amazon + COGS` | `audit_id × window_days (7, 14)` | Joins post-action Ads impact outcomes with effective-dated break-even ACoS and COGS coverage to estimate incremental net contribution profit delta |
 
-> Every Calculated Metrics row carries a `formula_version` stamp (e.g., `2026.20.0`), and `_analytics_manifest` tracks the exact rebuild timestamp and formula version. You can rebuild `analytics.sqlite3` offline at any time in **Data & Sync → Calculated Metrics → Recalculate Metrics** (`0` Amazon API calls).
+> Every Calculated Metrics row carries a `formula_version` stamp (`2026.24.0`), and `_analytics_manifest` tracks the exact rebuild timestamp and duration. You can rebuild `analytics.sqlite3` offline at any time in **Data & Sync → Calculated Metrics → Recalculate Metrics (Offline)** (`0` Amazon API calls).
 
 ---
 
@@ -48,7 +56,7 @@ For external BI tools and ad-hoc scripts, `warehouse.sqlite3` provides **5 decim
 - `v1_ads_campaign_daily`
 
 In addition, **5 metadata tables** self-document the entire warehouse and automatic schema evolution:
-- `_warehouse_tables` — all cataloged datasets, categories, grains, and retention windows
+- `_warehouse_tables` — all 226+ cataloged surfaces (162 pullable), categories, grains, and retention windows
 - `_warehouse_columns` — column dictionary across core and auto-evolved `ext_*` tables
 - `_warehouse_freshness` — per-table latest sync timestamps and date bounds
 - `_schema_changelog` — audit trail whenever Amazon adds new report/API fields
@@ -58,7 +66,7 @@ In addition, **5 metadata tables** self-document the entire warehouse and automa
 
 ## Querying Read-Only from External Tools
 
-Because all four databases run in SQLite **WAL (Write-Ahead Logging)** mode, external tools can query live while Amazon Seller Agent is open and syncing — always connect with read-only mode (`?mode=ro`) so you never contend for write locks.
+Because all five databases run in SQLite **WAL (Write-Ahead Logging)** mode, external tools can query live while Amazon Seller Agent is open and syncing — always connect with read-only mode (`?mode=ro`) so you never contend for write locks.
 
 ### Python Example (Windows & macOS)
 ```python
@@ -107,5 +115,5 @@ ORDER BY sales DESC;
 
 ### Query Best Practices
 1. **Always scope by `marketplace_id`** for native-currency analysis — never sum `USD`, `CAD`, `EUR`, and `JPY` rows directly without FX conversion.
-2. **Keep pure Amazon vs. business profit clear:** Use `gold_amz_sku_economics_day` for pure Amazon P&L (`AMZ Only`) and `gold_biz_sku_profitability_day` (or compatibility view `gold_sku_profitability_day`) when including Landed COGS and pro-rata monthly OpEx (`AMZ + BIZ`).
+2. **Keep pure Amazon vs. business profit clear:** Use `gold_amz_sku_economics_day` for pure Amazon P&L (`Amazon Data`) and `gold_biz_sku_profitability_day` (or compatibility view `gold_sku_profitability_day`) when including Landed COGS and pro-rata monthly OpEx (`Amazon + COGS`).
 3. **Never write directly to `warehouse.sqlite3` or `analytics.sqlite3`** — treat `warehouse.sqlite3` as immutable raw truth and rebuild `analytics.sqlite3` via the app.
