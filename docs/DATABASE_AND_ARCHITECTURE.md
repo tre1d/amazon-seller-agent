@@ -8,7 +8,7 @@ Default storage folders (configurable in **Settings → Storage**):
 
 | # | Database File | Layer | Ownership & Mutability | Safe for External BI Tools? |
 |---|---|---|---|---|
-| 1 | `warehouse.sqlite3` | **Raw Amazon Truth (Bronze)** | 100% immutable data downloaded verbatim from Amazon SP-API & Ads API across 165 pullable endpoints. Never altered by metric formula changes. | **Yes** — open read-only (`?mode=ro`) |
+| 1 | `warehouse.sqlite3` | **Raw Amazon Truth (Bronze)** | 100% immutable data downloaded verbatim from Amazon SP-API & Ads API across 165 pullable endpoints, plus local pure-Amazon audit snapshots (`fact_inventory_eom_snapshot`, `listing_revision_history` — zero private COGS stored). Never altered by metric formula changes. | **Yes** — open read-only (`?mode=ro`) |
 | 2 | `analytics.sqlite3` | **Calculated Metrics (Gold)** | **17 governed semantic objects** (16 tables + 1 compatibility `VIEW`, `formula_version 2026.25.0`), rebuilt deterministically offline in milliseconds (`0` Amazon API calls) via atomic shadow-table swaps. | **Yes** — open read-only (`?mode=ro`) |
 | 3 | `internal_accounting.sqlite3` | **Private Finance (Module 2)** | Effective-dated SKU landed COGS (factory, freight, duty, 3PL, optional EXW IDR cost), supplier lead times / MOQs / payment terms (`Deposit % / BOL %`), and monthly off-Amazon OpEx. | **Yes (local owner)** — blocked on MCP by default |
 | 4 | `agent_state.sqlite3` | **Operational Control Plane** | Preferences, Sync Plans, queue history, Store Notifications, Action Queue proposals, Guardrails, Promo Windows, Golden Copy catalog baselines, Cubiscan dispute log, SAT PN15 PDF reconciliations, Audit Log, Amazon News cache, Chats, and Prompts. | Internal app state (read-only inspection supported) |

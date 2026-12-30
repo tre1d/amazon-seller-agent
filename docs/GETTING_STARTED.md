@@ -20,7 +20,7 @@ This guide walks you from a fresh Windows or macOS installation to a fully synce
 
 ### Automatic Updates, Native Notifications & System Tray
 - Amazon Seller Agent checks for signed updates on startup and every 30 minutes using unmetered GitHub Releases CDN manifests (zero GitHub account or API rate-limit errors).
-- Native OS desktop toast notifications alert you to new `CRITICAL` / `HIGH` store alerts and signed updates even when minimized to the System Tray (configurable in **Settings → Display**).
+- Native OS desktop toast notifications alert you to new `CRITICAL` / `HIGH` store alerts (including projected **Negative Payout / Credit-Card Charge Risks** from Payout Visor) and signed updates even when minimized to the System Tray (configurable in **Settings → Display**).
 - Click the System Tray icon to jump directly to **Overview**, **Monitor**, **Fees & Claims**, **Assistant**, **Inbox**, **Amazon News**, **Accounting**, **Data & Sync**, or **Settings**, or press **`Ctrl+K`** (Windows) / **`Cmd+K`** (macOS) anywhere in the app.
 
 ---

@@ -6,6 +6,18 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.57.0] — 2026-12-30
+
+### Payout Visor, End-of-Month Inventory Snapshots, Listing Quality Audit & Seller Central Parity
+- **Payout Visor & Credit Card Charge Alarms (`Monitor → Profitability → Settlement Payouts` & `Overview`):** Forecasts your next biweekly settlement payout (Expected vs. Conservative scenarios), maps DD+7 deferred-fund release schedules, projects next-cycle fixed fee & monthly Ads invoice sweeps (`Next Cycle Watch`), detects direct credit-card vs. Seller-balance Ads billing, displays payout bank tails & trace IDs, logs historical negative payouts / `DebtRecovery` events, and fires a `CRITICAL` proactive alert + native desktop OS notification whenever a negative payout (credit-card charge risk) is projected.
+- **Accrued vs. Cash Bridge (`Monitor → Profitability → Store P&L Statement`):** Added an **Accrued vs. Cash** view reconciling Period Net Proceeds against Actual Cash Transferred across Deferred Holds, Open Settlements, and Prior-Cycle Payouts.
+- **End-of-Month (EOM) & Point-in-Time Inventory Snapshots (`Monitor → Inventory → Snapshots & EOM Valuation`):** Automatically freezes deduplicated FBA + AWD physical counts in your marketplace's local timezone (`America/Los_Angeles` for US), reconciles closed months against Amazon's monthly FBA Inventory Ledger, flags cutoff anomalies (AWD-to-FBA overlap, timestamp skew, compressed windows), joins effective-dated Landed COGS & FOB cost dynamically from `internal_accounting.sqlite3` without writing private costs to `warehouse.sqlite3`, supports manual on-demand snapshots, and exports a formula-sanitized **28-column Accountant Valuation CSV**.
+- **Listing Snapshots, Revision History & 5-Pillar Quality Audit (`Monitor → Listings & Health → Catalog Guard`):** Added an **Audit & Snapshots** drawer scoring every active SKU deterministically (`0–100`, Grade `A–F`, zero LLM tokens) across Compliance & Attributes, Media & Visuals, Rufus / COSMO Readiness, Search Funnel (SCP/SQP), and Return & Voice Alignment, with Pinned vs. Live diffs, field change history (`listing_revision_history`), **Compliance / Defect Fix** vs. **Conversion Hypothesis** tagging, and 1-click guided proposal staging.
+- **Cubiscan Fee Defense Accuracy, Unclipped Default Layout & Guided Filing Steps (`Monitor → Fees & Claims`):** Isolated `< $10` Low-Price FBA promos and scheduled US fuel/peak surcharges to eliminate false-positive fee jump alerts, added Before vs. After measured dimension proof, renamed `90d Left` to **Claim Window (Before 90d Expiry)** with oldest order dates, collapsed `$0.00` retired/stickered SKU rows behind a toggle so **History / Dispute** buttons never clip at default `1400px` widths (plus visible horizontal scrollbars on wide tables), and added an inline 4-step manual Seller Central filing guide.
+- **Seller Central Parity, Hidden Dataset Surfacing & Sync Resilience:** Surfaced FBA Storage Utilization Ratio (SUR), Low-Inventory-Level fee exemptions, Restock & Aged Removal recommendations, Inbound Receiving Tracker, Advertising Portfolio filters & Ad Group/SKU breakdowns, SCP Funnel, Customer Feedback topics, Loyalty & Market Basket, and Storefront Participations; added lightweight 1-click **Amazon Web Only** Seller Central deep-link strips across Monitor views; fixed AWD/FBA handoff dedup and `GET_REFERRAL_FEE_PREVIEW_REPORT` timeout handling; sorted **Action Queue** History newest-decided-first with clear expiration notes on **Clear Expired**; and eliminated a `Cancel`-after-`Resume` race in **Data & Sync**.
+
+---
+
 ## [2.56.1] — 2026-12-30
 
 ### Instant Progressive Startup, Calm Post-Update Loading State & 8x Faster Status / Hub Refresh
