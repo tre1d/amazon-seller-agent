@@ -6,6 +6,17 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.56.0] — 2026-12-30
+
+### Aligned Non-Foldable Sidebar, Uniform Navigation, Balanced Layouts, Action Clarity & Seller Central Data Parity
+- **Static Aligned Sidebar & Uniform 1st-Level Navigation:** Removed foldable sidebar chevrons so every top-level and child right-rail badge, dot, and counter aligns flush on one clean vertical rail with zero duplicate parent/child badges; added an explicit **Summary** child under **Monitor** (`Monitor / Summary`) and unified all five parent menus (**Monitor**, **Assistant**, **Accounting**, **Data & Sync**, **Settings**) to route consistently to their first child with active highlighting strictly on the active leaf screen.
+- **Balanced Layouts Across Profitability & Overview:** Eliminated vertical dead space beneath Daily Ordered Sales on **Monitor → Profitability** by stretching the split layout and adding a **Revenue Allocation & Period Mix** panel plus boxed top-strip cards with live **Amazon Payments Balance** (`Total / Available / Deferred`), and balanced **Overview**'s trend chart column with a compact **Chart Window Summary Footer** (`Daily Avg`, `Peak Day`, `Window Units`, `Blended TACoS`).
+- **Action Queue Disabled-State Clarity & Clean Headers:** Added always-visible inline explanations beside greyed-out Approve/Apply buttons (`Expired >72h`, `Guardrail Blocked`, `Multi-Store Rollup`, or `Guardrails Unconfirmed`) paired with 1-click contextual recovery links (**Re-run PPC Optimizer**, **Re-run Store Health Check**, **Open Guardrails**), removed duplicated priority prefixes from group headers, and separated actionable vs. expired counts in batch selection.
+- **Payments, Settlements & Deferred Holds Ledger Truth:** Chunked SP-API `financialEventGroups` into `<=175`-day windows with clean `NextToken` pagination, raised `daily_refresh` settlement lookback to `>=45` days so biweekly payouts close cleanly, corroborated closed payouts from settlement flat-file totals, wired live Finances `2024-06-19` balances into Morning Pulse and Profitability, and refreshed deferred financial holds as clean scope snapshots so released holds prune automatically.
+- **Sales, Advertising, Inventory, Account Health & Alert Parity:** Fixed Data Kiosk ASIN-day grain integrity and canonical deduplication so child-ASIN sales match Business Reports exactly; enforced strict 7-day attribution parity on Overview Ads KPIs, date-scoped Advertising search-term waste, hybrid 24-month SKU Economics fallback for full-year TACoS and P&L alignment, and clean Unified Ads Reporting v1 payloads without silent v3 fallback; deduplicated AWD-to-FBA in-transit stock overlap, scoped Overstock strictly to FBA excess, surfaced FBA `366–455d` / `456+` aged units and monthly AIS surcharges plus AWD auto-replenishment (`FBA ASDN`) tracking; fixed Account Health `performanceMetrics` list parsing (AHR score, ODR order/defect denominators, all 10 policy categories), scoped Hijacker Watch / Listing Issues / Catalog Guard strictly to active SKUs with exact New-condition matching, windowed Return Defects and latest-week SQP, normalized Orders `2026-01-01` fields, and deduplicated / auto-reconciled resolved Proactive Alerts.
+
+---
+
 ## [2.55.0] — 2026-12-30
 
 ### Zero-Flash Startup Theme, Single-Scrollbar Overlays, Compact Sidebar & Multi-Screen Layouts, Faster Ads Refresh & Table Format-Drift Alerts
