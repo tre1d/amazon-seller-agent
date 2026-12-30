@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-29T14:06:50Z",
+  "generated_at": "2026-12-30T13:17:03Z",
   "sources_polled": [
     "curated_seller_policy",
     "sp_api_changelog",
@@ -10,6 +10,25 @@
   "source_errors": {},
   "items_count": 50,
   "items": [
+    {
+      "item_id": "ads_api_changelog-e0f72398eeeb",
+      "published_at": "2026-12-29",
+      "effective_date": "2026-12-29",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Long-term sales at 30, 60, 90, and 180 days now in the Ads converted product dataset",
+      "summary": "The Amazon Marketing Stream ads-converted-product-v1 dataset now includes long-term sales estimates at 30, 60, 90, and 180 days, alongside the existing 365-day estimate.",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#long-term-sales-at-30-60-90-and-180-days-now-in-the-ads-converted-product-dataset"
+    },
     {
       "item_id": "ads_api_changelog-1c12ff9e7f6f",
       "published_at": "2026-12-28",
@@ -28,6 +47,26 @@
       "summary": "The Data Provider API now accepts a tags field on audience metadata, so you can declare a tag such as HEALTH_CARE_PROVIDERS when you create or update an audience.",
       "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
       "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#data-providers-can-declare-tags-on-an-audience"
+    },
+    {
+      "item_id": "ads_api_changelog-34d89c80f2c1",
+      "published_at": "2026-12-28",
+      "effective_date": "2026-12-28",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS",
+        "BRAND"
+      ],
+      "title": "Ad variation dimension in Sponsored Products and Sponsored Brands reports",
+      "summary": "Sponsored Products and Sponsored Brands reports in Ads API v1 now include the ad variation dimension, which shows performance for each video or prompt ad variation.",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#ad-variation-dimension-in-sponsored-products-and-sponsored-brands-reports"
     },
     {
       "item_id": "ads_api_changelog-9b7c8558aeb9",
@@ -353,25 +392,6 @@
       "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#campaign-conversion-configurations-now-in-open-beta-in-amazon-ads-api-v1"
     },
     {
-      "item_id": "ads_api_changelog-8dd308ea4df5",
-      "published_at": "2026-12-17",
-      "effective_date": "2026-12-17",
-      "source": "ads_api_changelog",
-      "source_label": "Amazon Ads API",
-      "category": "ads_change",
-      "severity": "INFO",
-      "regions": [
-        "ALL"
-      ],
-      "capabilities": [
-        "ADS"
-      ],
-      "title": "Amazon 1P signals in AMC Paid Features remain free into 2027",
-      "summary": "Amazon 1P signals in AMC Paid Features remain free into 2027, and we'll provide at least 60 days' notice before any change. The signals are free to query in all regions where AMC Paid Features are available.",
-      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
-      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#amazon-1p-signals-in-amc-paid-features-remain-free-into-2027"
-    },
-    {
       "item_id": "sp_api_changelog-b88e2402b962",
       "published_at": "2026-12-16",
       "effective_date": "2026-12-16",
@@ -389,26 +409,6 @@
       "summary": "December 2026 SP-API Release Notes are now available! For more information, refer to Release Notes. For detailed information about SP-API deprecations, refer to Deprecation Schedule.",
       "action_hint": "Check Data & Sync for replacement API endpoints or schema updates before the cutoff date.",
       "url": "https://developer-docs.amazon.com/sp-api/changelog/december-16-2026-sp-api-release"
-    },
-    {
-      "item_id": "ads_api_changelog-54f8ff11145e",
-      "published_at": "2026-12-16",
-      "effective_date": "2026-12-16",
-      "source": "ads_api_changelog",
-      "source_label": "Amazon Ads API",
-      "category": "ads_change",
-      "severity": "INFO",
-      "regions": [
-        "ALL"
-      ],
-      "capabilities": [
-        "FBA",
-        "ADS"
-      ],
-      "title": "Amazon Ads Inventory Management Unified APIs December 2026 Update",
-      "summary": "Amazon Ads has launched new unified endpoints for deleting supplier proposed deals and supplier proposed deal revisions. At present, the unified endpoints support only the AMAZON_DSP adProduct.",
-      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
-      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#amazon-ads-inventory-management-unified-apis-december-2026-update"
     },
     {
       "item_id": "sp_api_models-52c8c606d34f",
@@ -973,5 +973,5 @@
   ],
   "signing_pubkey": "PjpFIQmXKcx7CAkjHXhed5CV7YsJ3n20z2IFZ10vBBY=",
   "signing_alg": "Ed25519",
-  "signature": "zmMM25bxE4Io1hWtvV3kiULt1iMUYECL/RvBi5jDol2oM3orUD0seWa1nyFumMuaPCc1CNBOfYepJQAr0JulBw=="
+  "signature": "hU6UNfGf+Gd4LUFJDwx7V0d6IDhKZguFVlEiztG15loyMyKsC0rinIzYoP6/wm5xXbpPt9WvjcG78R28N0RSCQ=="
 }
