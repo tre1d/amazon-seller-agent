@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.51.0] — 2026-12-30
+
+### Concurrent Multi-Chat Workspace, Redesigned Calculated Metrics & Security / Wiring Hardening
+- **Concurrent Multi-Chat Workspace & Live Chat List Sidebar:** Added a persistent collapsible **Conversations** rail in **Assistant › Chat** with live running spinners, elapsed seconds, unread completion dots, and per-chat **Stop** controls. Creating a **+ New Chat**, switching threads, or browsing **Prompts** is never blocked while another query runs — enabling true parallel AI queries while the sidebar tracks active job counts.
+- **Redesigned Zero-Overflow Calculated Metrics Layout:** Overhauled **Data & Sync › Calculated Metrics** with **All / Amazon Data / Amazon + COGS** filters, search, balanced desktop column widths, flex-wrapped source chips keeping **Rows / Inspect / CSV** visible on-screen, and accurate source-table metadata.
+- **Security, Lock & Storage Hardening:** Fixed `catalog_golden_copy` lookup in own-ASIN protection; blocked untrusted `compliance_notices` from built-in AI SQL; wired `email_quarantine.sqlite3` and Inbox/AMC into custom storage-folder switching and graceful WAL shutdown; hardened cold-boot lock metadata, self-lockout prevention, non-Windows/macOS fail-closed unlock, and `--mcp-stdio` session-lock gating; and enabled daily 18-month DPP auto-sweeps with confirmation prompts and Audit Log CSV export.
+- **Action Queue, Inbox, Thresholds & Desktop Polish:** Added `EXECUTION_UNCERTAIN` reconciliation (`Mark Verified Live` / `Not Applied (Restore)` / `Dismiss`), preserved `sat_pn15_shadow` across all Inbox POST actions, added localhost OAuth2 PKCE loopback capture + accurate OAuth2 labels, fixed `safety_buffer_days = 0`, added `idle_lookback_days` UI + Rollup override cleanup + AI/MCP threshold context + Accounting/Brand Watch alert reconciliation, fixed packaged `--mcp-stdio` snippets & `backend/` install-root detection, hardened OAuth broker redirect checks, fixed macOS CI deep-sign keychain ordering, and resolved PO supplier-group `colSpan`, AMC region reset, native Tauri exports/links, and semantic badge CSS.
+
+---
+
 ## [2.50.3] — 2026-12-30
 
 ### Clearer Advertising Campaign Status, Filters & Sorting
