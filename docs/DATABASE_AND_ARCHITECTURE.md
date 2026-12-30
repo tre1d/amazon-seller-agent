@@ -61,11 +61,12 @@ For external BI tools and ad-hoc scripts, `warehouse.sqlite3` provides **5 decim
 - `v1_inventory_snapshots`
 - `v1_ads_campaign_daily`
 
-In addition, **5 metadata tables** self-document the entire warehouse and automatic schema evolution:
+In addition, **6 metadata tables** self-document the entire warehouse, format-drift fingerprints, and automatic schema evolution:
 - `_warehouse_tables` — all 229+ cataloged surfaces (165 pullable), categories, grains, and retention windows
 - `_warehouse_columns` — column dictionary across core and auto-evolved `ext_*` tables
 - `_warehouse_freshness` — per-table latest sync timestamps and date bounds
-- `_schema_changelog` — audit trail whenever Amazon adds new report/API fields
+- `_schema_changelog` — audit trail whenever Amazon adds, renames, drops, or changes field types across `ext_*` and typed `fact_*` tables
+- `_table_format_fingerprints` — baseline header/key snapshots for fixed typed `fact_*` reports powering `TYPED_HEADER_ADDED` / `TYPED_HEADER_REMOVED` drift detection and `SCHEMA_FORMAT_DRIFT` Store Notifications
 - `_upstream_api_catalog` — cached snapshot of upstream Amazon SP-API / Ads schema scans
 
 ---

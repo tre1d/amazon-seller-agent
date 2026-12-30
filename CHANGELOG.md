@@ -6,6 +6,17 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [2.55.0] — 2026-12-30
+
+### Zero-Flash Startup Theme, Single-Scrollbar Overlays, Compact Sidebar & Multi-Screen Layouts, Faster Ads Refresh & Table Format-Drift Alerts
+- **True Zero-Flash Startup Theme Across Ephemeral Ports:** Injected the saved Light/Dark/System theme attributes directly in `GET /` HTML (`index.html`) before first paint—completely immune to ephemeral desktop port changes—and deferred Tauri main-window reveal until backend navigation completes.
+- **Single-Scrollbar Drawers & Modals:** Replaced `body`-only scroll lock with a unified ref-counted `<html>` + `<body>` lock (`overflow: hidden !important; scrollbar-gutter: auto !important`) plus exact scrollbar-width compensation across all slide-over drawers, the Table Inspector, Confirm Dialogs, Command Palette, and Session Lock overlay so the outer viewport scrollbar completely disappears whenever an overlay opens.
+- **Reworked Compact Sidebar Menu & Multi-Screen Layout Pass:** Removed the left chevron gutter so every top-level menu item aligns flush left with right-side expand chevrons and unmistakable `+25px` child indentation; slimmed the sidebar (`214px`) and toolbar (`44px`), widened `.page-body` to `1520px`, paired Overview's Daily Trend bars (left) with Store Notifications (right), paired Data & Sync's Sync Plan/Queue beside Store Data Timeline, fit all 9 Advertising tabs cleanly on one row, moved Accounting Add/Edit COGS and OpEx forms into slide-over drawers so tables appear immediately above the fold, and condensed repetitive headers into `(i)` tooltips across screens.
+- **Amazon Ads Daily Refresh Burst-Submit Speedup:** Promoted fresh queued `ads_report` items to Tier 0 ahead of deferred `awaiting_amazon` polling sweeps and cut initial submit-wait deferral from `90s` to `15s` when sibling Ads reports are queued, submitting all Sponsored Products reports up front so Amazon compiles them in one single parallel wave.
+- **End-to-End Typed `fact_*` + `ext_*` Format-Drift Tracking & Store Alerts:** Added `_table_format_fingerprints` header/key tracking across typed core parsers (`fact_store_sales_day`, `fact_asin_sales_day`, `fact_sku_economics_day`, `fact_fba_ledger_month`, `fact_fba_reimbursements`, `fact_ads_*`) logging `TYPED_HEADER_ADDED` / `TYPED_HEADER_REMOVED` into `_schema_changelog`, styled drift/removal badges in amber inside the Schema Catalog Log, and promoted breaking column drops or type drifts into `SCHEMA_FORMAT_DRIFT` Store Notifications.
+
+---
+
 ## [2.54.0] — 2026-12-30
 
 ### Faster Daily Syncs, Zero-Flash Startup, Drawer & Queue Fixes, Side-by-Side Bar + P&L Layout & Format-Drift Logging
