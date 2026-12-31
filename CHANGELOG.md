@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [3.1.3] — 2027-01-01
+
+### Zero-Clipping Tables, Compact Open Claims Spacing & Direct Removal Order Flow
+- Eliminated Vertical Whitespace & Clipping on Open Claims: Consolidated Open Claims into five balanced top-aligned columns with hover-truncated reference ID chips so long 43-character Amazon clawback reference IDs never push evidence off-screen or stretch rows vertically, and aligned the FBA Fee & Cubiscan Jumps info icon inline on the KPI strip.
+- Eliminated Right-Edge Clipping Across All Five Listings & Health Tables: Folded redundant side-by-side columns (Web/App sessions under Sessions, Shipped under Returns Rate, ASIN/Period under SQP Search Query, Watchdog and COSMO into one status cell, and Offers/Buy Box/Competitors into one Hijacker cell) and added 2-line action wrapping so Suggested Actions and buttons fit cleanly at 1000x820, 1200x800, and 1400x900 with zero clipping.
+- Clearer Priority Suggested Action Labels: Fixed the top Suggested Actions priority deck so staging buttons always read Stage Action alongside Audit rather than repeating Audit & Fix.
+- Bundled Direct Seller Central Create Removal Order Flow (Schema 1.1.3): Synced the verified live Create removal order flow (/recoveryui/removal-order/create with exact Liquidations, Dispatch-to address, Dispose, Search SKU/ASIN, and Review steps) directly into the desktop binary alongside the live signed CDN feed.
+
+---
+
 ## [3.1.1] — 2027-01-01
 
 ### Case Submission Tracking, Actionable Listings & Health & Sidebar Polish
