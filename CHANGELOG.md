@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [3.1.0] — 2027-01-01
+
+### Zero-Reinstall Signed Seller Central UI Flows & Live Drift Refinements
+- Ed25519-Signed Zero-Reinstall Seller Central Flow Feed: Added a cryptographically signed static CDN overlay (feeds/seller_central_flows.json) using the isolated RFC 8032 Ed25519 feed key so Seller Central UI wording shifts and Seller Assistant cutovers update live without waiting for a desktop installer release.
+- Fail-Closed Signature, Path & Anti-Rollback Verification: Verified every remote flow overlay for valid Ed25519 signature, strict relative-path-only URLs bound exclusively to your official marketplace Seller Central host, zero retired 404 routes, and monotonic verified-date anti-rollback, caching verified overlays offline in agent_state.sqlite3 and falling back cleanly to bundled defaults on any error.
+- Dynamic Live Flow Rendering & Refresh Control: Wired Cubiscan Dispute Drawer, Open Claims, Special Events, and Guided Action Queue cards to consume the live verified flow overlay automatically on scope changes, and added a Seller Central UI Flows status row (Signed CDN or Bundled badge, verified date, and Refresh Flows button) under Settings -> Updates.
+- Live Seller Central UI Refinements & Public CI Audit: Folded live verified UI updates (Actions -> Create promotion on Manage Promotions and Inventory Defect and Reimbursement at /inventory-reimbursement/overview) into the registry and extended Public CI to verify feeds/seller_central_flows.json Ed25519 signatures and relative paths automatically on every push.
+
+---
+
 ## [3.0.5] — 2027-01-01
 
 ### Schematic Seller Central Click Paths, Inline Copy Chips & Live URL Fixes

@@ -1,0 +1,500 @@
+{
+  "schema_version": "1.1.0",
+  "verified_at": "2027-01-01",
+  "verified_marketplace": "US",
+  "migration_notices": {
+    "help_center": "This page is moving to Seller Assistant — you can still create cases through Help Center or Seller Assistant."
+  },
+  "urls": {
+    "help_center": "/help/center?redirectSource=HelpHub",
+    "case_log": "/cu/case-lobby",
+    "reimbursement_portal": "/inventory-reimbursement/overview",
+    "manage_products": "/amazonsell/manage-products",
+    "manage_promotions": "/manage/promotions",
+    "manage_fba_inventory": "/manage/fba-inventory",
+    "manage_unfulfillable": "/myinventory/unfulfillable/index.html",
+    "awd_storage": "/fba-inventory/gim/inventory-list",
+    "voice_of_customer": "/voice-of-the-customer",
+    "fba_dashboard": "/fba/dashboard",
+    "profit_analytics": "/manage/profit-analytics",
+    "revenue_calculator": "/revcal",
+    "customer_returns_report": "/reportcentral/CUSTOMER_RETURNS/0"
+  },
+  "flows": {
+    "cubiscan_phase1_dimensions": {
+      "id": "cubiscan_phase1_dimensions",
+      "title": "Step 1 — FC Re-Measurement (Dimensions)",
+      "url_key": "help_center",
+      "verified_at": "2027-01-01",
+      "migration_notice": "Moving to Seller Assistant",
+      "lock_note": "Attribute choice locks after click — use Change issue in Seller Central to switch between Dimensions and Weights.",
+      "steps": [
+        {
+          "kind": "link",
+          "label": "Get help and resources",
+          "url_key": "help_center"
+        },
+        {
+          "kind": "click",
+          "label": "Create new issue"
+        },
+        {
+          "kind": "select",
+          "label": "FBA product weights and dimensions"
+        },
+        {
+          "kind": "copy",
+          "field": "FNSKU",
+          "token": "fnsku"
+        },
+        {
+          "kind": "button",
+          "label": "Continue"
+        },
+        {
+          "kind": "select",
+          "label": "Remeasure & Reimburse - Fulfillment, Monthly Storage and Aged inventory surcharge fees"
+        },
+        {
+          "kind": "select",
+          "label": "Dimensions"
+        },
+        {
+          "kind": "copy",
+          "field": "Length",
+          "token": "suggested_length"
+        },
+        {
+          "kind": "copy",
+          "field": "Width",
+          "token": "suggested_width"
+        },
+        {
+          "kind": "copy",
+          "field": "Height",
+          "token": "suggested_height"
+        },
+        {
+          "kind": "unit",
+          "field": "Unit",
+          "token": "suggested_dim_unit",
+          "options": [
+            "FT",
+            "IN",
+            "CM"
+          ]
+        },
+        {
+          "kind": "button",
+          "label": "Continue"
+        },
+        {
+          "kind": "local",
+          "label": "Log Step 1 Case ID below"
+        }
+      ]
+    },
+    "cubiscan_phase1_weights": {
+      "id": "cubiscan_phase1_weights",
+      "title": "Step 1 — FC Re-Measurement (Weights)",
+      "url_key": "help_center",
+      "verified_at": "2027-01-01",
+      "migration_notice": "Moving to Seller Assistant",
+      "lock_note": "Attribute choice locks after click — use Change issue in Seller Central to switch between Weights and Dimensions.",
+      "steps": [
+        {
+          "kind": "link",
+          "label": "Get help and resources",
+          "url_key": "help_center"
+        },
+        {
+          "kind": "click",
+          "label": "Create new issue"
+        },
+        {
+          "kind": "select",
+          "label": "FBA product weights and dimensions"
+        },
+        {
+          "kind": "copy",
+          "field": "FNSKU",
+          "token": "fnsku"
+        },
+        {
+          "kind": "button",
+          "label": "Continue"
+        },
+        {
+          "kind": "select",
+          "label": "Remeasure & Reimburse - Fulfillment, Monthly Storage and Aged inventory surcharge fees"
+        },
+        {
+          "kind": "select",
+          "label": "Weights"
+        },
+        {
+          "kind": "copy",
+          "field": "Suggested Weight",
+          "token": "suggested_weight"
+        },
+        {
+          "kind": "unit",
+          "field": "Unit",
+          "token": "suggested_weight_unit",
+          "options": [
+            "KG",
+            "LB"
+          ]
+        },
+        {
+          "kind": "button",
+          "label": "Continue"
+        },
+        {
+          "kind": "local",
+          "label": "Log Step 1 Case ID below"
+        }
+      ]
+    },
+    "cubiscan_phase2_reimburse": {
+      "id": "cubiscan_phase2_reimburse",
+      "title": "Step 2 — Fee Reimbursement (Without Re-Measurement)",
+      "url_key": "help_center",
+      "verified_at": "2027-01-01",
+      "migration_notice": "Moving to Seller Assistant",
+      "lock_note": "Amazon shows live Package Dimensions & Quota (0/20 mo, 0/2 per FNSKU 60d) and auto-creates the case on Continue (decision within 10 days).",
+      "steps": [
+        {
+          "kind": "link",
+          "label": "Get help and resources",
+          "url_key": "help_center"
+        },
+        {
+          "kind": "click",
+          "label": "Create new issue"
+        },
+        {
+          "kind": "select",
+          "label": "FBA product weights and dimensions"
+        },
+        {
+          "kind": "copy",
+          "field": "FNSKU",
+          "token": "fnsku"
+        },
+        {
+          "kind": "button",
+          "label": "Continue"
+        },
+        {
+          "kind": "select",
+          "label": "Reimburse without re-measurement- Fulfillment, Monthly Storage and Aged inventory surcharge fees"
+        },
+        {
+          "kind": "click",
+          "label": "Verify live dims & quota"
+        },
+        {
+          "kind": "button",
+          "label": "Continue"
+        },
+        {
+          "kind": "local",
+          "label": "Log Step 2 Case ID below"
+        }
+      ]
+    },
+    "fba_fc_lost_damaged": {
+      "id": "fba_fc_lost_damaged",
+      "title": "60-Day FC Lost / Damaged Inventory Claim",
+      "url_key": "help_center",
+      "verified_at": "2027-01-01",
+      "migration_notice": "Moving to Seller Assistant",
+      "steps": [
+        {
+          "kind": "link",
+          "label": "Get help and resources",
+          "url_key": "help_center"
+        },
+        {
+          "kind": "click",
+          "label": "Create new issue"
+        },
+        {
+          "kind": "select",
+          "label": "My issue is not listed"
+        },
+        {
+          "kind": "copy",
+          "field": "Issue",
+          "value": "FBA lost or damaged inventory in fulfillment center"
+        },
+        {
+          "kind": "button",
+          "label": "Continue"
+        },
+        {
+          "kind": "button",
+          "label": "Use original text"
+        },
+        {
+          "kind": "button",
+          "label": "Continue"
+        },
+        {
+          "kind": "click",
+          "label": "Investigate an Item Lost in Warehouse"
+        },
+        {
+          "kind": "copy",
+          "field": "FNSKU (up to 25)",
+          "token": "fnsku"
+        },
+        {
+          "kind": "button",
+          "label": "Continue"
+        }
+      ]
+    },
+    "fba_refund_without_return": {
+      "id": "fba_refund_without_return",
+      "title": "45–120d Customer Return / Refund Without Return",
+      "url_key": "reimbursement_portal",
+      "verified_at": "2027-01-01",
+      "migration_notice": "Direct portal available",
+      "steps": [
+        {
+          "kind": "link",
+          "label": "Defect & Reimbursement Portal",
+          "url_key": "reimbursement_portal",
+          "title": "Open Seller Central Inventory Defect and Reimbursement Portal"
+        },
+        {
+          "kind": "link",
+          "label": "Or Get help and resources",
+          "url_key": "help_center"
+        },
+        {
+          "kind": "select",
+          "label": "My issue is not listed"
+        },
+        {
+          "kind": "copy",
+          "field": "Issue",
+          "value": "FBA customer return refund without return after 45 days"
+        },
+        {
+          "kind": "button",
+          "label": "Continue"
+        },
+        {
+          "kind": "button",
+          "label": "Use original text"
+        },
+        {
+          "kind": "button",
+          "label": "Continue"
+        },
+        {
+          "kind": "click",
+          "label": "Check FBA order reimbursement status"
+        },
+        {
+          "kind": "copy",
+          "field": "Order ID",
+          "token": "order_id"
+        },
+        {
+          "kind": "button",
+          "label": "Continue"
+        }
+      ]
+    },
+    "fba_reimbursement_dispute": {
+      "id": "fba_reimbursement_dispute",
+      "title": "Reimbursement Valuation / Clawback Dispute",
+      "url_key": "help_center",
+      "verified_at": "2027-01-01",
+      "migration_notice": "Moving to Seller Assistant",
+      "steps": [
+        {
+          "kind": "link",
+          "label": "Get help and resources",
+          "url_key": "help_center"
+        },
+        {
+          "kind": "click",
+          "label": "Create new issue"
+        },
+        {
+          "kind": "select",
+          "label": "Submit a reimbursement claim dispute"
+        },
+        {
+          "kind": "copy",
+          "field": "Reimbursement / Ref ID",
+          "token": "reimbursement_id"
+        },
+        {
+          "kind": "click",
+          "label": "Upload Invoice (PDF/PNG/JPG <=10MB)"
+        },
+        {
+          "kind": "button",
+          "label": "Continue"
+        }
+      ]
+    },
+    "fba_missing_inbound": {
+      "id": "fba_missing_inbound",
+      "title": "Missing Inbound FBA Shipment Reconciliation",
+      "url_key": "help_center",
+      "verified_at": "2027-01-01",
+      "migration_notice": "Moving to Seller Assistant",
+      "steps": [
+        {
+          "kind": "link",
+          "label": "Get help and resources",
+          "url_key": "help_center"
+        },
+        {
+          "kind": "click",
+          "label": "Create new issue"
+        },
+        {
+          "kind": "select",
+          "label": "Inventory missing from inbound (ILAC/MFI/WMS)"
+        },
+        {
+          "kind": "copy",
+          "field": "Shipment ID",
+          "token": "shipment_id"
+        },
+        {
+          "kind": "button",
+          "label": "Continue"
+        }
+      ]
+    },
+    "manage_products_edit": {
+      "id": "manage_products_edit",
+      "title": "Manage Products — Edit Listing (All / Fix / Enhance / Review)",
+      "url_key": "manage_products",
+      "verified_at": "2027-01-01",
+      "steps": [
+        {
+          "kind": "link",
+          "label": "Manage products",
+          "url_key": "manage_products"
+        },
+        {
+          "kind": "copy",
+          "field": "Filter products",
+          "token": "sku_or_asin"
+        },
+        {
+          "kind": "button",
+          "label": "Edit"
+        },
+        {
+          "kind": "local",
+          "label": "Save & Approve (Mark Done)"
+        }
+      ]
+    },
+    "manage_promotions_coupon": {
+      "id": "manage_promotions_coupon",
+      "title": "Manage Promotions — Coupon / Deal / Price Discount",
+      "url_key": "manage_promotions",
+      "verified_at": "2027-01-01",
+      "steps": [
+        {
+          "kind": "link",
+          "label": "Manage promotions",
+          "url_key": "manage_promotions"
+        },
+        {
+          "kind": "click",
+          "label": "Actions › Create promotion"
+        },
+        {
+          "kind": "select",
+          "label": "Create Coupon / Deal / Price Discount"
+        },
+        {
+          "kind": "copy",
+          "field": "ASIN / SKU",
+          "token": "asin_or_sku"
+        },
+        {
+          "kind": "local",
+          "label": "Submit & Approve (Mark Done)"
+        }
+      ]
+    },
+    "fba_removal_liquidation": {
+      "id": "fba_removal_liquidation",
+      "title": "Manage Amazon Inventory — Removal / Liquidation",
+      "url_key": "manage_fba_inventory",
+      "verified_at": "2027-01-01",
+      "steps": [
+        {
+          "kind": "link",
+          "label": "Manage Amazon inventory",
+          "url_key": "manage_fba_inventory"
+        },
+        {
+          "kind": "copy",
+          "field": "Search",
+          "token": "sku_or_asin"
+        },
+        {
+          "kind": "click",
+          "label": "Actions dropdown"
+        },
+        {
+          "kind": "select",
+          "label": "Create removal order"
+        },
+        {
+          "kind": "select",
+          "label": "Liquidations / Dispatch-to address / Dispose"
+        },
+        {
+          "kind": "button",
+          "label": "Review"
+        }
+      ]
+    },
+    "voice_of_customer_ncx": {
+      "id": "voice_of_customer_ncx",
+      "title": "Voice of the Customer (NCX) Defect Audit",
+      "url_key": "voice_of_customer",
+      "verified_at": "2027-01-01",
+      "steps": [
+        {
+          "kind": "link",
+          "label": "Voice of the Customer",
+          "url_key": "voice_of_customer"
+        },
+        {
+          "kind": "copy",
+          "field": "Search title, ASIN",
+          "token": "asin_or_sku"
+        },
+        {
+          "kind": "button",
+          "label": "Search"
+        },
+        {
+          "kind": "button",
+          "label": "See details"
+        }
+      ]
+    }
+  },
+  "signed_at": "2026-12-31T18:04:11Z",
+  "signing_pubkey": "PjpFIQmXKcx7CAkjHXhed5CV7YsJ3n20z2IFZ10vBBY=",
+  "signing_alg": "Ed25519",
+  "signature": "kMTSaAWAXlzfjzM04kuR0t5uiirvqnRW/FEoIy0/t/sYLI2H8EjyMcP5n/wCoYIC3SgEA0TukgbOr6WXr34KAA=="
+}

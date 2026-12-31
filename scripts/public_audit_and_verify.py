@@ -382,6 +382,46 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as exc:
             violations.append(f"feeds/seller_fyi.json: Could not parse/verify ({exc})")
 
+    flows_path = REPO_ROOT / "feeds" / "seller_central_flows.json"
+    if not flows_path.is_file():
+        violations.append("Missing required signed feed file: feeds/seller_central_flows.json")
+    else:
+        sys.path.insert(0, str(REPO_ROOT / "scripts"))
+        import build_signed_seller_fyi as _fyi_mod
+
+        try:
+            flows_obj = json.loads(flows_path.read_text(encoding="utf-8"))
+            ok_fl, msg_fl = _fyi_mod.verify_seller_fyi_feed(
+                flows_obj, expected_pubkey_b64=OFFICIAL_SELLER_FYI_PUBKEY_B64
+            )
+            if not ok_fl:
+                violations.append(f"feeds/seller_central_flows.json: {msg_fl}")
+            else:
+                urls_map = flows_obj.get("urls") or {}
+                bad_paths = []
+                for uk, uv in urls_map.items():
+                    ps = str(uv or "").strip()
+                    low_p = ps.lower()
+                    if (
+                        not ps.startswith("/")
+                        or ps.startswith("//")
+                        or "\\" in ps
+                        or "@" in ps
+                        or ".." in low_p
+                        or "%2e" in low_p
+                        or low_p.startswith(("/sellercoupons", "/fba/fulfillmentinventory/removal"))
+                    ):
+                        bad_paths.append(f"{uk}={ps}")
+                if bad_paths or not urls_map or not isinstance(flows_obj.get("flows"), dict) or not flows_obj["flows"]:
+                    violations.append(f"feeds/seller_central_flows.json: Invalid or retired path(s): {bad_paths[:5]}")
+                else:
+                    print(
+                        f"[PUBLIC-CI] feeds/seller_central_flows.json: {msg_fl} · "
+                        f"{len(flows_obj['flows'])} verified flows (verified_at={flows_obj.get('verified_at')})."
+                    )
+        except Exception as exc:
+            violations.append(f"feeds/seller_central_flows.json: Could not parse/verify ({exc})")
+
     if not args.skip_releases:
         try:
             rel_issues = verify_github_releases(

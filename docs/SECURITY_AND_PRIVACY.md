@@ -17,7 +17,7 @@ Every outbound HTTPS/TLS connection the desktop application can make is listed b
 | `https://advertising-api.amazon.com`, `-eu.amazon.com`, `-fe.amazon.com` | Download Amazon Ads reports, run Zero-AWS AMC templates, and apply/revert explicitly human-approved PPC proposals | Only when Ads are connected and syncing or you click **Approve & Apply Live** / **Revert** |
 | Your configured BYOK LLM API (`api.openai.com`, `generativelanguage.googleapis.com`, `api.anthropic.com`, or local `127.0.0.1` Ollama/LM Studio) | Run AI Assistant chat turns & discover models | Only when you actively send a chat message or refresh models |
 | Your configured read-only Inbox mail server (IMAPS TLS `:993` or Microsoft Graph / Gmail OAuth2 PKCE) | Fetch Amazon-sender notices read-only (`BODY.PEEK[]` / `Mail.Read`) | Only if you explicitly connect an Inbox and click Sync (or scheduled refresh) |
-| `https://github.com/tre1d/amazon-seller-agent/releases/latest/download/*` & `https://raw.githubusercontent.com/tre1d/amazon-seller-agent/main/feeds/seller_fyi.json` | Check for Ed25519-signed app updates & Ed25519-signed **Amazon News** policy feed | Background update check & feed refresh (unmetered static CDN; zero store data sent) |
+| `https://github.com/tre1d/amazon-seller-agent/releases/latest/download/*` & `https://raw.githubusercontent.com/tre1d/amazon-seller-agent/main/feeds/{seller_fyi,seller_central_flows}.json` | Check for Ed25519-signed app updates, **Amazon News** policy feed, & zero-reinstall **Seller Central UI Flows** overlay | Background update check & feed refresh (unmetered static CDN; zero store data sent) |
 
 ### Strict Zero Buyer PII & August 2026 DPP Compliance
 - Amazon Restricted Data Token (RDT) and buyer-PII endpoints (customer names, street addresses, phone numbers, buyer emails) are explicitly excluded from automated harvesting and verified by automated CI tests.
@@ -76,7 +76,7 @@ Amazon Seller Agent **never** modifies live Amazon Advertising campaigns autonom
    dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEE2NjRGMEY0MzAxNjdBMjkKUldRcGVoWXc5UEJrcHVZWGpITjlWS0pkYlllRlBSdVpEZ09Nek9qY3pHOE11Q05MaHJkblJpKzAK
    ```
    Both the built-in Tauri updater and manual **Download & Verify (Ed25519)** button verify this signature before installing any update and refuse tampered or unsigned payloads. Automated CI in this repository also downloads `latest.json` and verifies the live binary signature on every release.
-2. **Signed Amazon News Feed Key (`feeds/seller_fyi.json`, raw 32-byte RFC 8032 Ed25519):**
+2. **Signed Feed Key (`feeds/seller_fyi.json` & `feeds/seller_central_flows.json`, raw 32-byte RFC 8032 Ed25519):**
    ```text
    PjpFIQmXKcx7CAkjHXhed5CV7YsJ3n20z2IFZ10vBBY=
    ```
