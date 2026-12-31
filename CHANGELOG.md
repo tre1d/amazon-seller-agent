@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [3.0.5] — 2027-01-01
+
+### Schematic Seller Central Click Paths, Inline Copy Chips & Live URL Fixes
+- Schematic Step-Chip Flows Across Manual Workflows: Replaced long prose filing instructions with scannable tag-and-chevron step chains (WorkflowStepRail) featuring distinct pills for Seller Central links, option selectors, action buttons, measurement units, and 1-click Copy buttons with inline Copied confirmation.
+- Cubiscan Dispute Drawer Upgraded for Live Seller Central Wizard: Added structured baseline Suggested Length, Width, Height, Weight, and Seller Central unit selectors (FT/IN/CM and KG/LB) to Cubiscan packets so Step 1 (FC Re-Measurement with Dimensions or Weights toggle) and Step 2 (Fee Reimbursement without re-measurement) provide exact 1-click copyable values matching Amazon's multi-step Weights and Dimensions wizard, with the free-text brief available in a collapsible reference panel.
+- Inline Filing Guides for Open FBA Claims & Clawbacks: Added expandable How to File step-chip rails on Open Claims and disputable Special Financial Events covering 60-day FC Lost/Damaged claims, 45-to-120-day Refund-Without-Return claims (with a direct Defect and Reimbursement Portal shortcut), and Reimbursement Re-Evaluation disputes.
+- Fixed Dead Seller Central 404 Links & Updated Guided Action Tasks: Replaced dead Seller Central links (/sellercoupons and /fba/fulfillmentinventory/removal) with live /manage/promotions, /manage/fba-inventory, /amazonsell/manage-products, and /help/center destinations across Action Queue guided tasks, Fees & Claims, and Seller Central shortcuts, backed by a central versioned seller_central_flows.json registry.
+
+---
+
 ## [3.0.4] — 2026-12-31
 
 ### Streamlined Navigation, Consolidated Screens & Reduced Visual Clutter
