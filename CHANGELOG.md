@@ -6,6 +6,17 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [3.0.3] — 2026-12-31
+
+### Plain-English Nomenclature, Streamlined Menus, Alert Badge Sync & Responsive Controls
+- Instant Warning Dismissal & Sidebar Badge Sync: Dismissing any alert on Overview, Payout Forecast, Monitor, or Store Notifications now immediately refreshes Overview and sidebar warning counts, scopes alert counts accurately to the selected marketplace, flags uncertain live Ads actions in red, and removes completed Guided Tasks from pending counts.
+- Responsive Controls & Double-Click Protection Across All Views: Upgraded Check Database Health, Optimize Storage, and 50+ async actions, sync controls, and exports across the app with per-button busy states, inline progress spinners, clear completion summaries, and double-click protection so every action gives immediate visible feedback.
+- Plain-English Nomenclature Throughout the App: Simplified technical terms across Settings, Accounting, Data & Sync, Assistant, and Monitor into everyday language (such as Synced Amazon History, Keep All History Locally, Cost & Profit Tracking, Syncable Reports, Safety Limits, and Activity Log), keeping policy and technical notes inside info tooltips.
+- Simplified Sub-Tabs & Cleaner Navigation Hierarchy: Preserved the flat, always-visible 2-level sidebar while streamlining Advertising from 9 tabs to 5, Fees & Claims from 6 tabs to 4, and Data & Sync into 5 core tabs plus an Advanced menu, consolidating Compliance Archive uploads into Inbox, removing redundant desktop chat buttons, and removing noisy static count pills from sidebar links.
+- Database Maintenance, Backup Restore & Backend Hardening: Fixed silent backend errors when toggling Cost & Profit Tracking or logging backup history, expanded database integrity checks across all five local databases with free-space verification and sync-conflict guards for Optimize Storage, hardened live backup restores with safe ingestion pause and reload, restarted background sync scheduling after storage folder moves or resets, and fixed Monitor Summary health findings and Amazon News Deprecations filtering.
+
+---
+
 ## [3.0.2] — 2026-12-31
 
 ### Silent Post-Upgrade Migration Retry & Direct Fee Jump / Exception Sub-Tab Routing
