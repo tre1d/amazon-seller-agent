@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [3.1.1] — 2027-01-01
+
+### Case Submission Tracking, Actionable Listings & Health & Sidebar Polish
+- Fixed Cubiscan Case ID Persistence, Validation & Edit/Cancel Flow: Pinned an always-visible Active Tracked Case card at the top of the Cubiscan Dispute Drawer with clickable Seller Central case links, required valid numeric Case IDs to prevent accidental blank duplicate submissions, preserved typed inputs on errors, and added inline Edit Case ID, Mark Resolved, Reopen, and Cancel controls that accurately restore monthly quota and 60-day cooldown counts.
+- Immediate Pending-Alert Clearance & Zero-Login Case Tracking: Logging a Seller Central Case ID on either a Cubiscan fee jump or an Open FBA Claim now immediately clears the item from pending warning counts across Overview, Monitor, Fees & Claims, and proactive alerts, moves it into a dedicated Tracking filter with clickable View Case links, and automatically monitors verified Inbox Amazon replies and SP-API reimbursement payouts (Awaiting Reply, SLA Overdue, Promised but Not Paid, and Resolved).
+- Actionable Listings & Health Across All Five Sub-Tabs: Added a zero-token Priority Suggested Actions deck at the top of Listings & Health plus concrete per-row Suggested Action guidance and 1-click Stage Action, Audit, Check Claims, and Seller Central controls across Featured Offer & Traffic, Return Defects, Brand Analytics SQP, Listing Guard & Search Quality, and Account Health & Hijackers (including direct Listing Restriction approval links).
+- Exception-Only Sidebar Badges & Bundled Flow Sync: Removed the idle green indicator dots on Accounting and Settings -> Safety Limits so sidebar indicators stay strictly exception-only, and synced the latest Seller Central Weights and Dimensions wizard steps (schema 1.1.2) into the bundled desktop binary.
+
+---
+
 ## [3.1.0] — 2027-01-01
 
 ### Zero-Reinstall Signed Seller Central UI Flows & Live Drift Refinements
