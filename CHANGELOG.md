@@ -6,6 +6,17 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [3.0.4] — 2026-12-31
+
+### Streamlined Navigation, Consolidated Screens & Reduced Visual Clutter
+- Flatter Zero-Scroll Sidebar & Menu Realignment: Rebuilt the left navigation into a 22-row, always-visible 2-level menu with zero expand/collapse arrows and no vertical scrolling at 1400x900 or 1280x800, promoted Actions, Assistant, and Activity Log to standalone top-level destinations, moved Safety Limits under Settings, placed Amazon News at the bottom of the menu, and synchronized the desktop system tray menu order.
+- Retired Redundant Monitor Summary & Deduplicated Overview: Removed the duplicate Monitor Summary hub and upgraded Overview with 1-line clickable top-exception badges across all five store domains, an on-demand Store Health Check drawer, an explicit Latest Complete Day Morning Pulse header, non-duplicated chart footer comparisons, and automatic payout-alert deduplication.
+- Dedicated Actions, Outcomes, Activity Log & Assistant Workspaces: Split the overloaded Assistant hub into focused top-level Actions (Action Queue and Outcomes & ROI with in-drawer 1-click Revert Live), standalone Assistant chat with direct Store Playbook access, and a dedicated System Activity Log with direct links to 7-day and 14-day live impact tracking.
+- Tighter Settings & Contextual Safety Limits: Consolidated Settings into five clear sections (Connections, Safety Limits, General, Storage, Updates), organized Connections into Amazon & AI, Marketplaces, and Context & MCP tabs with compact credential slots, isolated unsaved Safety Limits edits from background refreshes, and added contextual Back links when jumping to Safety Limits from Actions or Advertising.
+- Cleaner Monitor, Inbox, Accounting & Data Sync Screens: Moved Profitability tabs to the top and embedded Revenue Mix and Daily Trend into the P&L card, collapsed Advertising controls to two rows with clickable target links, hid redundant Fees & Claims summary cards in the Fee Simulator, made the 13-week Inventory cash-flow chart expandable on demand, linked Brand Analytics SQP and Compliance Archive cleanly between Listings, Advertising, and Inbox, added top-level Product Costs and Monthly Expenses tabs plus the global date-range bar on Accounting, and unified Sync Scope and Schedule inside the Data & Sync drawer.
+
+---
+
 ## [3.0.3] — 2026-12-31
 
 ### Plain-English Nomenclature, Streamlined Menus, Alert Badge Sync & Responsive Controls
