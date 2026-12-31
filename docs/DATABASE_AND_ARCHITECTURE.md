@@ -1,6 +1,6 @@
 # Open 5-Database Architecture & SQL Reference
 
-Amazon Seller Agent separates raw downloaded Amazon data from derived Calculated Metrics, private accounting costs, operational state, and quarantined Seller Inbox mail across **five isolated local SQLite WAL databases**.
+Amazon Seller Agent separates raw downloaded Amazon data from **Derived Metrics**, private product costs & monthly expenses, operational state, and quarantined Seller Inbox mail across **five isolated local SQLite WAL databases**.
 
 Default storage folders (decoupled from application install directories for reinstall/uninstall immunity, configurable in **Settings → Storage**):
 - **Windows:** `%LOCALAPPDATA%\AmazonSellerAgentData\data\` *(upgrades from pre-v3.0.0 installs automatically migrate existing databases, vault, backups, and compliance files on first launch)*
@@ -9,16 +9,16 @@ Default storage folders (decoupled from application install directories for rein
 | # | Database File | Layer | Ownership & Mutability | Safe for External BI Tools? |
 |---|---|---|---|---|
 | 1 | `warehouse.sqlite3` | **Raw Amazon Truth (Bronze)** | 100% immutable data downloaded verbatim from Amazon SP-API & Ads API across 168 pullable endpoints (`232` cataloged surfaces), plus local pure-Amazon audit snapshots (`fact_inventory_eom_snapshot`, `listing_revision_history` — zero private COGS stored). Never altered by metric formula changes. | **Yes** — open read-only (`?mode=ro`) |
-| 2 | `analytics.sqlite3` | **Calculated Metrics (Gold)** | **18 governed semantic objects** (17 tables + 1 compatibility `VIEW`, `formula_version 2026.26.0`), rebuilt deterministically offline in milliseconds (`0` Amazon API calls) via atomic shadow-table swaps. | **Yes** — open read-only (`?mode=ro`) |
-| 3 | `internal_accounting.sqlite3` | **Private Finance (Module 2)** | Effective-dated SKU landed COGS (factory, freight, duty, 3PL, optional EXW IDR cost), supplier lead times / MOQs / payment terms (`Deposit % / BOL %`), and monthly off-Amazon OpEx. | **Yes (local owner)** — blocked on MCP by default |
-| 4 | `agent_state.sqlite3` | **Operational Control Plane** | Preferences, Sync Plans, queue history, Store Notifications, Action Queue proposals, Guardrails, Promo Windows, Golden Copy catalog baselines, Cubiscan dispute log, SAT PN15 PDF reconciliations, Audit Log, Amazon News cache, Chats, and Prompts. | Internal app state (read-only inspection supported) |
+| 2 | `analytics.sqlite3` | **Derived Metrics (Gold)** | **18 governed semantic objects** (17 tables + 1 compatibility `VIEW`, `formula_version 2026.26.0`), rebuilt deterministically offline in milliseconds (`0` Amazon API calls) via atomic shadow-table swaps. | **Yes** — open read-only (`?mode=ro`) |
+| 3 | `internal_accounting.sqlite3` | **Private Finance (Module 2)** | Effective-dated SKU Product Costs / landed COGS (factory, freight, duty, 3PL, optional EXW IDR cost), supplier lead times / MOQs / payment terms (`Deposit % / BOL %`), and Monthly Expenses (off-Amazon OpEx). | **Yes (local owner)** — blocked on MCP by default |
+| 4 | `agent_state.sqlite3` | **Operational Control Plane** | Preferences, Sync Plans, queue history, Store Notifications, Action Queue proposals, Safety Limits, Promo Calendar windows, Golden Copy catalog baselines, Cubiscan dispute log, SAT PN15 PDF reconciliations, Activity Log, Amazon News cache, Chats, and Prompts. | Internal app state (read-only inspection supported) |
 | 5 | `email_quarantine.sqlite3` | **Isolated Seller Inbox Quarantine** | Read-only synced Amazon emails (SPF/DKIM/DMARC verdicts, extracted Case/Order/Reimbursement facts, allowlisted Seller Central portal links, warehouse reconciliation status). Strictly blocked from AI SQL sandboxes to prevent indirect prompt injection. | Isolated security boundary (local owner only) |
 
 ---
 
-## Calculated Metrics Layer (`analytics.sqlite3` — 18 Objects)
+## Derived Metrics Layer (`analytics.sqlite3` — 18 Objects)
 
-Query **Calculated Metrics** tables first for consistent, reconciled metrics shared across the Monitoring Hub, Overview Cockpit, built-in AI Assistant, and Local MCP Server:
+Query **Derived Metrics** tables first for consistent, reconciled metrics shared across **Overview**, **Monitor**, **Actions**, the built-in **Assistant**, and the Local MCP Server:
 
 | # | Object | Kind | Domain | Grain | Purpose |
 |---|---|---|---|---|---|
@@ -41,7 +41,7 @@ Query **Calculated Metrics** tables first for consistent, reconciled metrics sha
 | 17 | `gold_amz_action_outcomes` | Table | `Amazon Data` | `audit_id × window_days (7, 14)` | Governed 7d & 14d post-action Ads impact audit (Washout Day 0 excluded, attribution maturity, promo/overlap/stockout confounders, 7-state verdict, rollback advisories) |
 | 18 | `gold_biz_action_outcomes` | Table | `Amazon + COGS` | `audit_id × window_days (7, 14)` | Joins post-action Ads impact outcomes with effective-dated break-even ACoS and COGS coverage to estimate incremental net contribution profit delta |
 
-> Every Calculated Metrics row carries a `formula_version` stamp (`2026.26.0`), and `_analytics_manifest` tracks the exact rebuild timestamp and duration. You can rebuild `analytics.sqlite3` offline at any time in **Data & Sync → Calculated Metrics → Recalculate Metrics (Offline)** (`0` Amazon API calls).
+> Every Derived Metrics row carries a `formula_version` stamp (`2026.26.0`), and `_analytics_manifest` tracks the exact rebuild timestamp and duration. You can rebuild `analytics.sqlite3` offline at any time in **Data & Sync → Metrics & SQL → Derived Metrics → Recalculate Metrics (Offline)** (`0` Amazon API calls).
 
 ---
 

@@ -21,7 +21,7 @@ Every outbound HTTPS/TLS connection the desktop application can make is listed b
 
 ### Strict Zero Buyer PII & August 2026 DPP Compliance
 - Amazon Restricted Data Token (RDT) and buyer-PII endpoints (customer names, street addresses, phone numbers, buyer emails) are explicitly excluded from automated harvesting and verified by automated CI tests.
-- **Settings → Storage** surfaces your OS full-disk encryption posture (**Windows BitLocker** / **macOS FileVault**), supports an automated **18-Month DPP Fact-Data Retention Policy** (auto-swept daily & at boot when enabled, auto-enabled for multi-seller Appstore OAuth), and retains structured security audit logs for 12–60 months with CSV export.
+- **Settings → Storage** surfaces your OS full-disk encryption posture (**Windows BitLocker** / **macOS FileVault**), supports choosing **Keep All History Locally** or automated **18-Month SP-API DPP** pruning (auto-swept daily & at boot when enabled, auto-enabled for multi-seller Appstore OAuth), and retains structured **Activity Log** records for 12–60 months (inspectable and exportable as CSV in **Activity Log**).
 
 ---
 
@@ -50,10 +50,10 @@ Every outbound HTTPS/TLS connection the desktop application can make is listed b
 ## 4. Guarded Live Amazon Ads Execution
 
 Amazon Seller Agent **never** modifies live Amazon Advertising campaigns autonomously:
-1. **Deterministic Guardrail Kernel:** Validates every bid edit, budget change, pause, keyword graduation, and negative exact/ASIN exclusion against your confirmed **Target ACoS %**, **Max CPC Bid**, **Max Daily Budget**, **Single-Step Bid Cap (`+15% / -35%`)**, **Minimum Zero-Order Click Floor**, **Protected Exact Terms**, **Own-Catalog ASIN Shield**, **Destination Campaign Delivery Gate**, optional **AUTO Bid Lock**, **FBA+AWD Stock Cover (`>= 14d`)**, and **Marketplace-Local Promo Window Blackouts**.
-2. **Atomic Execution Lock & Timeout Recovery (`EXECUTION_UNCERTAIN`):** Clicking **Approve & Apply Live** acquires an atomic SQLite `EXECUTING` lock so double-clicks cannot double-fire. If a network timeout occurs mid-request after bytes leave the socket, the proposal transitions to **`EXECUTION_UNCERTAIN`** (blocking blind retries until you check Seller Central and reconcile via **Applied Live / Not Applied / Dismiss** inside **Assistant → Actions**).
+1. **Deterministic Safety Limits Kernel (`Settings → Safety Limits`):** Validates every bid edit, budget change, pause, keyword graduation, and negative exact/ASIN exclusion against your confirmed **Target ACoS %**, **Max CPC Bid**, **Max Daily Budget**, **Single-Step Bid Cap (`+15% / -35%`)**, **Minimum Zero-Order Click Floor**, **Protected Exact Terms**, **Own-Catalog ASIN Shield**, **Destination Campaign Delivery Gate**, optional **AUTO Bid Lock**, **FBA+AWD Stock Cover (`>= 14d`)**, and **Marketplace-Local Promo Calendar Blackouts**.
+2. **Atomic Execution Lock & Timeout Recovery (`EXECUTION_UNCERTAIN`):** Clicking **Approve & Apply Live** acquires an atomic SQLite `EXECUTING` lock so double-clicks cannot double-fire. If a network timeout occurs mid-request after bytes leave the socket, the proposal transitions to **`EXECUTION_UNCERTAIN`** (blocking blind retries until you check Seller Central and reconcile via **Applied Live / Not Applied / Dismiss** inside **Actions**).
 3. **72-Hour Expiry, Ads v3 207 Partial-Error Rejection & Numeric Read-Back Verification:** Proposals older than 72 hours (or with malformed timestamps) fail closed; HTTP `207` partial errors are rejected cleanly; live state and exact target bids/budgets are read back after every `PUT` and `Revert`.
-4. **Full Decision-Lineage Audit Log:** Records every pre-change snapshot, live API response, revert, reconciliation, Calculated Metrics rebuild, guardrail/COGS/OpEx/Golden Copy edit, and MCP tool invocation.
+4. **Full Decision-Lineage Activity Log (`Activity Log`):** Records every pre-change snapshot, live API response, revert, reconciliation, Derived Metrics rebuild, Safety Limits/COGS/OpEx/Golden Copy edit, and MCP tool invocation.
 
 ---
 

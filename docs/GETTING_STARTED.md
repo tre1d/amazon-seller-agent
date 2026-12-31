@@ -21,7 +21,7 @@ This guide walks you from a fresh Windows or macOS installation to a fully synce
 ### Automatic Updates, Native Notifications & System Tray
 - Amazon Seller Agent checks for signed updates on startup and every 30 minutes using unmetered GitHub Releases CDN manifests (zero GitHub account or API rate-limit errors).
 - Native OS desktop toast notifications alert you to new `CRITICAL` / `HIGH` store alerts (including projected **Negative Payout / Credit-Card Charge Risks** from Payout Visor) and signed updates even when minimized to the System Tray (configurable in **Settings → Display**).
-- Click the System Tray icon to jump directly to **Overview**, **Monitor**, **Fees & Claims**, **Assistant**, **Inbox**, **Amazon News**, **Accounting**, **Data & Sync**, or **Settings**, or press **`Ctrl+K`** (Windows) / **`Cmd+K`** (macOS) anywhere in the app.
+- Click the System Tray icon to jump directly to **Overview**, **Monitor**, **Fees & Claims**, **Actions**, **Assistant**, **Inbox**, **Accounting**, **Data & Sync**, **Settings**, **Activity Log**, or **Amazon News**, or press **`Ctrl+K`** (Windows) / **`Cmd+K`** (macOS) anywhere in the app.
 
 ---
 
@@ -32,21 +32,21 @@ Credentials are encrypted locally using **Windows DPAPI** (on Windows) or **macO
 ### Sign in with Amazon (1-Click OAuth) — Coming Soon
 > A reserved card is visible (currently disabled) in **Settings → Connections** while Amazon Selling Partner Appstore approval is pending. Once approved, sellers will be able to authorize Seller Central and Amazon Ads in one click with zero developer keys.
 
-### Available Today: Self-Authorized Seller Central (SP-API)
+### Available Today: Direct Seller Central API Keys (SP-API)
 One SP-API credential covers an entire Amazon API region:
 - **NA (North America):** US, CA, MX, BR
 - **EU (Europe & MENA):** UK, DE, FR, IT, ES, NL, SE, PL, BE, IE, TR, AE, SA, EG, IN, ZA
 - **FE (Far East):** JP, AU, SG
 
-**How to obtain your self-authorized SP-API keys in Seller Central:**
+**How to obtain your private Seller Central SP-API keys:**
 1. Open **Seller Central → Partner Network → Develop Apps** (Solution Provider Portal / Developer Central) and create a private **Self-Authorized SP-API** app with read roles for Sales, Inventory, Finance & Accounting, Reports, Brand Analytics, and Product Listing (do **not** enable Buyer PII / RDT roles — Amazon Seller Agent intentionally excludes buyer PII).
 2. Copy your **LWA Client ID** (`amzn1.application-oa2-client...`) and **LWA Client Secret** (`amzn1.oa2-cs.v1...`), then click **Authorize** to generate your **Refresh Token** (`Atzr|...`).
-3. In Amazon Seller Agent, open **Settings → Connections**, click **+ Add Connection**, select **Seller Central (SP-API)** + your region (`NA`, `EU`, or `FE`), paste the three fields, and save.
-4. Click **Verify** (or open **Settings → Marketplaces → Verify & Discover Stores**) to discover active country storefronts and capabilities (FBA, AWD, NARF, Brand Registry, etc.).
+3. In Amazon Seller Agent, open **Settings → Connections → Amazon & AI**, click **+ Add Connection**, select **Seller Central (SP-API)** + your region (`NA`, `EU`, or `FE`), paste the three fields, and save.
+4. Click **Verify** (or open **Settings → Connections → Marketplaces → Verify & Discover Stores**) to discover active country storefronts and capabilities (FBA, AWD, NARF, Brand Registry, etc.).
 
 ### Amazon Advertising API (Optional)
 1. Register or use your existing Login with Amazon (LWA) Advertising API client authorized for `advertising::campaign_management`.
-2. Under **Settings → Connections**, click **+ Add Connection**, select **Amazon Advertising API (Global)**, paste your Ads LWA Client ID, Client Secret, and Refresh Token, and click **Verify**.
+2. Under **Settings → Connections → Amazon & AI**, click **+ Add Connection**, select **Amazon Advertising API (Global)**, paste your Ads LWA Client ID, Client Secret, and Refresh Token, and click **Verify**.
 3. One Ads credential automatically discovers advertising profiles across all connected marketplaces and unlocks Zero-AWS `$0` Self-Serve AMC queries (if your account is provisioned for AMC).
 4. *Organic-only sellers* who do not run Amazon Ads can skip this step cleanly — Store Readiness recognizes organic-only stores without errors.
 
@@ -54,9 +54,9 @@ One SP-API credential covers an entire Amazon API region:
 
 ## 3. Configure Your Sync Plan & Download Store History
 
-1. Open **Data & Sync → Datasets**.
+1. Open **Data & Sync → Sync & Reports**.
 2. Choose your target storefront from the top-bar scope picker (or select a regional/global rollup to view combined analytics).
-3. Click **Edit Sync Plan** to choose **All Supported Endpoints (`168` Pullable Datasets)**, **Core Essentials (`14` Key Tables)**, or a custom selection, plus your lookback horizon and automatic daily refresh cadence. Your choice is remembered permanently — no repeated manual clicks required.
+3. Click **Sync Plan & Schedule** to choose **All Supported Endpoints (`168` Syncable Reports)**, **Core Essentials (`14` Key Tables)**, or a custom selection, plus your lookback horizon and automatic daily refresh cadence (`Schedule & Cadence` tab). Your choice is remembered permanently — no repeated manual clicks required.
 4. Click **Sync Now**. Historical downloads always pull **oldest expiring dates first** to secure data before Amazon's rolling cutoff moves.
 5. Minimize to the System Tray while syncing. Pause, Resume, Cancel, and Retry Failed work cleanly across restarts and app updates.
 
@@ -69,11 +69,11 @@ One SP-API credential covers an entire Amazon API region:
 
 ---
 
-## 4. Confirm Your PPC Guardrails & Promo Windows
+## 4. Confirm Your Safety Limits & Promo Calendar
 
-Before approving any live Sponsored Products bid, budget, pause, or negative keyword/ASIN change:
-1. Open **Assistant → Guardrails**.
-2. Configure and save your per-marketplace safety limits:
+Before approving any live Sponsored Products bid, budget, pause, or negative keyword/ASIN change in **Actions**:
+1. Open **Settings → Safety Limits** (or click the **Safety Limits** chip directly inside **Actions** or **Monitor → Advertising**).
+2. Configure and save your per-marketplace **Spend & Execution Limits**:
    - **Target ACoS %**
    - **Max CPC Bid** (in native marketplace currency)
    - **Max Daily Budget** (in native marketplace currency)
@@ -81,17 +81,17 @@ Before approving any live Sponsored Products bid, budget, pause, or negative key
    - **Protected Exact Terms** (normalized exact-match terms blocked from negative targeting or pauses)
    - **Graduation Min Destination Clicks** & **Lock AUTO campaign bid edits** (enabled by default in `v3.0.0`)
    - *(Optional)* **Max Effective CPC Ceiling** (caps stacked Consumer/B2B/Video bid multipliers in addition to base Max CPC)
-3. Save your limits so the deterministic guardrail kernel unlocks live execution for human-approved proposals (own-catalog ASINs are always hard-blocked from negative targeting).
-4. *(Optional)* Add **Promo Windows** (Prime Day, BFCM, Tentpole events) evaluated in your marketplace's local timezone so automated bleeder cuts pause during elevated conversion periods.
+3. Save your limits so the deterministic guardrail kernel unlocks live execution for human-approved proposals in **Actions** (own-catalog ASINs are always hard-blocked from negative targeting).
+4. *(Optional)* Switch to the **Promo Calendar** tab inside **Settings → Safety Limits** to add Promo Windows (Prime Day, BFCM, Tentpole events) evaluated in your marketplace's local timezone so automated bleeder cuts pause during elevated conversion periods.
 
 ---
 
-## 5. Optional: Add Private Landed COGS, Suppliers & Monthly OpEx
+## 5. Optional: Add Private Product Costs, Suppliers & Monthly Expenses
 
 Pure Amazon metrics (`Amazon Data`) work immediately with zero accounting setup. To unlock **True Net Profit (Post-COGS)**, **Break-Even ACoS %**, **13-Week Cash-Flow & ROWC %**, and lead-time-aware reorder alerts (`Amazon + COGS`):
-1. Open **Accounting → Landed COGS** and click **Export SKU Template (.csv)**.
+1. Open **Accounting → Product Costs** and click **Export SKU Template (.csv)**.
 2. Fill in effective-dated factory/FOB, inbound freight, duty/tariff, 3PL/prep, and optional EXW IDR unit costs (in USD or foreign factory currency like CNY/EUR — automatically FX-converted) and click **Import CSV**.
-3. Add **Monthly OpEx** overhead in **Accounting → Monthly OpEx**.
+3. Add **Monthly Expenses** overhead in **Accounting → Monthly Expenses**.
 4. Configure per-SKU **Supplier Lead Times, MOQs, Case Packs, Destination (`FBA`/`AWD`), and Payment Terms (`Deposit % / BOL %`)** directly from **Monitor → Inventory** (click any SKU's supplier drawer).
 
 All private accounting data lives strictly inside `internal_accounting.sqlite3`, keeping `warehouse.sqlite3` 100% pure Amazon API truth.
@@ -100,9 +100,9 @@ All private accounting data lives strictly inside `internal_accounting.sqlite3`,
 
 ## 6. Optional: Connect Your Seller Inbox & Enable Session Lock
 
-- **Read-Only Seller Inbox (`Inbox`):** Connect a receive-only IMAPS TLS (`:993`) mailbox or OAuth2 PKCE (Microsoft Graph / Gmail) — or simply drag and drop saved Amazon `.eml` emails and SAT Decree 810 PDFs — to verify SPF/DKIM/DMARC sender authenticity, track expiring download links (`Xd left`), and reconcile promised reimbursements against your warehouse.
-- **Session Lock & Passphrase Fallback (`Settings → Display`):** Configure an **Inactivity Session Lock** (e.g., 15 or 30 minutes) and optionally set a **Local Unlock Passphrase / PIN** (scrypt-hashed in your OS vault with a 10-attempt, 30-minute lockout). While locked, local API routes and Local MCP fail closed with **HTTP `423 Locked`** until unlocked via **Windows Hello**, **macOS Touch ID / Password**, or your local passphrase.
-- **18-Month DPP Retention & Disk Posture (`Settings → Storage`):** Verify BitLocker / FileVault disk encryption posture and choose between Self-Authorized Owner Indefinite Archive or automated 18-Month SP-API DPP compliance pruning.
+- **Read-Only Seller Inbox (`Inbox`):** Connect a receive-only IMAPS TLS (`:993`) mailbox or OAuth2 PKCE (Microsoft Graph / Gmail) — or simply drag and drop saved Amazon `.eml` emails and SAT Decree 810 PDFs inside **Inbox → Verified Mail** or **Inbox → Compliance Archive** — to verify SPF/DKIM/DMARC sender authenticity, track expiring download links (`Xd left`), and reconcile promised reimbursements against your warehouse.
+- **Session Lock & Passphrase Fallback (`Settings → Display`):** Configure an **Inactivity Session Lock** (e.g., 15 or 30 minutes), choose your **Dismissed Alerts & Actions Snooze** duration (default `72h`), and optionally set a **Local Unlock Passphrase / PIN** (scrypt-hashed in your OS vault with a 10-attempt, 30-minute lockout). While locked, local API routes and Local MCP fail closed with **HTTP `423 Locked`** until unlocked via **Windows Hello**, **macOS Touch ID / Password**, or your local passphrase.
+- **Synced Amazon History Retention & Disk Posture (`Settings → Storage`):** Verify BitLocker / FileVault disk encryption posture, inspect **Activity Log** retention (with a direct link to **Activity Log**), and choose between **Keep All History Locally** or automated **18-Month SP-API DPP** pruning.
 
 ---
 
