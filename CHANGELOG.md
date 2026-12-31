@@ -6,6 +6,17 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [3.1.4] — 2027-01-01
+
+### Responsive EOM Inventory Charts, Cross-Screen Figure Coherence & Variation Quality Separation
+- Responsive EOM Inventory Chart & Zero-Clip Snapshot Table: Upgraded the Monthly Ending Physical Inventory chart with full-width ResizeObserver layout, stacked FBA + AWD bars with an explicit AWD tracking start divider and FBA + AWD / FBA Only toggle, true null-gap handling for pre-tracking months, click-to-select historical snapshot bars, pixel-spaced bar X-axis labels, and a 7-column zero-clip snapshot table with accurate 35-column accountant CSV labels.
+- Cross-Screen Valuation, Deduplication & Coverage Parity: Standardized inventory cost valuation across Overview, Accounting, Stock Runway, and EOM Snapshots on deduplicated physical on-hand units without double-subtracting AWD-to-FBA in-transit overlap, reconciled At-Risk counts strictly to Critical plus Low Cover, fixed COGS unit-coverage denominators on refunded orders, resolved storage utilization backfill date ordering, and fixed 13-week cash-flow signed net proceeds and dual-axis cumulative chart scaling.
+- Variation Quality Watch vs. Section 3 Policy Guard: Separated sibling damaged-return and conversion divergence into a calm Variation Family Quality Watch with Collateral Review Risk guidance and explicit n/N return-share counts, reserving Amazon Section 3 Policy Warnings exclusively for genuine sibling review-count or star-rating splits.
+- Broken Tier-1 Field Fixes, Payout Math & Zero-Overflow Responsive Tables: Fixed reserved breakdown, recommended removal, Amazon restock benchmark, and Customer Feedback AI topic field bindings, aligned Next Payout Forecast inflow pool arithmetic and Reserve display, normalized negative-zero currency formatting, eliminated right-edge table overflow and clipped action buttons across 1400x900 and 1000x820 viewports, and hardened headless E2E CI timing checks.
+- Store Readiness, Restock Planner & Screen Clarity Polish: Excluded overstocked SKUs without lead times from missing-lead-time PO prompts, fixed Catalog & Health live-only timeline bar scaling, made Overview chart summary stats follow the selected metric, deduplicated guided task external shortcuts, and clarified Pre-COGS, Paid & Special Events, and Amazon News unread priority indicators.
+
+---
+
 ## [3.1.3] — 2027-01-01
 
 ### Zero-Clipping Tables, Compact Open Claims Spacing & Direct Removal Order Flow
