@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-30T13:17:03Z",
+  "generated_at": "2026-12-31T13:36:01Z",
   "sources_polled": [
     "curated_seller_policy",
     "sp_api_changelog",
@@ -8,8 +8,84 @@
     "sp_api_models"
   ],
   "source_errors": {},
-  "items_count": 50,
+  "items_count": 59,
   "items": [
+    {
+      "item_id": "ads_api_changelog-437d4768d0e4",
+      "published_at": "2026-12-31",
+      "effective_date": "2026-12-31",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Amazon Ads Query now in closed beta",
+      "summary": "Amazon Ads Query is now available on the Amazon Ads API v1 in closed beta. Run privacy-safe SQL queries against Amazon Ads data, against your account's data or in a clean room, authorized against an advertising account or manager account. To learn more, see the Amazon Ads Query overview (https://advertising.amazon.com…",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#amazon-ads-query-now-in-closed-beta"
+    },
+    {
+      "item_id": "ads_api_changelog-dab3e528c2da",
+      "published_at": "2026-12-31",
+      "effective_date": "2026-12-31",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Amazon Ads Clean Room now in closed beta",
+      "summary": "Amazon Ads Clean Room is now available on the Amazon Ads API v1 in closed beta. Create and manage clean rooms that hold a default query scope of advertising accounts for privacy-safe SQL queries, authorized against an advertising account or manager account. To learn more, see the Amazon Ads Clean Rooms overview (https…",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#amazon-ads-clean-room-now-in-closed-beta"
+    },
+    {
+      "item_id": "sp_api_changelog-7a8027e5fd09",
+      "published_at": "2026-12-30",
+      "effective_date": "2026-12-30",
+      "source": "sp_api_changelog",
+      "source_label": "SP-API Changelog",
+      "category": "api_change",
+      "severity": "INFO",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "Login with Amazon Token Endpoint Requires TLS 1.2 or Later Starting January 15, 2027",
+      "summary": "Starting January 15, 2027, the Login with Amazon (LWA) token endpoint will no longer accept connections that use TLS 1.0 or TLS 1.1. After this date, requests to exchange or refresh access tokens over these older protocols will fail, and your application will not be able to call the Selling Partner ...",
+      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
+      "url": "https://developer-docs.amazon.com/sp-api/changelog/login-with-amazon-token-endpoint-requires-tls-12-or-later-starting-january-15-2027"
+    },
+    {
+      "item_id": "ads_api_changelog-846b9e4277a8",
+      "published_at": "2026-12-30",
+      "effective_date": "2026-12-30",
+      "source": "ads_api_changelog",
+      "source_label": "Amazon Ads API",
+      "category": "ads_change",
+      "severity": "MEDIUM",
+      "regions": [
+        "ALL"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Audiences API now returns audience configurations on reads",
+      "summary": "Amazon Ads API v1 QueryAudience and RetrieveAudience now return the audienceConfiguration that defines an audience, for every audience type except dataset, on audiences the advertiser has permission to edit. The legacy audience APIs did not return an audience's configuration. To learn more, see Get started with Audien…",
+      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#audiences-api-now-returns-audience-configurations-on-reads"
+    },
     {
       "item_id": "ads_api_changelog-e0f72398eeeb",
       "published_at": "2026-12-29",
@@ -335,63 +411,6 @@
       "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#amc-custom-models-api-v1-now-in-open-beta"
     },
     {
-      "item_id": "ads_api_changelog-1d4861f2da24",
-      "published_at": "2026-12-18",
-      "effective_date": "2026-12-18",
-      "source": "ads_api_changelog",
-      "source_label": "Amazon Ads API",
-      "category": "ads_change",
-      "severity": "MEDIUM",
-      "regions": [
-        "ALL"
-      ],
-      "capabilities": [
-        "ADS"
-      ],
-      "title": "Product readiness and product segment recommendations now available in the Recommendations API",
-      "summary": "The Recommendations API now returns two new recommendation types. PRODUCT_READINESS identifies ASINs that are ready to advertise but are not advertised yet. PRODUCT_SEGMENT identifies ASINs showing a shopper-behavior signal, such as increasing category demand or lower sales than similar products. Use POST /adsApi/v1/q…",
-      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
-      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#product-readiness-and-product-segment-recommendations-now-available-in-the-recommendations-api"
-    },
-    {
-      "item_id": "ads_api_changelog-129124f5a17e",
-      "published_at": "2026-12-18",
-      "effective_date": "2026-12-18",
-      "source": "ads_api_changelog",
-      "source_label": "Amazon Ads API",
-      "category": "ads_change",
-      "severity": "MEDIUM",
-      "regions": [
-        "ALL"
-      ],
-      "capabilities": [
-        "ADS"
-      ],
-      "title": "Use v1 APIs for conversion definitions, mobile app registrations, ad tags, and identity deletion",
-      "summary": "Nine v1 API operations in open beta help developers move their DVA conversion definition, mobile app registration, ad tag, and data deletion integrations to the Amazon Ads API v1.",
-      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
-      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#use-v1-apis-for-conversion-definitions-mobile-app-registrations-ad-tags-and-identity-deletion"
-    },
-    {
-      "item_id": "ads_api_changelog-922fe51623ce",
-      "published_at": "2026-12-18",
-      "effective_date": "2026-12-18",
-      "source": "ads_api_changelog",
-      "source_label": "Amazon Ads API",
-      "category": "ads_change",
-      "severity": "MEDIUM",
-      "regions": [
-        "ALL"
-      ],
-      "capabilities": [
-        "ADS"
-      ],
-      "title": "Campaign conversion configurations now in open beta in Amazon Ads API v1",
-      "summary": "DVA advertisers can now query and update the conversion definitions a campaign tracks and optimizes toward, with their optimization settings, in the Amazon Ads API v1. The endpoints are in open beta and replace the DVA order conversion definition association endpoints, which remain available.",
-      "action_hint": "Review Advertising & PPC sync tables if this release introduces new campaign metrics or version changes.",
-      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/index#campaign-conversion-configurations-now-in-open-beta-in-amazon-ads-api-v1"
-    },
-    {
       "item_id": "sp_api_changelog-b88e2402b962",
       "published_at": "2026-12-16",
       "effective_date": "2026-12-16",
@@ -430,6 +449,27 @@
       "url": "https://github.com/amzn/selling-partner-api-models/commit/10eac466f123c27de317e8a60c206f631ac779a6"
     },
     {
+      "item_id": "curated-ads-v3-ams-v1-sunset-2027-06-30",
+      "published_at": "2026-12-15",
+      "effective_date": "2027-06-30",
+      "source": "seller_policy_curated",
+      "source_label": "Amazon Ads Governance",
+      "category": "api_deprecation",
+      "severity": "HIGH",
+      "regions": [
+        "NA",
+        "EU",
+        "FE"
+      ],
+      "capabilities": [
+        "ADS"
+      ],
+      "title": "Amazon Ads Legacy Reporting API v3 & Marketing Stream v1 Shutoff (Jun 30, 2027)",
+      "summary": "Amazon Ads permanently retires Legacy Reporting API v3 and Amazon Marketing Stream v1 on June 30, 2027 in favor of Unified Ads Reporting v1 (/adsApi/v1/*) and Marketing Stream v2.",
+      "action_hint": "Amazon Seller Agent v3.0.0 defaults to Unified Ads Reporting v1 for Sponsored Products & Sponsored Brands (24-month lookback) — keep your app updated.",
+      "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/ads-api"
+    },
+    {
       "item_id": "sp_api_models-488fc71fd362",
       "published_at": "2026-12-14",
       "effective_date": "2026-12-14",
@@ -447,25 +487,6 @@
       "summary": "Add ListingsItemSubmissionStatusChangedNotification Schema",
       "action_hint": "New or updated Amazon data surface — run Sync in Data & Sync after app updates map new fields.",
       "url": "https://github.com/amzn/selling-partner-api-models/commit/a97a1435fe240506938e064c99e3171567bb93c1"
-    },
-    {
-      "item_id": "sp_api_models-1b60498a153d",
-      "published_at": "2026-12-14",
-      "effective_date": "2026-12-14",
-      "source": "sp_api_models",
-      "source_label": "SP-API Schema Models",
-      "category": "api_change",
-      "severity": "INFO",
-      "regions": [
-        "ALL"
-      ],
-      "capabilities": [
-        "ALL"
-      ],
-      "title": "Revert Listings changes",
-      "summary": "Revert Listings changes",
-      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
-      "url": "https://github.com/amzn/selling-partner-api-models/commit/b1837c200ab5c85248052b0194f0b0690aae3e74"
     },
     {
       "item_id": "sp_api_models-901dc863698e",
@@ -544,6 +565,85 @@
       "url": "https://github.com/amzn/selling-partner-api-models/commit/380bf752dd6ad244f8a21876e0a1fd47790f88e1"
     },
     {
+      "item_id": "curated-us-fba-fee-update-2027-01-15",
+      "published_at": "2026-11-18",
+      "effective_date": "2027-01-15",
+      "source": "seller_policy_curated",
+      "source_label": "Amazon Fee Schedule",
+      "category": "policy_fee",
+      "severity": "HIGH",
+      "regions": [
+        "NA"
+      ],
+      "capabilities": [
+        "FBA"
+      ],
+      "title": "US 2027 FBA Annual Fulfillment Fee Update (+$0.19/unit avg) & 6 New Oversize Tiers",
+      "summary": "Effective Jan 15, 2027 (immediately as Q4 Peak ends), US FBA fulfillment fees increase ~$0.19/unit on average (+$0.40 Small Standard $10-$50; +$0.47 to +$0.70 Standard >$50), 5 categories exit <$10 Low-Price FBA, 6 new Oversize tiers replace Extra-Large/Overmax, and AWD Smart Storage 10% discount applies (>=70% ARR).",
+      "action_hint": "Scheduled Jan 15 rate-card increases with unchanged FC dimensions are automatically separated from Cubiscan disputes.",
+      "url": "https://sellercentral.amazon.com/manage/profit-analytics",
+      "fee_calendar_meta": {
+        "fee_family": "FBA_FULFILLMENT",
+        "effective_date": "2027-01-15",
+        "end_date": "",
+        "affected_tiers": "ALL_US_STANDARD_BULKY_OVERSIZE",
+        "delta_summary": "+$0.19/unit avg US 2027 FBA fulfillment fee update + 6 Oversize tiers"
+      }
+    },
+    {
+      "item_id": "curated-fba-awd-storage-overhaul-2027-02-01",
+      "published_at": "2026-11-18",
+      "effective_date": "2027-02-01",
+      "source": "seller_policy_curated",
+      "source_label": "Amazon Fee Schedule",
+      "category": "policy_fee",
+      "severity": "HIGH",
+      "regions": [
+        "NA"
+      ],
+      "capabilities": [
+        "FBA",
+        "AWD"
+      ],
+      "title": "Feb 1, 2027 Dual FBA & AWD Overhaul: AWD Commitment Billing, 3.5% AWD Transport & FBA Storage Consolidation",
+      "summary": "Effective Feb 1, 2027: (1) AWD storage reservations become commitment-based (billed regardless of utilization) with $1.55/box processing, $1.58/cu ft transport, and a 3.5% fuel & logistics surcharge; (2) FBA eliminates Storage Utilization Surcharge, merges standalone AIS into unified age-based monthly storage, and revises Low-Inventory-Level Fee to 4w-before + 4w-after demand rules including Oversize.",
+      "action_hint": "Review Payout Visor and AWD reservation commitments ahead of Feb 1 billing changes.",
+      "url": "https://sellercentral.amazon.com/fba-inventory/gim/inventory-list",
+      "fee_calendar_meta": {
+        "fee_family": "STORAGE_OVERHAUL",
+        "effective_date": "2027-02-01",
+        "end_date": "",
+        "affected_tiers": "US_FBA_AND_AWD_STORAGE",
+        "delta_summary": "AWD commitment billing + 3.5% transport; FBA SUS removed & AIS consolidated"
+      }
+    },
+    {
+      "item_id": "curated-awd-aged-surcharge-2027-03-01",
+      "published_at": "2026-11-18",
+      "effective_date": "2027-03-01",
+      "source": "seller_policy_curated",
+      "source_label": "Amazon AWD Policy",
+      "category": "policy_fee",
+      "severity": "HIGH",
+      "regions": [
+        "NA"
+      ],
+      "capabilities": [
+        "AWD"
+      ],
+      "title": "AWD Aged Inventory Surcharge (>365d = 2.5x Base Rate) Starts Mar 1, 2027",
+      "summary": "Effective Mar 1, 2027, AWD inventory stored over 365 days incurs a 2.5x base monthly storage surcharge (waived for SKUs qualifying for Smart Storage Rate via >=70% auto-replenishment). Free AWD disposal runs through Feb 28, 2027; Aging (271-365d) and Aged (>365d) filters are live in Manage Storage Inventory.",
+      "action_hint": "Audit AWD Aging (271-365d) stock and submit removals or replenishment before Feb 28, 2027.",
+      "url": "https://sellercentral.amazon.com/fba-inventory/gim/inventory-list",
+      "fee_calendar_meta": {
+        "fee_family": "AWD_AGED_SURCHARGE",
+        "effective_date": "2027-03-01",
+        "end_date": "",
+        "affected_tiers": "AWD_GT_365D",
+        "delta_summary": "2.5x AWD aged storage surcharge (>365d); free disposal ends Feb 28"
+      }
+    },
+    {
       "item_id": "sp_api_changelog-3f1cd662b9dd",
       "published_at": "2026-11-18",
       "effective_date": "2026-11-18",
@@ -580,6 +680,33 @@
       "summary": "release:SPAPI-November-2026-Release",
       "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
       "url": "https://github.com/amzn/selling-partner-api-models/commit/9047916fede443a856e4802a68b322d7eada89ef"
+    },
+    {
+      "item_id": "curated-awd-hard-capacity-2027-01-07",
+      "published_at": "2026-11-15",
+      "effective_date": "2027-01-07",
+      "source": "seller_policy_curated",
+      "source_label": "Amazon AWD Policy",
+      "category": "policy_fee",
+      "severity": "HIGH",
+      "regions": [
+        "NA"
+      ],
+      "capabilities": [
+        "AWD",
+        "FBA"
+      ],
+      "title": "US AWD Storage Reservation & 2-Pool Capacity Hard Enforcement (Jan 7, 2027)",
+      "summary": "Starting Jan 7, 2027, AWD enforces hard inbound capacity limits across two non-interchangeable pools: AWD Standard Facilities and AWD Palletizable Facilities. Open inbound shipments count against pool caps and block new shipment creation once allocated cubic feet are reached.",
+      "action_hint": "Verify both AWD capacity pools in Capacity Manager before scheduling Q1 2027 upstream shipments.",
+      "url": "https://sellercentral.amazon.com/inventory-storage/storage-request/limit-increase",
+      "fee_calendar_meta": {
+        "fee_family": "AWD_CAPACITY",
+        "effective_date": "2027-01-07",
+        "end_date": "",
+        "affected_tiers": "AWD_STANDARD_AND_PALLETIZABLE",
+        "delta_summary": "Hard 2-pool AWD capacity enforcement (Standard vs Palletizable)"
+      }
     },
     {
       "item_id": "sp_api_models-42fcb52f6ba0",
@@ -791,63 +918,6 @@
       "url": "https://github.com/amzn/selling-partner-api-models/commit/7dcc8e9616e51d637f2065452b357655b623f880"
     },
     {
-      "item_id": "sp_api_changelog-94e9d02832f7",
-      "published_at": "2026-10-14",
-      "effective_date": "2026-10-14",
-      "source": "sp_api_changelog",
-      "source_label": "SP-API Changelog",
-      "category": "api_change",
-      "severity": "INFO",
-      "regions": [
-        "ALL"
-      ],
-      "capabilities": [
-        "ALL"
-      ],
-      "title": "SP-API Updates: October Updates to Listing Attribute Usage and Enumeration Values, and a New Notifications API Order Change Type Value",
-      "summary": "This week's SP-API updates include the October updates to listing attribute usage and enumeration values, and a new Notifications API order change type value. October updates to Listing attribute usage and enumeration values Effective October 26,2026, Amazon will update the attribute usage and enume...",
-      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
-      "url": "https://developer-docs.amazon.com/sp-api/changelog/sp-api-updates-october-updates-to-listing-attribute-usage-and-enumeration-values-and-a-new-notifications-api-order-change-type-value"
-    },
-    {
-      "item_id": "sp_api_models-d24eed7ad967",
-      "published_at": "2026-10-14",
-      "effective_date": "2026-10-14",
-      "source": "sp_api_models",
-      "source_label": "SP-API Schema Models",
-      "category": "api_change",
-      "severity": "INFO",
-      "regions": [
-        "ALL"
-      ],
-      "capabilities": [
-        "ALL"
-      ],
-      "title": "Merge branch 'main' of https://github.com/amzn/selling-partner-api-mo…",
-      "summary": "Merge branch 'main' of https://github.com/amzn/selling-partner-api-models",
-      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
-      "url": "https://github.com/amzn/selling-partner-api-models/commit/46e5c56ff98c7a6404744a99d228c140558ddfc1"
-    },
-    {
-      "item_id": "sp_api_models-9c790ad4de86",
-      "published_at": "2026-10-14",
-      "effective_date": "2026-10-14",
-      "source": "sp_api_models",
-      "source_label": "SP-API Schema Models",
-      "category": "api_change",
-      "severity": "INFO",
-      "regions": [
-        "ALL"
-      ],
-      "capabilities": [
-        "ALL"
-      ],
-      "title": "bug fix",
-      "summary": "bug fix",
-      "action_hint": "Official Amazon API changelog update — informational unless you build custom integrations.",
-      "url": "https://github.com/amzn/selling-partner-api-models/commit/04a19ab9db708c215a152c1c1aabd93e1f3b9eb2"
-    },
-    {
       "item_id": "sp_api_models-8c0995e25c95",
       "published_at": "2026-10-13",
       "effective_date": "2026-10-13",
@@ -867,6 +937,74 @@
       "url": "https://github.com/amzn/selling-partner-api-models/commit/bad4c9b6ad6a88fc57d9aa98760901d8c8c47179"
     },
     {
+      "item_id": "curated-sp-orders-v0-sunset-2027-03-27",
+      "published_at": "2026-10-01",
+      "effective_date": "2027-03-27",
+      "source": "seller_policy_curated",
+      "source_label": "SP-API Governance",
+      "category": "api_deprecation",
+      "severity": "HIGH",
+      "regions": [
+        "NA",
+        "EU",
+        "FE"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "SP-API Orders API v0 Hard Removal (Mar 27, 2027) — Migrate to Orders v2026-01-01",
+      "summary": "Amazon removes legacy SP-API Orders v0 operations on Mar 27, 2027. Amazon Seller Agent uses Orders API v2026-01-01 across order ingestion and MFN capability discovery.",
+      "action_hint": "No manual action needed — ensure you stay on Amazon Seller Agent v2.58.0 or newer.",
+      "url": "https://developer-docs.amazon.com/sp-api/changelog"
+    },
+    {
+      "item_id": "curated-sp-finances-v0-sunset-2027-08-27",
+      "published_at": "2026-10-01",
+      "effective_date": "2027-08-27",
+      "source": "seller_policy_curated",
+      "source_label": "SP-API Governance",
+      "category": "api_deprecation",
+      "severity": "MEDIUM",
+      "regions": [
+        "NA",
+        "EU",
+        "FE"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "SP-API Finances API v0 Event Operations Removal (Aug 27, 2027)",
+      "summary": "Legacy SP-API Finances v0 event endpoints sunset Aug 27, 2027 in favor of Finances v2024-06-19 (transactions, balances, and summary).",
+      "action_hint": "Keep sp_finance_event_line and sp_finances_balances_v2024 enabled in your Sync Plan.",
+      "url": "https://developer-docs.amazon.com/sp-api/changelog"
+    },
+    {
+      "item_id": "curated-us-ca-q4-peak-2026-10-15",
+      "published_at": "2026-09-01",
+      "effective_date": "2026-10-15",
+      "source": "seller_policy_curated",
+      "source_label": "Amazon Fee Schedule",
+      "category": "policy_fee",
+      "severity": "MEDIUM",
+      "regions": [
+        "NA"
+      ],
+      "capabilities": [
+        "FBA"
+      ],
+      "title": "US & Canada Q4 Holiday Peak Fulfillment & Monthly Storage Surcharges (Oct 15 – Jan 14)",
+      "summary": "Seasonal Q4 peak FBA fulfillment surcharges apply Oct 15 through Jan 14 (+$0.20–$0.35 Standard, +$1.00–$2.80 Bulky/XL), and Oct–Dec FBA monthly base storage rises ~3x ($0.78 to $2.40/cu ft Standard).",
+      "action_hint": "Peak surcharges are automatically subtracted from Cubiscan claims so only genuine overcharges are disputed.",
+      "url": "https://sellercentral.amazon.com/help/hub/reference/external/GABBX6GZPA8MSZGW",
+      "fee_calendar_meta": {
+        "fee_family": "PEAK",
+        "effective_date": "2026-10-15",
+        "end_date": "2027-01-14",
+        "affected_tiers": "ALL_NA_FBA_AND_STORAGE",
+        "delta_summary": "Seasonal Q4 peak FBA fulfillment & ~3x Oct–Dec storage rates"
+      }
+    },
+    {
       "item_id": "curated-sp-api-dpp-2026",
       "published_at": "2026-08-01",
       "effective_date": "2026-08-01",
@@ -884,7 +1022,7 @@
       ],
       "title": "SP-API Data Protection & Retention Policy: Restricted Buyer PII & Local Purge",
       "summary": "Amazon SP-API restricts buyer PII behind Restricted Data Tokens (RDT) and enforces strict retention limits. Amazon Seller Agent intentionally skips buyer-PII RDT tables and provides 1-click Disconnect & Purge in Settings.",
-      "action_hint": "Use Settings -> Storage to review your local DPAPI vault or purge all local data anytime.",
+      "action_hint": "Use Settings › Storage to review your local DPAPI vault or purge all local data anytime.",
       "url": "https://developer-docs.amazon.com/sp-api/docs/data-protection-policy"
     },
     {
@@ -904,8 +1042,60 @@
       ],
       "title": "Featured Offer (Buy Box) Eligibility Overhaul: Monitor Competing Sellers Directly",
       "summary": "Amazon replaced legacy seller-level Featured Offer eligibility gates with continuous offer-level competitiveness scoring. Page-view-weighted dips below 100% can stem from international views, price suppression, or a competing 3P offer.",
-      "action_hint": "Enable Exclusive Brand / Hijacker Watch in Monitor -> Listings & Health if your SKUs are brand-exclusive.",
+      "action_hint": "Enable Exclusive Brand / Hijacker Watch in Monitor › Listings & Health if your SKUs are brand-exclusive.",
       "url": "https://sell.amazon.com/learn/buy-box"
+    },
+    {
+      "item_id": "curated-us-ca-fuel-surcharge-2026-04-17",
+      "published_at": "2026-03-20",
+      "effective_date": "2026-04-17",
+      "source": "seller_policy_curated",
+      "source_label": "Amazon Fee Schedule",
+      "category": "policy_fee",
+      "severity": "HIGH",
+      "regions": [
+        "NA"
+      ],
+      "capabilities": [
+        "FBA"
+      ],
+      "title": "US & Canada 3.5% Fuel and Logistics Surcharge on FBA Fulfillment Fees",
+      "summary": "Effective Apr 17, 2026, Amazon applied a 3.5% fuel and logistics surcharge across US and Canada FBA fulfillment fees (reflected in billed fulfillment fees and Fee Preview).",
+      "action_hint": "Check Monitor › Fees & Claims › Fee & Rate History to separate the 3.5% general surcharge from SKU Cubiscan jumps.",
+      "url": "https://sellercentral.amazon.com/help/hub/reference/external/GABBX6GZPA8MSZGW",
+      "fee_calendar_meta": {
+        "fee_family": "SURCHARGE",
+        "effective_date": "2026-04-17",
+        "end_date": "",
+        "affected_tiers": "ALL_NA_FBA",
+        "delta_summary": "+3.5% NA FBA fuel & logistics surcharge"
+      }
+    },
+    {
+      "item_id": "curated-eu-dst-update-2026-03-01",
+      "published_at": "2026-02-01",
+      "effective_date": "2026-03-01",
+      "source": "seller_policy_curated",
+      "source_label": "Amazon Fee Schedule",
+      "category": "policy_fee",
+      "severity": "MEDIUM",
+      "regions": [
+        "EU"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "Europe Digital Services Tax (DST) Fee Alignment (FR, IT, ES, UK)",
+      "summary": "Effective Mar 1, 2026, Amazon aligned Digital Services Fee rates on Selling on Amazon and FBA fees for non-established sellers across FR, IT, ES, and UK marketplaces.",
+      "action_hint": "Review EU SKU fee deltas starting March 2026 in Fee & Rate History.",
+      "url": "https://sellercentral-europe.amazon.com/help/hub/reference/external/G200336920",
+      "fee_calendar_meta": {
+        "fee_family": "SURCHARGE",
+        "effective_date": "2026-03-01",
+        "end_date": "",
+        "affected_tiers": "EU_NON_ESTABLISHED",
+        "delta_summary": "EU Digital Services Tax (DST) surcharge alignment"
+      }
     },
     {
       "item_id": "curated-fba-cubiscan-90d-fee-audit",
@@ -925,8 +1115,60 @@
       ],
       "title": "FBA Fulfillment Fee Cubiscan Re-Measurements Never Auto-Reimburse (90-Day Limit)",
       "summary": "When an FC scanner re-measures a carton into a higher size/weight tier, Amazon updates your per-unit fee automatically without notification. Fee overcharge reimbursement requests require a re-measurement case within 90 days of the charge.",
-      "action_hint": "Review Monitor -> Fees & Claims -> FBA Fee & Cubiscan Drift after every monthly sync.",
+      "action_hint": "Review Monitor › Fees & Claims › FBA Fee & Cubiscan Drift after every monthly sync.",
       "url": "https://sellercentral.amazon.com/help/hub/reference/external/G201112670"
+    },
+    {
+      "item_id": "curated-eu-referral-fba-cuts-2025-12-15",
+      "published_at": "2025-11-25",
+      "effective_date": "2025-12-15",
+      "source": "seller_policy_curated",
+      "source_label": "Amazon Fee Schedule",
+      "category": "policy_fee",
+      "severity": "HIGH",
+      "regions": [
+        "EU"
+      ],
+      "capabilities": [
+        "ALL"
+      ],
+      "title": "Europe & UK 2026 Referral Fee & Parcel FBA Fee Reductions (Effective Dec 2025 – Feb 2026)",
+      "summary": "Amazon reduced EU/UK referral fees for low-price Clothing (8% to 5% <=€15/£15; 15% to 10% <=€20/£20), Home (15% to 8% <=€20/£20), and Grocery/Pet (5% <=€10/£10), lowered parcel FBA fees (~€0.32/£0.26 avg), and extended Low-Price FBA up to €20/£20.",
+      "action_hint": "Verify your EU/UK SKU referral % and FBA fees updated in Monitor › Fees & Claims › Fee & Rate History.",
+      "url": "https://sellercentral-europe.amazon.com/help/hub/reference/external/G200336920",
+      "fee_calendar_meta": {
+        "fee_family": "REFERRAL",
+        "effective_date": "2025-12-15",
+        "end_date": "2026-02-01",
+        "affected_tiers": "EU_LOW_PRICE_AND_PARCELS",
+        "delta_summary": "EU/UK referral fee cuts (5–10%) & parcel FBA reductions"
+      }
+    },
+    {
+      "item_id": "curated-us-fba-fee-update-2026-01-15",
+      "published_at": "2025-11-18",
+      "effective_date": "2026-01-15",
+      "source": "seller_policy_curated",
+      "source_label": "Amazon Fee Schedule",
+      "category": "policy_fee",
+      "severity": "HIGH",
+      "regions": [
+        "NA"
+      ],
+      "capabilities": [
+        "FBA"
+      ],
+      "title": "US 2026 FBA Fulfillment Fee Update (+$0.08/unit avg) & Refined Size/Weight Tiers",
+      "summary": "Effective Jan 15, 2026, Amazon adjusted US FBA fulfillment fees upward by ~$0.08/unit on average while keeping baseline referral fees flat and keeping monthly storage seasonality (Oct–Dec peak ~3x Jan–Sep).",
+      "action_hint": "Compare pre- and post-Jan 15 single-unit FBA fees in Monitor › Fees & Claims › Fee & Rate History.",
+      "url": "https://sellercentral.amazon.com/help/hub/reference/external/GABBX6GZPA8MSZGW",
+      "fee_calendar_meta": {
+        "fee_family": "FBA_FULFILLMENT",
+        "effective_date": "2026-01-15",
+        "end_date": "",
+        "affected_tiers": "ALL_STANDARD_AND_BULKY",
+        "delta_summary": "+$0.08/unit avg US annual FBA fulfillment fee update"
+      }
     },
     {
       "item_id": "curated-china-sat-decree-810",
@@ -946,7 +1188,7 @@
       ],
       "title": "China SAT Decree No. 810: Quarterly Amazon Tax Report Links Expire in 7 Days",
       "summary": "Amazon files quarterly seller revenue/fee reports to Chinese tax authorities every Jan, Apr, Jul, and Oct using shipment-date CNY FX rates (which differ from bank payouts) and emails sellers a PDF download link that expires after 7 days. Not available via SP-API.",
-      "action_hint": "Archive each quarterly PDF or .eml immediately in Monitor -> Listings & Health -> Account Health & Compliance.",
+      "action_hint": "Archive each quarterly PDF or .eml immediately in Monitor › Listings & Health › Account Health & Compliance.",
       "url": "https://sellercentral.amazon.com/tax/consolidatedRegistrations"
     },
     {
@@ -967,11 +1209,11 @@
       ],
       "title": "FBA Reimbursements: 60-Day FC Claim Window & Manufacturing Sourcing-Cost Valuation",
       "summary": "Fulfillment-center lost/damaged manual claims must be filed within 60 days (Customer Returns: 60–120d; FBA Fee Overcharges: 90d). Pre-order FC losses are valued at manufacturing sourcing cost unless you submit your documented cost in Seller Central Inventory Defect & Reimbursement (IDR).",
-      "action_hint": "Keep Landed/Factory COGS updated in Accounting and check Monitor -> Fees & Claims weekly.",
+      "action_hint": "Keep Landed/Factory COGS updated in Accounting and check Monitor › Fees & Claims weekly.",
       "url": "https://sellercentral.amazon.com/help/hub/reference/external/G200213130"
     }
   ],
   "signing_pubkey": "PjpFIQmXKcx7CAkjHXhed5CV7YsJ3n20z2IFZ10vBBY=",
   "signing_alg": "Ed25519",
-  "signature": "hU6UNfGf+Gd4LUFJDwx7V0d6IDhKZguFVlEiztG15loyMyKsC0rinIzYoP6/wm5xXbpPt9WvjcG78R28N0RSCQ=="
+  "signature": "KpeU+zcSRtcdUtR1+8VNTxdHyZu26swAUNz1Up+IaK/UguZO/KGwyD19BXKwa5/YA+Y0Rl77fuOOv8EfQqgeAw=="
 }
