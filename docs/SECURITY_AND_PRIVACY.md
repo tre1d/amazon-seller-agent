@@ -35,7 +35,7 @@ Every outbound HTTPS/TLS connection the desktop application can make is listed b
   - Unlocking requires native OS verification (**WinRT `UserConsentVerifier` / Windows Hello** on Windows; **`LocalAuthentication` Touch ID / OS Password** on macOS) inside the Rust desktop shell (which holds a private per-boot **`X-Amz-Lock-Token`** never exposed to WebView JavaScript) **or** your optional **Local Unlock Passphrase / PIN** (salted `scrypt` digest in OS vault with a 10-attempt, 30-minute lockout).
   - Self-lockout guard prevents locking inside the desktop shell when neither OS biometrics nor a local passphrase is configured.
 - **1-Click Disconnect & Local Purge:** Cleanly erases local credentials, vault files, all 5 SQLite databases (`-wal`/`-shm`/`-journal`), and compliance uploads on request.
-- **OS-Vault-Encrypted Rolling 7-Day Local Backups:** Daily crash-safe SQLite backups (`backups/backup-YYYY-MM-DD.enc`) are encrypted with a dedicated 256-bit key stored inside your OS vault (Windows DPAPI / macOS Keychain), verified via HMAC-SHA256-CTR Encrypt-then-MAC + SHA-256 + `PRAGMA quick_check` before restore, and automatically protect against startup SQLite disk corruption.
+- **OS-Vault-Encrypted Rolling Daily & Pre-Upgrade Local Backups:** Daily crash-safe SQLite backups (`backups/backup-YYYY-MM-DD.enc`, retaining 7) and automatic **Pre-Upgrade** backups (`backups/pre-upgrade-v<from>-to-v<to>-*.enc`, retaining 3 independently) are encrypted with vectorized authenticated HMAC-SHA256-CTR Encrypt-then-MAC (`AMZKC1`) using a dedicated 256-bit key stored inside your OS vault (Windows DPAPI / macOS Keychain), fail closed with zero plaintext fallback, and are verified via MAC + SHA-256 + `PRAGMA quick_check` before restore or startup auto-recovery.
 
 ---
 
@@ -63,6 +63,7 @@ Amazon Seller Agent **never** modifies live Amazon Advertising campaigns autonom
 - **SQLite C-Authorizer Read-Only Sandbox:** AI Assistant and MCP SQL tools run inside a native C-level SQLite authorizer blocking writes, `ATTACH`, `PRAGMA`, extensions, and blocked table metadata leaks in `sqlite_master` / `PRAGMA table_list`.
 - **CSV Formula Neutralization:** Exported CSVs sanitize leading `=`, `+`, `-`, `@`, `\t`, and `\r` characters to prevent Excel formula injection.
 - **Zero Orphan Processes:** On Windows, the Rust shell binds the embedded Python backend to a Win32 **Kill-on-Close Job Object** and performs a graceful WAL-checkpoint shutdown across all 5 SQLite databases on exit.
+- **Presigned Redirect SSRF & Bounded Decompression:** Every Amazon report and AMC presigned download validates HTTPS hosts against strict official Amazon S3 / `amc-downloads.amazon.com` allowlists on both initial requests and HTTP `30x` redirects (blocking redirects to private/loopback/metadata IPs), enforces bounded streaming gzip decompression against decompression bombs, and hard-bans payment-initiation endpoints.
 - **Hardened Feed & XML Parsing:** `seller_fyi.json` enforces RFC 8032 Ed25519 with small-order torsion rejection, canonical base64 checks, strict official HTTPS host/path allowlists (blocking backslashes, userinfo `@`, non-443 ports, and dot-segment traversal), and XML `<!DOCTYPE`/`<!ENTITY` rejection.
 
 ---

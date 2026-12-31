@@ -9,7 +9,7 @@ This guide walks you from a fresh Windows or macOS installation to a fully synce
 ### Windows 10 / 11 (x64)
 1. Download the latest Windows installer (`Amazon.Seller.Agent_<version>_x64-setup.exe`) from the [Releases page](https://github.com/tre1d/amazon-seller-agent/releases/latest).
 2. Run the per-user installer — no administrator privileges are required. It installs into `%LOCALAPPDATA%\Amazon Seller Agent\` with a bundled isolated Python `3.13` runtime and installs Microsoft Edge WebView2 automatically if needed.
-3. Your 5 local SQLite databases are stored in `%LOCALAPPDATA%\Amazon Seller Agent\data\` (configurable in **Settings → Storage**) and survive in-place updates intact.
+3. Your 5 local SQLite databases, OS credential vault, and encrypted backups are stored in `%LOCALAPPDATA%\AmazonSellerAgentData\data\` (completely separate from the installer folder and configurable in **Settings → Storage**) so both in-place updates and full uninstall/reinstalls leave your data untouched. Upgrading in place from pre-`v3.0.0` installs automatically migrates existing data on first launch and creates a pre-upgrade encrypted backup.
 
 ### macOS (Apple Silicon `arm64` & Intel `x64`)
 1. Download the latest macOS release from the [Releases page](https://github.com/tre1d/amazon-seller-agent/releases/latest) and drag **Amazon Seller Agent** into `/Applications`.
@@ -56,7 +56,7 @@ One SP-API credential covers an entire Amazon API region:
 
 1. Open **Data & Sync → Datasets**.
 2. Choose your target storefront from the top-bar scope picker (or select a regional/global rollup to view combined analytics).
-3. Click **Edit Sync Plan** to choose **All Supported Endpoints (`165` Pullable Datasets)**, **Core Essentials (`14` Key Tables)**, or a custom selection, plus your lookback horizon and automatic daily refresh cadence. Your choice is remembered permanently — no repeated manual clicks required.
+3. Click **Edit Sync Plan** to choose **All Supported Endpoints (`168` Pullable Datasets)**, **Core Essentials (`14` Key Tables)**, or a custom selection, plus your lookback horizon and automatic daily refresh cadence. Your choice is remembered permanently — no repeated manual clicks required.
 4. Click **Sync Now**. Historical downloads always pull **oldest expiring dates first** to secure data before Amazon's rolling cutoff moves.
 5. Minimize to the System Tray while syncing. Pause, Resume, Cancel, and Retry Failed work cleanly across restarts and app updates.
 
@@ -79,7 +79,8 @@ Before approving any live Sponsored Products bid, budget, pause, or negative key
    - **Max Daily Budget** (in native marketplace currency)
    - **Min Clicks Before Negation** (minimum 5 clicks)
    - **Protected Exact Terms** (normalized exact-match terms blocked from negative targeting or pauses)
-   - **Graduation Min Destination Clicks** & optional **Lock AUTO campaign bid edits**
+   - **Graduation Min Destination Clicks** & **Lock AUTO campaign bid edits** (enabled by default in `v3.0.0`)
+   - *(Optional)* **Max Effective CPC Ceiling** (caps stacked Consumer/B2B/Video bid multipliers in addition to base Max CPC)
 3. Save your limits so the deterministic guardrail kernel unlocks live execution for human-approved proposals (own-catalog ASINs are always hard-blocked from negative targeting).
 4. *(Optional)* Add **Promo Windows** (Prime Day, BFCM, Tentpole events) evaluated in your marketplace's local timezone so automated bleeder cuts pause during elevated conversion periods.
 

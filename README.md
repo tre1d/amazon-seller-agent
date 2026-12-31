@@ -8,7 +8,7 @@
 
 **Free, private Windows & macOS desktop app for Amazon sellers — own 100% of your store data permanently on your own computer.**
 
-Amazon Seller Agent downloads all of your **Seller Central (SP-API)** and **Amazon Advertising** history across **23 global marketplaces** into an open 5-database local SQLite warehouse, audits true SKU net profit, 13-week working-capital cash flow, FBA reimbursement cliffs, and Cubiscan fee drift, reconciles verified Amazon Inbox notices, enforces deterministic safety guardrails on every PPC action, and lets you plug in your own BYOK AI assistant or external MCP agent — with **zero monthly SaaS subscription** and **zero cloud middleman**.
+Amazon Seller Agent downloads all of your **Seller Central (SP-API)** and **Amazon Advertising** history across **23 global marketplaces** into an open, uninstall-proof 5-database local SQLite warehouse, audits true SKU net profit, probabilistic inventory runway, 13-week working-capital cash flow, FBA reimbursement cliffs, and Cubiscan fee drift, reconciles verified Amazon Inbox notices, enforces deterministic PPC Optimizer v2 safety guardrails on every Ads action, and lets you plug in your own BYOK AI assistant or external stateless MCP agent — with **zero monthly SaaS subscription** and **zero cloud middleman**.
 
 ---
 
@@ -60,7 +60,7 @@ Nothing writes to Amazon automatically. Proposals from deterministic audits, the
 ## Core Capabilities
 
 ### 1. Download & Preserve All Available Store History Permanently
-Amazon APIs delete older Ads and Seller Central history after rolling lookback windows (60–95 days to 24 months). Amazon Seller Agent pulls **`165` pullable endpoints (`229+` cataloged surfaces across 15 categories)** automatically under your saved Sync Plan — pulling oldest expiring windows first — and stores raw records untouched forever on your disk:
+Amazon APIs delete older Ads and Seller Central history after rolling lookback windows (60–95 days to 24 months). Amazon Seller Agent pulls **`168` pullable endpoints (`232` cataloged surfaces across 15 categories, including Unified Ads Reporting v1)** automatically under your saved Sync Plan — pulling oldest expiring windows first — and stores raw records untouched forever in an uninstall-proof local folder (`%LOCALAPPDATA%\AmazonSellerAgentData\data\` on Windows; `~/Library/Application Support/Amazon Seller Agent/data/` on macOS) with automatic **Pre-Upgrade encrypted backups**:
 
 | Domain | Included Amazon Data |
 |---|---|
@@ -86,10 +86,10 @@ Amazon APIs delete older Ads and Seller Central history after rolling lookback w
 ### 3. Signed Amazon Policy & API Changelog Feed (`Amazon News`)
 Stay ahead of Amazon SP-API deprecations, Ads API releases, and fee/policy changes via a daily **Ed25519-signed CDN feed** (`feeds/seller_fyi.json`) filtered locally to your connected regions and store capabilities — with zero `api.github.com` rate limits and clean offline caching.
 
-### 4. Concurrent Multi-Chat BYOK AI Assistant + Opt-In Local MCP Server (`13` Tools)
+### 4. Concurrent Multi-Chat BYOK AI Assistant + Opt-In Stateless Local MCP Server (`18` Tools)
 - **Bring Your Own Key:** Use **OpenAI**, **Google Gemini**, **Anthropic Claude**, or **Local / OpenAI-Compatible** models (Ollama, LM Studio, vLLM) with a persistent **Chat List sidebar**, **true parallel background chats**, per-chat Stop buttons, SQL-verified interactive SVG charts, Turn Finder, and editable starter prompts.
-- **Connect External AI Agents (Opt-In Local MCP v2):** Connect Claude Desktop, Cursor, or custom agent harnesses over localhost HTTP (`127.0.0.1:3029/mcp`) or packaged Stdio — protected by a 256-bit OS-vaulted Bearer token, a default-OFF private COGS privacy gate (`mcp_expose_cogs`), fail-closed Session Lock enforcement, and zero direct Amazon write tools.
-- **Store Readiness Gate (`S0–S6`) & 5 Bundled Domain Skills:** Prevents both built-in and external agents from guessing when your store is unconnected, syncing, or missing domains.
+- **Connect External AI Agents (Opt-In Stateless Local MCP `2025-11-25` / `2026-07-28`):** Connect Claude Desktop, Cursor, Gemini CLI, or custom agent harnesses over localhost HTTP (`127.0.0.1:3029/mcp`) or packaged Stdio — protected by a 256-bit OS-vaulted Bearer token, a default-OFF private COGS privacy gate (`mcp_expose_cogs`), fail-closed Session Lock enforcement, and zero direct Amazon write tools.
+- **Store Readiness Gate (`S0–S6`) & 6 Bundled Domain Skills:** Prevents both built-in and external agents from guessing when your store is unconnected, syncing, or missing domains.
 
 ---
 
@@ -108,9 +108,9 @@ Stay ahead of Amazon SP-API deprecations, Ads API releases, and fee/policy chang
 flowchart LR
     AMZ["Amazon SP-API & Ads API\n(23 Marketplaces · NA / EU / FE)"] -->|Immutable Raw Sync| BRONZE["warehouse.sqlite3\n(Raw Amazon Truth\n+ 5 v1_* SQL Views)"]
     COGS["Optional Private Finance\nEffective-Dated COGS, Suppliers & OpEx"] -->|Read-Only Join| GOLD
-    BRONZE -->|Offline Deterministic Rebuild\n0 Amazon API Calls| GOLD["analytics.sqlite3\n(17 Calculated Metrics\n16 Tables + 1 Compat View)"]
+    BRONZE -->|Offline Deterministic Rebuild\n0 Amazon API Calls| GOLD["analytics.sqlite3\n(18 Calculated Metrics\n17 Tables + 1 Compat View)"]
     GOLD --> UI["Desktop UI · Monitoring Hub\n& Concurrent BYOK AI Assistant"]
-    GOLD --> MCP["Opt-In Local MCP Server v2\n(127.0.0.1 · Bearer Token · COGS & Lock Gates)"]
+    GOLD --> MCP["Opt-In Stateless Local MCP\n(127.0.0.1 · 18 Tools · COGS & Lock Gates)"]
     UI <--> STATE["agent_state.sqlite3\n(Preferences · Guardrails · Action Queue · Audit Log · Chats)"]
     COGS -.->|Isolated DB| ACCT["internal_accounting.sqlite3\n(Private COGS, Suppliers & Monthly OpEx)"]
     MAIL["Read-Only Seller Inbox\n(IMAPS / OAuth2 PKCE / .EML)"] -.->|Quarantined & Blocked from AI SQL| QUAR["email_quarantine.sqlite3\n(SPF/DKIM/DMARC Verified Mail & Reconciliation)"]
@@ -123,8 +123,8 @@ flowchart LR
 | Guide | What It Covers |
 |---|---|
 | **[Getting Started](docs/GETTING_STARTED.md)** | Installing on Windows or macOS, connecting SP-API & Ads API, configuring your Sync Plan, setting guardrails, attaching Landed COGS, and enabling Session Lock & Desktop Notifications. |
-| **[Database & Architecture](docs/DATABASE_AND_ARCHITECTURE.md)** | Complete reference for all 5 SQLite WAL databases, all 17 Calculated Metrics objects (`formula_version 2026.25.0`), the 5 `v1_*` public SQL views, encrypted rolling 7-day backups, and Python/DuckDB read-only examples. |
-| **[AI Assistant & Local MCP](docs/AI_ANALYST_AND_MCP.md)** | Concurrent BYOK multi-chat setup, 5 bundled Amazon domain skills, all 13 MCP tools, 9 resources, 8+ prompts, COGS privacy & lock gates, and exact packaged Windows/macOS Stdio & HTTP configs. |
+| **[Database & Architecture](docs/DATABASE_AND_ARCHITECTURE.md)** | Complete reference for all 5 SQLite WAL databases, all 18 Calculated Metrics objects (`formula_version 2026.26.0`), the 5 `v1_*` public SQL views, uninstall-proof Windows storage, encrypted daily + pre-upgrade backups, and Python/DuckDB read-only examples. |
+| **[AI Assistant & Local MCP](docs/AI_ANALYST_AND_MCP.md)** | Concurrent BYOK multi-chat setup, 6 bundled Amazon domain skills, all 18 MCP tools, saved report resources, 8+ prompts, COGS privacy & lock gates, and exact packaged Windows/macOS Stdio & HTTP configs. |
 | **[Security & Privacy](docs/SECURITY_AND_PRIVACY.md)** | Complete outbound network allowlist, DPAPI / macOS Keychain encryption, BitLocker / FileVault posture, fail-closed OS + scrypt passphrase `423 Locked` session lock, 18-month DPP retention, Email quarantine, and Ed25519 keys. |
 | **[Changelog](CHANGELOG.md)** | Release history and per-version improvements. |
 | **[Security Policy](SECURITY.md)** | Private Vulnerability Reporting and cryptographic verification keys. |

@@ -659,6 +659,24 @@ CURATED_SELLER_FYI_ITEMS: tuple[dict[str, Any], ...] = (
         "url": "https://developer-docs.amazon.com/sp-api/changelog",
     },
     {
+        "item_id": "curated-ads-v3-ams-v1-sunset-2027-06-30",
+        "published_at": "2026-12-15",
+        "effective_date": "2027-06-30",
+        "source": "seller_policy_curated",
+        "source_label": "Amazon Ads Governance",
+        "category": "api_deprecation",
+        "severity": "HIGH",
+        "regions": ["NA", "EU", "FE"],
+        "capabilities": ["ADS"],
+        "title": "Amazon Ads Legacy Reporting API v3 & Marketing Stream v1 Shutoff (Jun 30, 2027)",
+        "summary": (
+            "Amazon Ads permanently retires Legacy Reporting API v3 and Amazon Marketing Stream v1 on June 30, 2027 "
+            "in favor of Unified Ads Reporting v1 (/adsApi/v1/*) and Marketing Stream v2."
+        ),
+        "action_hint": "Amazon Seller Agent v3.0.0 defaults to Unified Ads Reporting v1 for Sponsored Products & Sponsored Brands (24-month lookback) — keep your app updated.",
+        "url": "https://advertising.amazon.com/API/docs/en-us/release-notes/ads-api",
+    },
+    {
         "item_id": "curated-sp-finances-v0-sunset-2027-08-27",
         "published_at": "2026-10-01",
         "effective_date": "2027-08-27",

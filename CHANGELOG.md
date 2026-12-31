@@ -6,6 +6,45 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [3.0.0] — 2026-12-31
+
+### Uninstall-Proof Storage, Pre-Upgrade Encrypted Backups, PPC Optimizer v2, 2027 Financial Parity & Probabilistic Forecasting
+- **Uninstall-Proof Windows Storage & Automatic In-Place Migration:** Decoupled packaged Windows storage from the NSIS install directory into `%LOCALAPPDATA%\AmazonSellerAgentData\data\`, with atomic first-boot migration (`sqlite3.backup()` WAL checkpoint + `PRAGMA quick_check` + SHA-256 verification of `vault/`, `backups/`, and `compliance_inbox/`) so future uninstalls or reinstalls never delete your local databases or vault. Packaged Windows `--mcp-stdio` resolves the exact same persistent directory, and macOS custom data folders in `agent_boot.json` are preserved without environment overrides.
+- **Instant Non-Blocking Boot & Automatic Pre-Upgrade Encrypted Backups:** Vectorized HMAC-SHA256-CTR Encrypt-then-MAC (`AMZKC1`) encryption enables fast automatic fail-closed encrypted backups (`pre-upgrade-v<from>-to-v<to>-*.enc`, retaining the latest 3 pre-upgrade snapshots separately from 7 daily backups) whenever an app upgrade runs, while `/api/health` responds immediately (`HTTP 200 migrating`) during background database migrations.
+- **PPC Optimizer v2 & Unified Amazon Ads API v1 Parity:**
+  - Upgraded bid optimization with **Empirical-Bayes RPC shrinkage**, **Gamma-Poisson CVR**, 7-day PPC attribution maturity (distinct from 14-day Ads backfill) plus a raw 0–7d emergency bleeder stop-loss, promo-window prior exclusion, and accurate per-context stacked Max CPC ceilings (Consumer, Amazon Business, and Video Spotlight — honoring `RULE_BASED_BIDDING` mutual exclusivity and excluding `budgetRules`).
+  - Added first-class manual Product Target optimization (`AUTO` campaigns locked by default, own-catalog ASIN protection), ASIN-level Buy Box % (`>= 80%`) + stock-cover gates on `SCALE_UP`, destination negative & paused ad-group guards on `HARVEST_UP`, and new safety-gated actions: **`ADD_NEGATIVE_PHRASE`** (2–4 words, `>= 60d` history, plural-aware zero-blast check across converting terms & active positive keywords, disabled on `ja-JP`), **`DISABLE_OFF_AMAZON_REACH`**, **`PAUSE_AD_EXTENSION` / `OPT_OUT_AUTO_VIDEO`**, and paired zero-sum **`UPDATE_CAMPAIGN_BUDGET`** reallocations.
+  - Added shared Ads write guardrails (modifiable-field allowlist, HTTP `207` index bounds validation, currency-aware zero-decimal JPY ceilings, and fail-closed `EXECUTION_UNCERTAIN` read-back verification) plus Unified Ads Reporting v1 (`/adsApi/v1/*`) readiness ahead of Amazon's June 30, 2027 Legacy v3 / Marketing Stream v1 retirement.
+- **2027 Financial Parity & Settlement Accuracy:** Eliminated double-counting across completed-month Close Bridges and cockpit settlement counts when combining Finances v0 groups with Settlement V2 reports, preserved same-day `Standard Orders` + `Invoiced Orders` payouts separately, drained multi-batch Finances transaction index backfills completely, handled HTTP `404`/`410 Gone` gracefully ahead of Finances v0 retirement, upgraded global `transfers_2024-06-01` pagination, extracted `PaymentsContext` account tails and `AmazonPayContext` store metadata on `DebtRecovery` events, and guarded brand-new Jan 1–2 stores against synthetic December EOM snapshots.
+- **Probabilistic Inventory Forecasting & Split Amazon vs. Business Runway (`formula_version 2026.26.0`):** Fixed sparse-day stockout velocity inflation and non-buyable active-demand OOS suppression; split pure-Amazon **`gold_inventory_runway`** (zero private supplier lead-time leakage when MCP COGS exposure is OFF) from private **`gold_biz_inventory_restock`** (probabilistic safety stock with Poisson variance floor and damped seasonality across Track A FBA transfers and Track B Factory POs); upgraded **`gold_asin_return_defects`** to 4 non-conflated VoC columns (`return_events`, `returned_units`, `refunded_units`, `financial_refund_dollars`); and added local FBA & AWD fulfillment-center lookup labels.
+- **Listing Defense, 7-Locale NFC Keyword Linter & Local Main-Image QA (`Monitor → Listings & Health`):** Replaced UTF-16 character counts with accurate UTF-8 byte counters (`500B` JP / `249B` NA+EU) and 7-locale NFC backend keyword linting (word-boundary promo checks so `"BPA-free"` is never misflagged as `"free"`), cached `< 30 KB` gzipped distilled SP-API Product Type schemas with checksum verification, joined real SKUs & sanitized official links on Listing Restrictions, and added a 100% local drag-and-drop `<canvas>` Main-Image QA checker (`RGB >= 250` white background, zoom resolution, aspect ratio, and frame fill).
+- **Security & MCP COGS-OFF Isolation:** Blocked HTTP `302` presigned redirect SSRF and bounded gzip decompression against zip/gzip bombs, hardened AMC presigned URL allowlists & identifier validation (strictly SP-only templates), banned unauthorized payment-initiation paths, and enforced strict COGS-OFF redaction across all 18 MCP tools, saved report resources, and `gold_biz_inventory_restock`.
+
+---
+
+## [2.59.1] — 2026-12-31
+
+### Pre-v2.59.0 Upgrade Stability & Resilient Native Updater Recovery
+- **Pre-v2.59.0 SQLite Index Order Fix:** Deferred creation of `transaction_status` and `financial_event_group_id` indexes until after idempotent `ALTER TABLE` migrations complete on legacy databases.
+- **Resilient Startup & Native Updater Recovery:** Decoupled in-app updates from local warehouse boot health checks so users can always inspect versions and trigger recovery updates cleanly even if the backend is initializing, and eliminated a transient `Accounting` boot-race JSON parse error.
+
+---
+
+## [2.59.0] — 2026-12-31
+
+### Stateless MCP (`2025-11-25` / `2026-07-28`), Unified Tool Registry, Data Kiosk 2025 & Saved Reports
+- **Unified Tool Registry & Stateless MCP Server (`18` Tools · `6` Skills):** Aligned built-in AI Assistant and Local MCP tools behind a single unbypassable `ToolExecContext` registry supporting stateless MCP `2025-11-25` / `2026-07-28`, progressive domain skills (`payout-close-and-accounting-bridge`), saved deterministic briefings (`amz-agent://reports/recent`), and `llms-install.md` / Claude & Gemini extension manifests.
+- **Expanded 2025–2026 Amazon Surfaces (`232` Cataloged Surfaces):** Added Brand Metrics, Data Kiosk 2025 schema support, Featured Offer Expected Price (FOEP), Subscribe & Save forecasting, and Completed-Month Close Bridge automation.
+
+---
+
+## [2.58.0] — 2026-12-30
+
+### Non-Blocking Upgrade Boot, SP-API Orders v2026-01-01 & 2027 Fee Schedule Awareness
+- **Orders API `v2026-01-01` & 2027 Fee Calendar:** Migrated order sync and MFN capability discovery ahead of Orders v0 retirement, added 2027 US FBA & AWD storage/aged-surcharge schedule awareness, restored AWD/Inbound/Ads Billing/EU Payout reads, and introduced non-blocking startup migration handling.
+
+---
+
 ## [2.57.0] — 2026-12-30
 
 ### Payout Visor, End-of-Month Inventory Snapshots, Listing Quality Audit & Seller Central Parity
