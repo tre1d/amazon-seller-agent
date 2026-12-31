@@ -6,6 +6,15 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [3.0.1] — 2026-12-31
+
+### Configurable 72h Dismissal Snooze, Uniform Release Notes Style & UI Race Fixes
+- **Snooze-Based Suggestion & Alert Dismissals (Default 72h):** Dismissed Action Queue suggestions and Store Notifications now snooze for a configurable duration (`dismissal_snooze_hours`, default `72` hours, adjustable from `0h` to `30d` in **Settings → Display**) instead of permanently hiding still-valid issues. Once the snooze elapses, valid suggestions preserve the previous dismissal in History and re-create a fresh revision with updated metrics (with `0h` snooze on expired-cleared cards), and snoozed Store Notifications automatically reopen with updated details.
+- **Uniform Release Notes Typography:** Standardized the in-app **Settings → Updates → Release Timeline** renderer and release publisher to one consistent style across all past and future releases (clean semibold lead-in labels with regular body text and zero raw asterisks or erratic bolding).
+- **UI Poll-Race & CI Reliability Fixes:** Guarded Guardrail Limits against stale-poll overwrites, prevented Cancel-after-Resume button click races in Data & Sync, and hardened GitHub Actions QA concurrency and workflow triggers.
+
+---
+
 ## [3.0.0] — 2026-12-31
 
 ### Uninstall-Proof Storage, Pre-Upgrade Encrypted Backups, PPC Optimizer v2, 2027 Financial Parity & Probabilistic Forecasting
