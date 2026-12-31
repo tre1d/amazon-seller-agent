@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.1",
+  "schema_version": "1.1.2",
   "verified_at": "2027-01-01",
   "verified_marketplace": "US",
   "migration_notices": {
@@ -91,11 +91,20 @@
         {
           "kind": "select",
           "label": "Amazon has incorrect certified dimensions and weights despite no change to my packaging",
-          "title": "Select reason (or pick 'Previous re measurement request returned wrong values' on a retry, or 'I have changed packaging of my item' if packaging actually changed)"
+          "title": "Select reason (or 'Previous re measurement request returned wrong values' on a retry, or 'I have changed packaging of my item' if packaging changed)"
+        },
+        {
+          "kind": "click",
+          "label": "Verify live dims & quota"
+        },
+        {
+          "kind": "button",
+          "label": "Continue",
+          "title": "Creates the re-measurement & reimbursement case automatically (Amazon emails decision within 3–10 days)"
         },
         {
           "kind": "local",
-          "label": "Log Step 1 Case ID below"
+          "label": "Log Case ID below"
         }
       ]
     },
@@ -158,11 +167,20 @@
         {
           "kind": "select",
           "label": "Amazon has incorrect certified dimensions and weights despite no change to my packaging",
-          "title": "Select reason (or pick 'Previous re measurement request returned wrong values' on a retry, or 'I have changed packaging of my item' if packaging actually changed)"
+          "title": "Select reason (or 'Previous re measurement request returned wrong values' on a retry, or 'I have changed packaging of my item' if packaging changed)"
+        },
+        {
+          "kind": "click",
+          "label": "Verify live dims & quota"
+        },
+        {
+          "kind": "button",
+          "label": "Continue",
+          "title": "Creates the re-measurement & reimbursement case automatically (Amazon emails decision within 3–10 days)"
         },
         {
           "kind": "local",
-          "label": "Log Step 1 Case ID below"
+          "label": "Log Case ID below"
         }
       ]
     },
@@ -503,8 +521,8 @@
       ]
     }
   },
-  "signed_at": "2026-12-31T18:24:11Z",
+  "signed_at": "2026-12-31T18:24:59Z",
   "signing_pubkey": "PjpFIQmXKcx7CAkjHXhed5CV7YsJ3n20z2IFZ10vBBY=",
   "signing_alg": "Ed25519",
-  "signature": "gSxVmP7qV8J1RBwsnVeuyoZUMtHDGMbYdbvuRmyGI+Auxy/RbMKE50h+g6+97V0cvsYC/HpekRSNj3OpKXkBBA=="
+  "signature": "9qQrt7RKre0q9FYWW71Ae5tYLYV/rc16PmiOZT7qZPoSZZPGYOLCbsNmt2BihkujxoL6fHLQAdKA4jyN417YAg=="
 }
