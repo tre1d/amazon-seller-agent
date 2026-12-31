@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.2",
+  "schema_version": "1.1.3",
   "verified_at": "2027-01-01",
   "verified_marketplace": "US",
   "migration_notices": {
@@ -12,6 +12,9 @@
     "manage_products": "/amazonsell/manage-products",
     "manage_promotions": "/manage/promotions",
     "manage_fba_inventory": "/manage/fba-inventory",
+    "removal_order_create": "/recoveryui/removal-order/create",
+    "removal_order_template": "/gp/basic-fulfillment/upload-removal-create.html",
+    "removal_order_report": "/gp/ssof/reports/search.html/?recordType=REMOVAL_ORDER_DETAIL",
     "manage_unfulfillable": "/myinventory/unfulfillable/index.html",
     "awd_storage": "/fba-inventory/gim/inventory-list",
     "voice_of_customer": "/voice-of-the-customer",
@@ -462,31 +465,30 @@
     },
     "fba_removal_liquidation": {
       "id": "fba_removal_liquidation",
-      "title": "Manage Amazon Inventory — Removal / Liquidation",
-      "url_key": "manage_fba_inventory",
+      "title": "Create Removal Order — Liquidations / Dispatch-to Address / Dispose",
+      "url_key": "removal_order_create",
       "verified_at": "2027-01-01",
+      "lock_note": "Standard removals process in 10–14 business days (up to 30 days Oct–Dec). Amazon-initiated mandatory removals cannot be cancelled once created.",
       "steps": [
         {
           "kind": "link",
-          "label": "Manage Amazon inventory",
-          "url_key": "manage_fba_inventory"
+          "label": "Create removal order",
+          "url_key": "removal_order_create"
+        },
+        {
+          "kind": "select",
+          "label": "Liquidations / Dispatch-to address / Dispose",
+          "title": "Choose method under CHOOSE METHOD OF REMOVAL"
         },
         {
           "kind": "copy",
-          "field": "Search",
-          "token": "sku_or_asin"
+          "field": "Search SKU, product name, ASIN",
+          "token": "sku_or_asin",
+          "title": "Paste into Search and add items at the bottom of the page"
         },
         {
           "kind": "click",
-          "label": "Actions dropdown"
-        },
-        {
-          "kind": "select",
-          "label": "Create removal order"
-        },
-        {
-          "kind": "select",
-          "label": "Liquidations / Dispatch-to address / Dispose"
+          "label": "Enter Fulfillable / Unfulfillable quantity for removal"
         },
         {
           "kind": "button",
@@ -521,8 +523,8 @@
       ]
     }
   },
-  "signed_at": "2026-12-31T18:24:59Z",
+  "signed_at": "2026-12-31T20:09:20Z",
   "signing_pubkey": "PjpFIQmXKcx7CAkjHXhed5CV7YsJ3n20z2IFZ10vBBY=",
   "signing_alg": "Ed25519",
-  "signature": "9qQrt7RKre0q9FYWW71Ae5tYLYV/rc16PmiOZT7qZPoSZZPGYOLCbsNmt2BihkujxoL6fHLQAdKA4jyN417YAg=="
+  "signature": "Hv/fnrTJnGDjSu6FejLLZtBrJkLhrRJNYt7MjU6i4uENuuPOxQhWFGjo7JxtNCZYkAvjDwusBxI1dggHDGeQAA=="
 }
