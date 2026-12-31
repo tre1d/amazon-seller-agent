@@ -6,6 +6,14 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [3.0.2] — 2026-12-31
+
+### Silent Post-Upgrade Migration Retry & Direct Fee Jump / Exception Sub-Tab Routing
+- **Silent Post-Upgrade Migration Retry:** Read requests now automatically retry while the local warehouse finishes pre-upgrade backups and startup migrations, replacing transient `Accounting load error` toasts with a calm startup progress banner until your data appears.
+- **Direct Fee Jump & Exception Sub-Tab Routing:** Clicking a **Fee Jump** row in **Monitor → Summary** (or the **Fee Jumps** pill/box on **Overview**) now opens **Monitor → Fees & Claims → FBA Fee & Cubiscan Drift** directly instead of **Open Claims**, and other Monitor Summary exception rows (**Budget Cap**, **0-Order**, **Damaged Returns**, **Featured Offer**) route straight to their matching sub-tabs.
+
+---
+
 ## [3.0.1] — 2026-12-31
 
 ### Configurable 72h Dismissal Snooze, Uniform Release Notes Style & UI Race Fixes
