@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [3.1.5] — 2027-01-02
+
+### Multi-SKU P&L Selection, App-Wide Search & Pickers, Autostart Self-Healing & B2B Sync Fix
+- Multi-SKU P&L Picker & Combined Family Statements: Replaced the 60-SKU Profitability dropdown with a full-catalog searchable multi-select SKU picker supporting Parent ASIN family toggles, quick presets (Current Filter, Neg Margin, Missing COGS, With Refunds), combined multi-SKU and parent-family P&L statement rollups, row and parent checkboxes with removable SKU chips, quick filter pills, and Export Selected CSV.
+- App-Wide Searchable Pickers, Multi-Term Search & Bulk Selection: Upgraded every FilterBar and view search field with instant clear buttons, Escape-to-clear, and comma-separated multi-SKU/ASIN paste matching; added Supplier filtering and multi-select bulk CSV/PO-brief export to Inventory Runway and Restock Planner; added search, audit/AWD/COGS pills, and filtered subtotals to EOM Snapshots; replaced the 80-SKU Fee Simulator dropdown with a searchable full-catalog picker; added search, reason filters, and payout subtotals to Paid Reimbursements; added signal and cross-sell filters to Advertising, contextual quick filters to Listings & Health, Product Costs search/bulk-select plus a Missing-COGS warehouse picker and Monthly Expenses filters to Accounting, and search to Activity Log and Action Queue.
+- Login Startup Self-Healing & Reassuring Refresh Status: Persisted launch-at-login in local app preferences so desktop updates and reinstalls automatically restore the Windows login startup entry on launch, and updated routine background refreshes (Daily Refresh, incremental, auto-retry) to display Refreshing XX% with a tooltip confirming existing warehouse rows stay intact rather than alarming Syncing XX% labels.
+- Fixed B2B Assortment Opportunities Sync Failure & Sidebar Section Hierarchy: Fixed sp_b2b_product_opportunity calling a nonexistent fetch_sp_report helper (restoring clean 168/168 catalog syncs), upgraded DATA & FINANCE and SYSTEM sidebar section headers to 12px bold with subtle top dividers while preserving zero-scroll fit at 1400x900 and 1280x800, fixed At Risk <14d inventory filter count parity, and hardened calendar-boundary tests across month and year rollovers.
+
+---
+
 ## [3.1.4] — 2027-01-01
 
 ### Responsive EOM Inventory Charts, Cross-Screen Figure Coherence & Variation Quality Separation
