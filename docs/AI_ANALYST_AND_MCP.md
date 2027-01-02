@@ -10,7 +10,7 @@ Amazon Seller Agent provides **two complementary AI workflows** backed by the ex
 ## 1. Built-In Concurrent AI Assistant (Bring Your Own Key)
 
 ### Supported Providers
-Configure one or more provider profiles in **Settings → Connections → Amazon & AI**:
+Configure one or more provider profiles in **Settings → AI & MCP → AI Providers**:
 - **OpenAI:** Auto-discovers models via `/v1/models`, uses `/v1/responses` with model-matched reasoning levels and sticky ZDR stateless replay (`store: false`).
 - **Google Gemini:** Auto-discovers available models and supports model-matched thinking budgets/levels.
 - **Anthropic Claude:** Supports extended thinking / adaptive reasoning controls.
@@ -35,13 +35,13 @@ Both the built-in AI Assistant and external MCP agents receive **6 versioned Ama
 5. **`sqp-listings-and-analytical-rigor`** — Combines Brand Analytics Search Query Performance (distinguished strictly from ranked Search Terms) with PPC funnel indices, Rufus/COSMO 15-relation & Project Starfish catalog defense, 7-locale NFC backend keyword byte limits, auction-time effective bid invariants, quiet-period controls, and non-binomial attribution-index statistics.
 6. **`payout-close-and-accounting-bridge`** — Separates `Standard Orders` vs. `Invoiced Orders` balances and expected payouts, reconciles completed-month Close Bridges without double-counting Finances v0 and Settlement V2, audits DD+7 deferred schedules, and flags approaching negative-payout credit-card charge risks.
 
-You can also maintain private brand notes, store history, custom rules, and pinned Store/SKU operational directives in **Settings → Connections → Context & MCP** (also reachable directly from the sidebar or via the **Store Playbook** button in **Assistant**) — stored locally and shared with both built-in and MCP agents (alongside your live inventory cover thresholds). Inside **Actions**, you can also use **Request Revision** or **Dismiss with Context** (with optional Revisit Dates and pinned directives) so both the Built-In Assistant and external MCP agents revise proposals cleanly (`supersedes_proposal_id`, max 1 revision per feedback event, depth cap 3) without ever touching live Amazon campaigns.
+You can also maintain private brand notes, store history, custom rules, and pinned Store/SKU operational directives in **Settings → AI & MCP → Store Playbook** (also reachable directly from the **Store Playbook** button in **Assistant**) — stored locally and shared with both built-in and MCP agents (alongside your live inventory cover thresholds). Inside **Actions**, you can also use **Request Revision** or **Dismiss with Context** (with optional Revisit Dates and pinned directives) so both the Built-In Assistant and external MCP agents revise proposals cleanly (`supersedes_proposal_id`, max 1 revision per feedback event, depth cap 3) without ever touching live Amazon campaigns.
 
 ---
 
 ## 3. Opt-In Local MCP Server (v2)
 
-The Local MCP Server is **OFF by default** until you explicitly enable it in **Settings → Connections → Context & MCP**.
+The Local MCP Server is **OFF by default** until you explicitly enable it in **Settings → AI & MCP → Local MCP**.
 
 ### Security & Privacy Controls
 - **Loopback-Only Binding:** Listens strictly on `127.0.0.1` (default port `3029`, configurable).
@@ -96,7 +96,7 @@ The Local MCP Server is **OFF by default** until you explicitly enable it in **S
 ## 4. Client Configuration Examples
 
 ### Streamable HTTP (Recommended While Desktop App Is Running)
-Copy your exact URL and Bearer token in one click from **Settings → Connections → Context & MCP**:
+Copy your exact URL and Bearer token in one click from **Settings → AI & MCP → Local MCP**:
 ```json
 {
   "mcpServers": {
@@ -111,7 +111,7 @@ Copy your exact URL and Bearer token in one click from **Settings → Connection
 ```
 
 ### Stdio Bridge (Packaged Desktop Runtime — Windows & macOS)
-Copy the pre-filled OS-specific JSON directly from **Settings → Connections → Context & MCP** (uses the app's bundled Python `3.13` runtime and packaged `backend/amazon_seller_agent_app.py --mcp-stdio` entry point):
+Copy the pre-filled OS-specific JSON directly from **Settings → AI & MCP → Local MCP** (uses the app's bundled Python `3.13` runtime and packaged `backend/amazon_seller_agent_app.py --mcp-stdio` entry point):
 
 **Windows (`%LOCALAPPDATA%\Amazon Seller Agent`):**
 ```json

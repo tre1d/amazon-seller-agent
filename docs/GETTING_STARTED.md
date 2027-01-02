@@ -9,7 +9,7 @@ This guide walks you from a fresh Windows or macOS installation to a fully synce
 ### Windows 10 / 11 (x64)
 1. Download the latest Windows installer (`Amazon.Seller.Agent_<version>_x64-setup.exe`) from the [Releases page](https://github.com/tre1d/amazon-seller-agent/releases/latest).
 2. Run the per-user installer — no administrator privileges are required. It installs into `%LOCALAPPDATA%\Amazon Seller Agent\` with a bundled isolated Python `3.13` runtime and installs Microsoft Edge WebView2 automatically if needed.
-3. Your 5 local SQLite databases, OS credential vault, and encrypted backups are stored in `%LOCALAPPDATA%\AmazonSellerAgentData\data\` (completely separate from the installer folder and configurable in **Settings → Storage**) so both in-place updates and full uninstall/reinstalls leave your data untouched. Upgrading in place from pre-`v3.0.0` installs automatically migrates existing data on first launch and creates a pre-upgrade encrypted backup.
+3. Your 5 local SQLite databases, OS credential vault, and encrypted backups are stored in `%LOCALAPPDATA%\AmazonSellerAgentData\data\` (completely separate from the installer folder and configurable in **Settings → Storage & Backups**) so both in-place updates and full uninstall/reinstalls leave your data untouched. Upgrading in place from pre-`v3.0.0` installs automatically migrates existing data on first launch and creates a pre-upgrade encrypted backup.
 
 ### macOS (Apple Silicon `arm64` & Intel `x64`)
 1. Download the latest macOS release from the [Releases page](https://github.com/tre1d/amazon-seller-agent/releases/latest) and drag **Amazon Seller Agent** into `/Applications`.
@@ -20,7 +20,7 @@ This guide walks you from a fresh Windows or macOS installation to a fully synce
 
 ### Automatic Updates, Native Notifications & System Tray
 - Amazon Seller Agent checks for signed updates on startup and every 30 minutes using unmetered GitHub Releases CDN manifests (zero GitHub account or API rate-limit errors).
-- Native OS desktop toast notifications alert you to new `CRITICAL` / `HIGH` store alerts (including projected **Negative Payout / Credit-Card Charge Risks** from Payout Visor) and signed updates even when minimized to the System Tray (configurable in **Settings → Display**).
+- Native OS desktop toast notifications alert you to new `CRITICAL` / `HIGH` store alerts (including projected **Negative Payout / Credit-Card Charge Risks** from Payout Visor) and signed updates even when minimized to the System Tray (configurable in **Settings → General**).
 - Click the System Tray icon to jump directly to **Overview**, **Monitor**, **Fees & Claims**, **Actions**, **Assistant**, **Inbox**, **Accounting**, **Data & Sync**, **Settings**, **Activity Log**, or **Amazon News**, or press **`Ctrl+K`** (Windows) / **`Cmd+K`** (macOS) anywhere in the app.
 
 ---
@@ -30,7 +30,7 @@ This guide walks you from a fresh Windows or macOS installation to a fully synce
 Credentials are encrypted locally using **Windows DPAPI** (on Windows) or **macOS Login Keychain + HMAC-SHA256-CTR Encrypt-then-MAC** (on macOS) and never leave your computer except to authenticate directly with Amazon's official APIs.
 
 ### Sign in with Amazon (1-Click OAuth) — Coming Soon
-> A reserved card is visible (currently disabled) in **Settings → Connections** while Amazon Selling Partner Appstore approval is pending. Once approved, sellers will be able to authorize Seller Central and Amazon Ads in one click with zero developer keys.
+> A reserved card is visible (currently disabled) in **Settings → Amazon → Accounts & API** while Amazon Selling Partner Appstore approval is pending. Once approved, sellers will be able to authorize Seller Central and Amazon Ads in one click with zero developer keys.
 
 ### Available Today: Direct Seller Central API Keys (SP-API)
 One SP-API credential covers an entire Amazon API region:
@@ -41,12 +41,12 @@ One SP-API credential covers an entire Amazon API region:
 **How to obtain your private Seller Central SP-API keys:**
 1. Open **Seller Central → Partner Network → Develop Apps** (Solution Provider Portal / Developer Central) and create a private **Self-Authorized SP-API** app with read roles for Sales, Inventory, Finance & Accounting, Reports, Brand Analytics, and Product Listing (do **not** enable Buyer PII / RDT roles — Amazon Seller Agent intentionally excludes buyer PII).
 2. Copy your **LWA Client ID** (`amzn1.application-oa2-client...`) and **LWA Client Secret** (`amzn1.oa2-cs.v1...`), then click **Authorize** to generate your **Refresh Token** (`Atzr|...`).
-3. In Amazon Seller Agent, open **Settings → Connections → Amazon & AI**, click **+ Add Connection**, select **Seller Central (SP-API)** + your region (`NA`, `EU`, or `FE`), paste the three fields, and save.
-4. Click **Verify** (or open **Settings → Connections → Marketplaces → Verify & Discover Stores**) to discover active country storefronts and capabilities (FBA, AWD, NARF, Brand Registry, etc.).
+3. In Amazon Seller Agent, open **Settings → Amazon → Accounts & API**, click **+ Add Connection**, select **Seller Central (SP-API)** + your region (`NA`, `EU`, or `FE`), paste the three fields, and save.
+4. Click **Verify** (or open **Settings → Amazon → Marketplaces → Verify & Discover Stores**) to discover active country storefronts and capabilities (FBA, AWD, NARF, Brand Registry, etc.).
 
 ### Amazon Advertising API (Optional)
 1. Register or use your existing Login with Amazon (LWA) Advertising API client authorized for `advertising::campaign_management`.
-2. Under **Settings → Connections → Amazon & AI**, click **+ Add Connection**, select **Amazon Advertising API (Global)**, paste your Ads LWA Client ID, Client Secret, and Refresh Token, and click **Verify**.
+2. Under **Settings → Amazon → Accounts & API**, click **+ Add Connection**, select **Amazon Advertising API (Global)**, paste your Ads LWA Client ID, Client Secret, and Refresh Token, and click **Verify**.
 3. One Ads credential automatically discovers advertising profiles across all connected marketplaces and unlocks Zero-AWS `$0` Self-Serve AMC queries (if your account is provisioned for AMC).
 4. *Organic-only sellers* who do not run Amazon Ads can skip this step cleanly — Store Readiness recognizes organic-only stores without errors.
 
@@ -101,8 +101,8 @@ All private accounting data lives strictly inside `internal_accounting.sqlite3`,
 ## 6. Optional: Connect Your Seller Inbox & Enable Session Lock
 
 - **Read-Only Seller Inbox (`Inbox`):** Connect a receive-only IMAPS TLS (`:993`) mailbox or OAuth2 PKCE (Microsoft Graph / Gmail) — or simply drag and drop saved Amazon `.eml` emails and SAT Decree 810 PDFs inside **Inbox → Verified Mail** or **Inbox → Compliance Archive** — to verify SPF/DKIM/DMARC sender authenticity, track expiring download links (`Xd left`), and reconcile promised reimbursements against your warehouse.
-- **Session Lock & Passphrase Fallback (`Settings → Display`):** Configure an **Inactivity Session Lock** (e.g., 15 or 30 minutes), choose your **Dismissed Alerts & Actions Snooze** duration (default `72h`), and optionally set a **Local Unlock Passphrase / PIN** (scrypt-hashed in your OS vault with a 10-attempt, 30-minute lockout). While locked, local API routes and Local MCP fail closed with **HTTP `423 Locked`** until unlocked via **Windows Hello**, **macOS Touch ID / Password**, or your local passphrase.
-- **Synced Amazon History Retention & Disk Posture (`Settings → Storage`):** Verify BitLocker / FileVault disk encryption posture, inspect **Activity Log** retention (with a direct link to **Activity Log**), and choose between **Keep All History Locally** or automated **18-Month SP-API DPP** pruning.
+- **Session Lock, Passcode Fallback & Data Retention (`Settings → Security & Privacy`):** Configure an **Inactivity Session Lock** (e.g., 15 or 30 minutes) with a **Backup Unlock Passcode / PIN** (scrypt-hashed in your OS vault with a 10-attempt, 30-minute lockout), verify BitLocker / FileVault disk encryption posture, inspect **Activity Log** retention, and choose between **Keep All History Locally** or automated **18-Month SP-API DPP** pruning. While locked, local API routes and Local MCP fail closed with **HTTP `423 Locked`** until unlocked via **Windows Hello**, **macOS Touch ID / Password**, or your backup passcode.
+- **Preferences, Notifications & Dismissal Snooze (`Settings → General`):** Configure shop identity, appearance, number/date formatting, desktop startup, and your **Dismissed Alerts & Actions Snooze** duration (default `72h`).
 
 ---
 

@@ -98,8 +98,8 @@ Stay ahead of Amazon SP-API deprecations, Ads API releases, and fee/policy chang
 
 | Method | Status | Details |
 |---|---|---|
-| **Sign in with Amazon (1-Click OAuth via Amazon Appstore)** | **Coming Soon** *(Pending Amazon Appstore Approval)* | Reserved visually in **Settings → Connections** so shop owners will be able to authorize Seller Central & Ads in one click with zero developer keys once approved. |
-| **Direct Amazon API Keys (SP-API & Ads API)** | **Available Now** | Connect immediately via **Settings → Connections → Amazon & AI → + Add Connection** using your own Seller Central / Amazon Ads LWA credentials. Encrypted locally via **Windows DPAPI** or **macOS Login Keychain** and sent strictly to Amazon's official API endpoints. |
+| **Sign in with Amazon (1-Click OAuth via Amazon Appstore)** | **Coming Soon** *(Pending Amazon Appstore Approval)* | Reserved visually in **Settings → Amazon → Accounts & API** so shop owners will be able to authorize Seller Central & Ads in one click with zero developer keys once approved. |
+| **Direct Amazon API Keys (SP-API & Ads API)** | **Available Now** | Connect immediately via **Settings → Amazon → Accounts & API → + Add Connection** using your own Seller Central / Amazon Ads LWA credentials. Encrypted locally via **Windows DPAPI** or **macOS Login Keychain** and sent strictly to Amazon's official API endpoints. |
 
 ---
 

@@ -2,7 +2,7 @@
 
 Amazon Seller Agent separates raw downloaded Amazon data from **Derived Metrics**, private product costs & monthly expenses, operational state, and quarantined Seller Inbox mail across **five isolated local SQLite WAL databases**.
 
-Default storage folders (decoupled from application install directories for reinstall/uninstall immunity, configurable in **Settings → Storage**):
+Default storage folders (decoupled from application install directories for reinstall/uninstall immunity, configurable in **Settings → Storage & Backups**):
 - **Windows:** `%LOCALAPPDATA%\AmazonSellerAgentData\data\` *(upgrades from pre-v3.0.0 installs automatically migrate existing databases, vault, backups, and compliance files on first launch)*
 - **macOS:** `~/Library/Application Support/Amazon Seller Agent/data/`
 
@@ -47,7 +47,7 @@ Query **Derived Metrics** tables first for consistent, reconciled metrics shared
 
 ## Encrypted Rolling Daily & Pre-Upgrade Local Backups (`backups/*.enc`)
 
-Once per UTC day (and on demand via **Settings → Storage → Backup Now**, plus automatically before every version upgrade as `pre-upgrade-v<from>-to-v<to>-YYYYMMDD-HHMMSS.enc`), Amazon Seller Agent takes a crash-safe SQLite snapshot of `warehouse.sqlite3`, `agent_state.sqlite3`, `internal_accounting.sqlite3`, and `email_quarantine.sqlite3`, compresses them with a SHA-256 manifest, and encrypts the archive using vectorized authenticated HMAC-SHA256-CTR Encrypt-then-MAC (`AMZKC1`) with a key stored in your OS vault (Windows DPAPI or macOS Keychain). The newest 7 daily backups and 3 pre-upgrade backups are retained independently, and every restore or startup `PRAGMA quick_check` auto-recovery verifies MAC authenticity, per-database SHA-256 checksums, and SQLite integrity before replacing active files.
+Once per UTC day (and on demand via **Settings → Storage & Backups → Backup Now**, plus automatically before every version upgrade as `pre-upgrade-v<from>-to-v<to>-YYYYMMDD-HHMMSS.enc`), Amazon Seller Agent takes a crash-safe SQLite snapshot of `warehouse.sqlite3`, `agent_state.sqlite3`, `internal_accounting.sqlite3`, and `email_quarantine.sqlite3`, compresses them with a SHA-256 manifest, and encrypts the archive using vectorized authenticated HMAC-SHA256-CTR Encrypt-then-MAC (`AMZKC1`) with a key stored in your OS vault (Windows DPAPI or macOS Keychain). The newest 7 daily backups and 3 pre-upgrade backups are retained independently, and every restore or startup `PRAGMA quick_check` auto-recovery verifies MAC authenticity, per-database SHA-256 checksums, and SQLite integrity before replacing active files.
 
 ---
 

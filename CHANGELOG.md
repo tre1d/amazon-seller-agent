@@ -2,7 +2,17 @@
 
 All notable public releases of **Amazon Seller Agent** are documented here.
 You can also view the per-version release timeline directly inside the app
-under **Settings → Updates & Startup**.
+under **Settings → Updates**.
+
+---
+
+## [3.1.7] — 2027-01-02
+
+### Pure 2-Level Settings Structure, Action-Triggered Auto-Sync & Data & Sync Overhaul
+- Pure Flat 2-Level Settings Navigation: Split Amazon accounts and AI configuration into separate Settings domains (Amazon, AI & MCP, Safety Limits, General, Security & Privacy, Storage & Backups, and Updates) across a clean 24-row sidebar with zero 3rd-level nesting and zero vertical scroll at 1400x900, 1280x800, and 1280x760; grouped Session Lock, Backup Passcode, Disk Encryption, Data Retention, and Danger Zone inside Security & Privacy with fail-closed self-lockout protection; moved Desktop Startup into General; isolated unsaved form drafts across Settings tabs; and wired direct jumps from Assistant, Actions, and Command Palette (Ctrl+K).
+- Automatic Post-Upgrade Backfill & Action-Triggered Freshness Sync: Added an automatic one-time post-upgrade enrichment backfill for Amazon Ads SP Budget Rules campaign associations, wired live budget-rule badges onto campaign rows inside Monitor -> Advertising, and added PAUSE-safe targeted background refreshes that automatically refresh stale backing datasets when running PPC Optimizer, Store Health Check, Store Alert Scans, or live Ads executions and reverts without interrupting active sync queues or progress bars.
+- In-Place Contextual Refresh Controls: Added 1-click inline Refresh Budget Rules, Refresh Fee Preview, Refresh Listings, and Refresh Offers controls directly inside Advertising, Fees & Claims, and Listings & Health (plus 1-click backing-data refresh prompts when Auto-Sync is off), with live syncing indicators and automatic view refresh on completion so operators never have to hunt through the catalog table to refresh a single report.
+- Overhauled Data & Sync Layout, Controls & Search: Collapsed Store Data Timeline to a compact 1-line summary bar by default once a Sync Plan is configured (with humanized account labels and inline Edit Date), capped the active queue preview to two lines with a Queue Jobs drawer link, disabled and demoted Sync Now and Refresh Recent while a queue is running or paused, and rebuilt the report catalog table with fixed-pixel columns, compact locale-aware date ranges, scoped All Categories counts, tokenized title-first search, single clear button, and a cross-filter recovery banner so the report list appears above the fold with zero column overlap or horizontal scroll from 980px to 1440px+.
 
 ---
 

@@ -21,7 +21,7 @@ Every outbound HTTPS/TLS connection the desktop application can make is listed b
 
 ### Strict Zero Buyer PII & August 2026 DPP Compliance
 - Amazon Restricted Data Token (RDT) and buyer-PII endpoints (customer names, street addresses, phone numbers, buyer emails) are explicitly excluded from automated harvesting and verified by automated CI tests.
-- **Settings → Storage** surfaces your OS full-disk encryption posture (**Windows BitLocker** / **macOS FileVault**), supports choosing **Keep All History Locally** or automated **18-Month SP-API DPP** pruning (auto-swept daily & at boot when enabled, auto-enabled for multi-seller Appstore OAuth), and retains structured **Activity Log** records for 12–60 months (inspectable and exportable as CSV in **Activity Log**).
+- **Settings → Security & Privacy** surfaces your OS full-disk encryption posture (**Windows BitLocker** / **macOS FileVault**), supports choosing **Keep All History Locally** or automated **18-Month SP-API DPP** pruning (auto-swept daily & at boot when enabled, auto-enabled for multi-seller Appstore OAuth), and retains structured **Activity Log** records for 12–60 months (inspectable and exportable as CSV in **Activity Log**).
 
 ---
 
@@ -30,7 +30,7 @@ Every outbound HTTPS/TLS connection the desktop application can make is listed b
 - **Windows Credential Encryption:** All Amazon LWA credentials, AI provider API keys, Inbox tokens, and Local MCP Bearer tokens are encrypted via **Windows DPAPI (`CryptProtectData`)** scoped to your current Windows user profile — never stored in plaintext or inside `warehouse.sqlite3`.
 - **macOS Credential Encryption:** Uses a 256-bit master key stored in your **macOS Login Keychain** (`/usr/bin/security`) paired with authenticated **HMAC-SHA256-CTR Encrypt-then-MAC** encryption per secret record.
 - **Fail-Closed OS Biometric + Local Passphrase Session Lock (`HTTP 423 Locked`):**
-  - Configure in **Settings → Display** (inactivity auto-lock or **Lock Session Now**).
+  - Configure in **Settings → Security & Privacy** (inactivity auto-lock or **Lock Session Now**).
   - While locked, the local HTTP backend refuses store data and mutation routes with **`HTTP 423 Locked`**, and **both HTTP and Stdio Local MCP** fail closed via `.session.lock` enforcement.
   - Unlocking requires native OS verification (**WinRT `UserConsentVerifier` / Windows Hello** on Windows; **`LocalAuthentication` Touch ID / OS Password** on macOS) inside the Rust desktop shell (which holds a private per-boot **`X-Amz-Lock-Token`** never exposed to WebView JavaScript) **or** your optional **Local Unlock Passphrase / PIN** (salted `scrypt` digest in OS vault with a 10-attempt, 30-minute lockout).
   - Self-lockout guard prevents locking inside the desktop shell when neither OS biometrics nor a local passphrase is configured.
