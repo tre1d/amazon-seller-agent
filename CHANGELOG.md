@@ -6,6 +6,16 @@ under **Settings → Updates & Startup**.
 
 ---
 
+## [3.1.6] — 2027-01-02
+
+### Overstock Recovery Ladder, Proposal Feedback Loop, Settings Clarity & Sync Hardening
+- Multi-Option Overstock Recovery Plans: Added OVERSTOCK_SELLTHROUGH_PLAN as a non-executable guided strategy proposal type across the built-in AI Assistant, external MCP agents, and deterministic health scans so overstock reviews diagnose root causes first (including temporary ad pauses and active budget rules) and rank Hold, Targeted Ad Restart, Price Discount/Coupon, Outlet Deal, and AWD Rebalance before last-resort liquidation, with a structured alternatives comparison table, stop conditions, and review dates inside Actions.
+- Operator Feedback, Revision Loop & Pinned Store Directives: Replaced binary Approve/Dismiss actions with Request Revision and Dismiss with Context drawers featuring 1-click reason chips, optional Revisit Dates, and optional pinned Store or SKU Directives managed under Settings -> Connections -> Context & MCP; frozen NEEDS_REVISION proposals accept at most one bounded replacement revision per feedback event (capped at revision depth 3), protect open AI revisions from background sweep overwrites, keep private-economics feedback strictly isolated when Expose Private COGS to MCP is OFF, and give the built-in AI Assistant full get_action_queue parity alongside external MCP clients.
+- Always-Visible Connections Sub-Navigation & Consistent Settings Feedback: Promoted Amazon & AI, Marketplaces, and Context & MCP as always-visible level-3 sidebar items under Settings -> Connections while keeping zero-scroll fit at 1400x900, 1280x800, and 1280x760; replaced ambiguous MCP permission controls with honest live status rows and a clear Expose Private COGS & OpEx checkbox decoupled from Local Port; separated instant-apply toggles (with inline Applied immediately timestamps) from Save-required forms (with consistent Unsaved changes indicators) across Settings; and fixed the External AI (MCP) source filter in Actions.
+- Clean Empty-Dataset Status, Capped SP-API 429 Cooldown & Data Completeness Fixes: Updated Data & Sync to show Checked · 0 rows on Amazon for verified empty datasets and single-line ellipsized dataset pills with zero orphan character wrapping; added capped escalating cooldown retries for SP-API createReport HTTP 429 throttles (such as Coupon and Promotion reports) with reportOptions-safe reuse and incremental multi-window flushing; synced Amazon Ads budget-rule campaign associations with fail-closed error handling; added LPN-deduplicated hybrid daily customer-return fallbacks to the Executive Cockpit KPI summary; and included currency-agnostic account-level Subscription ServiceFees in the Completed-Month Close Bridge.
+
+---
+
 ## [3.1.5] — 2027-01-02
 
 ### Multi-SKU P&L Selection, App-Wide Search & Pickers, Autostart Self-Healing & B2B Sync Fix
