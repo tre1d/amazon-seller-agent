@@ -6,6 +6,16 @@ under **Settings → Updates**.
 
 ---
 
+## [3.1.8] — 2027-01-02
+
+### Navigation, Active Menu Contrast, Traceable Warnings & Unified Controls
+- High-Contrast Active Sidebar & In-Place Storefront Switching: Upgraded the active left-sidebar indicator across both Light and Dark themes with an elevated card surface, crisp border, 3px blue accent rail, bold active parent header, colored vertical connector rail, and strict single-leaf aria-current tracking while keeping zero vertical scroll at 1280x760 and 1400x900; clicking Select on Canada or any marketplace in Settings -> Amazon -> Marketplaces now switches the active storefront in place (keeping Active full-contrast and disabled, and keeping every country selectable under Rollup scopes) instead of jumping to Overview.
+- Universal Back/Forward History & Clickable Hierarchical Breadcrumbs: Added persistent Back and Forward navigation buttons in the top-left toolbar (with exact destination tooltips, Alt+ArrowLeft / Alt+ArrowRight keyboard shortcuts, and hardware mouse Back/Forward buttons safely blocked while modals or drawers are open), clickable hierarchical breadcrumbs referencing every screen and inner sub-tab across Monitor, Actions, Inbox, Accounting, Data & Sync, and Settings, preserved Monitor sub-tabs across remounts and SQL Explorer results across screen switches, and fixed Overview Open Schema Log to open the Report Catalog & Lifecycle Log drawer with clean Back return.
+- Class-Wide Traceable In-Page Menu Warning Banners: Added a unified MenuWarningBanner paired 1:1 with every sidebar warning badge (Safety Limits unconfirmed warning with humanized country labels, Overview payout-alert visibility, all 5 Monitor tabs, Actions pending/blocked/uncertain parity, Inbox bridged-notice deduplication, Data & Sync failed-job inspector, and Amazon News high-priority unread filter with automatic recovery on Mark All Read) so every sidebar alert badge traces directly to the exact items producing it in one click.
+- Plain Seller Language, Visual Hierarchy & Standardized Lock Checkboxes: Upgraded page titles above section card titles for clear hierarchy across the app, replaced developer jargon across Settings with plain seller English, separated Marketplace Safety Limits into three distinct section cards (Profitability & Spend Ceilings, Keyword & Campaign Rules, and Safety Locks & Protections), and standardized editable vs built-in locked rules into one consistent checkbox pattern across both Safety Limits and AI & MCP -> Local MCP.
+
+---
+
 ## [3.1.7] — 2027-01-02
 
 ### Pure 2-Level Settings Structure, Action-Triggered Auto-Sync & Data & Sync Overhaul
