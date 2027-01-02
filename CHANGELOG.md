@@ -6,6 +6,14 @@ under **Settings → Updates**.
 
 ---
 
+## [3.1.10] - 2027-01-02
+
+### Upgrade Migration Hotfix & Refresh-Proof Desktop Recovery Screen
+- Fixed Pre-v3.1.9 Inbox Database Upgrade Crash: Removed the premature idx_inbox_msg_cat_store index from initial schema DDL so existing pre-v3.1.9 email_quarantine.sqlite3 databases cleanly run ALTER TABLE migrations (adding is_other_store, oldest_synced_uid, and Customer Messages columns) before creating the index, with a dedicated pre-v3.1.9 legacy database upgrade regression test.
+- Refresh-Proof Desktop Recovery Shell: Persisted the last sidecar boot error in Rust state via get_boot_status and upgraded the Tauri startup shell so refreshing the window (F5 or Ctrl+R) after a failed backend boot immediately restores the interactive recovery controls (Check & Install Update, Retry Start, Open Releases Page, and automatic hotfix detection) instead of hanging on the Connecting splash screen.
+
+---
+
 ## [3.1.9] - 2027-01-02
 
 ### Customer Messages Workspace, Full-History Inbox Engine, China SAT PN15 Portal Locking & AI Context Controls
