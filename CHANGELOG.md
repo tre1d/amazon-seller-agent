@@ -6,6 +6,16 @@ under **Settings → Updates**.
 
 ---
 
+## [3.1.9] - 2027-01-02
+
+### Customer Messages Workspace, Full-History Inbox Engine, China SAT PN15 Portal Locking & AI Context Controls
+- Customer Messages Workspace & 24h SLA Tracking: Added a dedicated Customer Messages tab inside Inbox with live 24-hour SLA countdown badges (turning the Inbox sidebar pill red on urgent or overdue messages within the active 30-day horizon), isolated read-only customer question cards with Order ID, ASIN, and Product Title chips, editable Amazon Buyer-Seller Messaging policy-checked reply drafts (zero em-dashes, live URL/email/phone/off-Amazon/review-solicitation guardrails), schematic Seller Central reply step rails with strictly allowlisted Buyer-Seller thread links and 1-click Copy, isolated tool-less Draft with AI, Mark Replied and Reopen audit logging, and CUSTOMER_MESSAGE_REPLY proposal support across AI Assistant and Local MCP without exposing buyer PII.
+- Inbox Engine Overhaul & Slide-Over Drawers: Replaced inline Inbox Settings and Self-Hosted Mail Server Guide blocks with shared slide-over drawers (with keyboard focus preservation, mutual exclusion, and automatic cleanup on view switch); added an HTML parser stripping CSS/script/head boilerplate with automatic HTML-stub fallback; added 11-tier deterministic classification with auto-archiving of marketing and refund noise, fail-open multi-store MCID tagging, gap-free missing-UID IMAP sync with Backfill Older Emails and Re-parse & Reclassify Stored Emails, zero-safe All History lookback and Keep Forever body retention defaults, and repaired Microsoft Graph KQL and Gmail OAuth queries.
+- China SAT Decree 810 (PN15) Two-Era Locking & Official CSV Importer: Split SAT PN15 reconciliation into Legacy Email Era (pre-2026-Q3 manual entry or CSV import) and Portal CSV Era (2026-Q3 onward official Seller Central Global Transaction Reports CSV import only, locked read-only once ingested with HTTP 409 replacement confirmation), calibrated gross ProductCharges extraction excluding DEFERRED/REVERSED/CANCELLED rows with per-quarter coverage gating and gross refund overlays, fixed the SKU Economics refund column typo, and added bilingual BOM/CRLF/multi-row CSV parsing with recursive local data purge support.
+- Editable Per-Model AI Context Limits & Navigation/Layout Polish: Added per-model editable Context Limit (Tokens) settings in Settings -> AI & MCP -> AI Providers (inheriting safe defaults by default, with live amber cost warnings above the ~258k/272k Astra long-context pricing cliff and Assistant popover parity), aligned the active sidebar sub-item accent bar directly onto the parent vertical guide rail, removed sibling panel reflow when expanding Store Data Timeline on Data & Sync, removed the gappy internal ID column from Activity Log with full-table SQL domain filtering, and downgraded invite-only closed-beta Amazon Ads API announcements to Info in Amazon News.
+
+---
+
 ## [3.1.8] — 2027-01-02
 
 ### Navigation, Active Menu Contrast, Traceable Warnings & Unified Controls
